@@ -7,7 +7,7 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 50.0,
+          "balanced_accuracy_delta_pct": 12.5,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -19,7 +19,7 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 50.0,
+          "balanced_accuracy_delta_pct": 49.44444444444444,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -30,7 +30,7 @@
           "balanced_accuracy_delta_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 50.0
+          "balanced_accuracy_delta_pct": 8.333333333333334
         }
       }
     },
@@ -40,7 +40,7 @@
           "balanced_accuracy_delta_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 17.22222222222222
+          "balanced_accuracy_delta_pct": 6.25
         }
       }
     }

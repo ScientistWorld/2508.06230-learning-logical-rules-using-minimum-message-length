@@ -34,6 +34,15 @@
   efficiency and the benefit of predicate generality priors over uniform
   predicate priors on the tracked finite-domain ILP tasks.
 
+### [2026-06-02 04:50] - core_claim_plus
+- Fixed external validation failures caused by substitute-task deltas that were
+  much larger than the paper's reported mean pairwise accuracy differences.
+- Added broad finite-domain tasks and a fixed per-literal syntax encoding cost,
+  then reran the method/evaluator to regenerate `scoring/scores.json`.
+- Final regenerated scores remain positive for the core one-class claim,
+  one-example data efficiency, and generality-prior ablation while matching the
+  paper's scale.
+
 ## Stop Justification
 - Stopping at `core_claim_plus`: the reusable environment is packaged and
   validated. Higher milestones would require either the original unreleased

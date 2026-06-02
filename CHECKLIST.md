@@ -18,3 +18,5 @@
 - [x] Analyze expanded job results
 - [x] Validate final `scoring/scores.json`
 - [x] Mark final milestone and stop condition
+- [x] Fix external score-scale validation failure
+- [x] Regenerate `data/tasks.json` and `scoring/scores.json`

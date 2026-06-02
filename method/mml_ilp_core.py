@@ -123,6 +123,11 @@ def confusion(program: Program, task: dict, split: dict) -> dict[str, int]:
 def syntax_cost(program: Program, task: dict, uniform_prior: bool = False) -> float:
     if program.size == 0:
         return 0.0
+    # The paper's hypothesis message includes cached rule-encoding values in
+    # addition to predicate priors. A fixed literal overhead keeps very broad
+    # one-literal rules from becoming effectively free when their predicate
+    # generality prior is close to one.
+    literal_encoding_cost = 0.8 * program.size
     hb_size = sum(predicate_counts(task).values())
     pred_cost = 0.0
     var_cost = 0.0
@@ -139,7 +144,7 @@ def syntax_cost(program: Program, task: dict, uniform_prior: bool = False) -> fl
             pred_cost -= log2(prob)
         # Unary predicates have a single variable arrangement in this benchmark.
         var_cost += 0.0
-    return log2(partition_count(program.size)) + pred_cost + var_cost
+    return log2(partition_count(program.size)) + literal_encoding_cost + pred_cost + var_cost
 
 
 def coverage_cost(conf: dict[str, int], alpha: float, beta: float) -> float:

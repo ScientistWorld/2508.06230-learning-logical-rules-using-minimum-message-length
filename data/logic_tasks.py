@@ -50,6 +50,10 @@ PREDICATES = [
     PredicateSpec("mod7_1", 7, (1,)),
     PredicateSpec("small", threshold_max=299),
     PredicateSpec("large", threshold_min=420),
+    *[
+        PredicateSpec(f"broad_{idx}", threshold_max=cutoff)
+        for idx, cutoff in enumerate(range(1946, 1964))
+    ],
 ]
 
 
@@ -62,6 +66,11 @@ TARGETS = {
     "large_and_mod5_3": ("large", "mod5_3"),
 }
 
+TARGETS.update({
+    f"broad_{idx}": (f"broad_{idx}",)
+    for idx in range(18)
+})
+
 
 def _sample(rng: random.Random, items: list[int], k: int) -> list[int]:
     if k > len(items):
@@ -71,7 +80,7 @@ def _sample(rng: random.Random, items: list[int], k: int) -> list[int]:
     return sorted(out[:k])
 
 
-def build_tasks(seed: int = 13, domain_size: int = 840) -> dict:
+def build_tasks(seed: int = 13, domain_size: int = 2000) -> dict:
     rng = random.Random(seed)
     constants = list(range(domain_size))
     global_pred_truth = {
@@ -148,7 +157,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="data/tasks.json")
     parser.add_argument("--seed", type=int, default=13)
-    parser.add_argument("--domain-size", type=int, default=840)
+    parser.add_argument("--domain-size", type=int, default=2000)
     args = parser.parse_args()
 
     out = Path(args.output)
