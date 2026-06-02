@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "positive_only_balance": {
+      "description": "Q5 ApproxLearner result on exclusively positive training examples: MML improves balanced test accuracy over C-MDL while keeping pairwise losses small.",
+      "weight": 0.3,
+      "primary_metric": "balanced_accuracy_delta_pct",
+      "metrics": {
+        "balanced_accuracy_delta_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "max_pairwise_loss_pct": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "c_mdl": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0, "max_pairwise_loss_pct": 0.0},
+        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 9.2, "max_pairwise_loss_pct": 4.8}
+      }
+    },
+    "negative_only_balance": {
+      "description": "Q5 ApproxLearner result on exclusively negative training examples: MML improves balanced test accuracy over C-MDL with no reported pairwise loss.",
+      "weight": 0.3,
+      "primary_metric": "balanced_accuracy_delta_pct",
+      "metrics": {
+        "balanced_accuracy_delta_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "max_pairwise_loss_pct": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "c_mdl": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0, "max_pairwise_loss_pct": 0.0},
+        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 25.9, "max_pairwise_loss_pct": 0.0}
+      }
+    },
+    "one_example_data_efficiency": {
+      "description": "Q3 RandomLearner result at training size 1: MML is more data efficient than C-MDL.",
+      "weight": 0.25,
+      "primary_metric": "balanced_accuracy_delta_pct",
+      "metrics": {
+        "balanced_accuracy_delta_pct": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "c_mdl": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0},
+        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 6.8}
+      }
+    },
+    "generality_prior_ablation": {
+      "description": "Q4 RandomLearner ablation at training size 1: predicate generality priors improve MML over uniform predicate priors.",
+      "weight": 0.15,
+      "primary_metric": "balanced_accuracy_delta_pct",
+      "metrics": {
+        "balanced_accuracy_delta_pct": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "mml_uniform_priors": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0},
+        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 6.6}
+      }
+    }
+  }
+}

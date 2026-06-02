@@ -1,14 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python data/logic_tasks.py --output data/tasks.json
+python method/run_mml_ilp.py \
+  --tasks data/tasks.json \
+  --output checkpoints/mml_ilp/results.json \
+  --splits positive_only_20,negative_only_20,one_example,balanced_40 \
+  --random-programs "${RANDOM_PROGRAMS:-10000}" \
+  --max-rule-size 4 \
+  --max-clauses 5
+
+bash scripts/evaluate.sh checkpoints/mml_ilp/results.json

@@ -2,36 +2,42 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the markdown paper and extracted the method, claims, and available
+  numeric results.
+- Confirmed no official code release is linked by the paper; a related Popper
+  fork exists but is not a paper artifact.
+- Implemented a small finite-domain ILP reproduction of the paper's
+  RANDOMLEARNER procedure with MML and C-MDL scoring.
+- Added a reusable evaluator that reads method artifacts and writes
+  `scoring/scores.json` without importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-job results yet. A CPU smoke/full job is prepared in `scripts/run.sh`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the reproduction job and inspect `scoring/scores.json`.
+- If results do not support the core one-class/data-efficiency claims, adjust
+  the task scale or candidate budget while preserving the paper's procedure.
+- Commit the working environment before submission and update milestones after
+  the job result is available.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper reports few exact numeric values and no absolute accuracy tables, so
+  `reference.json` uses only the numeric deltas and max-loss constraints stated
+  in the text.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The original experiments use Alzheimer, Zendo, 1D-ARC, and Trains ILP
+  datasets. This reproduction uses tracked synthetic finite-domain ILP tasks
+  because no official experiment bundle was available in the paper or arXiv
+  source. The replacement preserves the learning-from-entailment setup,
+  finite Herbrand base, Datalog-conjunction hypotheses, one-class splits, and
+  balanced-accuracy evaluation.
+- The implementation reproduces RANDOMLEARNER-style exact scoring, not the
+  CP-SAT APPROXLEARNER. This is a scaled procedural subset: candidate programs
+  are generated and scored exactly with the paper's MML/C-MDL objectives, but
+  the large CP-SAT search is left for future expansion.
