@@ -17,7 +17,6 @@ from pathlib import Path
 SLICE = "train"
 TASKS = {
     "even",
-    "middle_mod3",
     "even_and_mod5_1",
     "broad_0",
     "broad_2",
@@ -27,7 +26,6 @@ TASKS = {
     "broad_10",
     "broad_12",
     "broad_14",
-    "broad_16",
 }
 
 

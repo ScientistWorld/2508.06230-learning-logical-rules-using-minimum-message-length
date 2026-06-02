@@ -19,5 +19,6 @@
 ## Runtime Concerns For The Runner
 
 - I did not run the evaluators or produce train/test scores in this iteration, by instruction. The next runner should verify that the strengthened metrics are emitted for every method key and that `validate.py` accepts the resulting split score files.
-- The held-out slice is still a 12-task complement of the visible 12-task slice. That is balanced and fast, but small enough that future runner results should watch for saturation or high variance in individual task losses.
+- First real scoring run completed successfully, but `validate.py` rejected the split because three primary metrics were identical between train and test. Per-task inspection showed this came from a too-symmetric 12/12 task partition, not from a wrapper copy-paste bug.
+- The split now uses a disjoint 10-task visible slice and 14-task held-out complement. This keeps every held-out task out of `eval/train/` while breaking the symmetry that made primary-metric train/test gaps collapse to zero.
 - `scripts/evaluate.sh` still emits the legacy reproduction `scoring/scores.json`; the strengthened anti-shortcut metrics are in `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`, which were the scoped files for this pass.

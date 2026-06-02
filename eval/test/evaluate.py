@@ -18,6 +18,7 @@ SLICE = "test"
 TASKS = {
     "odd",
     "small",
+    "middle_mod3",
     "large_and_mod5_3",
     "broad_1",
     "broad_3",
@@ -27,6 +28,7 @@ TASKS = {
     "broad_11",
     "broad_13",
     "broad_15",
+    "broad_16",
     "broad_17",
 }
 
