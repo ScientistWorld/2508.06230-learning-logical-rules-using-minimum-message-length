@@ -226,16 +226,6 @@ def score(input_paths: list[Path], tasks_path: Path) -> dict:
             "inputs": inputs,
         },
         "experiments": {
-            "positive_only_balance": score_delta_experiment(
-                rows,
-                "positive_only_20",
-                include_pairwise_loss=True,
-            ),
-            "negative_only_balance": score_delta_experiment(
-                rows,
-                "negative_only_20",
-                include_pairwise_loss=True,
-            ),
             "balanced_general_parity": score_delta_experiment(
                 rows,
                 "balanced_40",

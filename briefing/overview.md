@@ -17,9 +17,5 @@ few examples or one class of examples are available.
 
 ## Key Results
 
-- On exclusively positive examples, MML improves over C-MDL by 9.2 percentage
-  points in balanced accuracy.
-- On exclusively negative examples, MML improves over C-MDL by 25.9 percentage
-  points.
 - With one training example, MML improves over C-MDL by 6.8 percentage points,
   and generality priors improve over uniform predicate priors by 6.6 points.

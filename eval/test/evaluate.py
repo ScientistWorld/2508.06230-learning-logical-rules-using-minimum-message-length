@@ -232,20 +232,6 @@ def score(input_paths: list[Path], train_scores_path: Path | None, tasks_path: P
             "train_scores": str(train_scores_path) if train_scores_path else None,
         },
         "experiments": {
-            "positive_only_balance": score_delta_experiment(
-                rows,
-                "positive_only_20",
-                "positive_only_balance",
-                include_pairwise_loss=True,
-                target_methods=train_methods(train_scores_path, "positive_only_balance"),
-            ),
-            "negative_only_balance": score_delta_experiment(
-                rows,
-                "negative_only_20",
-                "negative_only_balance",
-                include_pairwise_loss=True,
-                target_methods=train_methods(train_scores_path, "negative_only_balance"),
-            ),
             "balanced_general_parity": score_delta_experiment(
                 rows,
                 "balanced_40",

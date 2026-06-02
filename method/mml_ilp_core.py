@@ -148,15 +148,15 @@ def syntax_cost(program: Program, task: dict, uniform_prior: bool = False) -> fl
 def coverage_cost(conf: dict[str, int], alpha: float, beta: float) -> float:
     n_plus = conf["tp"] + conf["fp"]
     n_examples = sum(conf.values())
-    expected_errors = beta / (alpha + beta)
-    # The appendix is unavailable in the markdown. This encodes the paper's
-    # stated idea: deviations between entailed count and observed positives are
-    # unlikely under a small misclassification probability.
+    error_probability = beta / (alpha + beta)
+    # The paper encodes the entailed-example count N+ with the prior
+    # misclassification probability r = 1 - alpha/(alpha+beta). Its worked
+    # example has N+=3, |E+|=2, r=0.1, and P(N+=3)=0.1*0.9^2=0.081.
     observed_pos = conf["tp"] + conf["fn"]
     errors_needed = abs(n_plus - observed_pos)
     return -(
-        errors_needed * log2(expected_errors)
-        + (n_examples - errors_needed) * log2(1 - expected_errors)
+        errors_needed * log2(error_probability)
+        + (n_examples - errors_needed) * log2(1 - error_probability)
     )
 
 

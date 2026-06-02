@@ -1,70 +1,8 @@
 {
   "experiments": {
-    "positive_only_balance": {
-      "description": "One-class positive training result reported for the paper's practical approximation: MML improves balanced test accuracy over C-MDL while keeping pairwise losses small.",
-      "weight": 0.25,
-      "primary_metric": "balanced_accuracy_delta_pct",
-      "metrics": {
-        "balanced_accuracy_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean balanced test accuracy improvement over the C-MDL baseline on the slice tasks."
-        },
-        "tpr_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Mean test true-positive-rate improvement over C-MDL, included to catch overly conservative rules."
-        },
-        "tnr_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Mean test true-negative-rate improvement over C-MDL, included to catch all-positive shortcut rules."
-        },
-        "max_pairwise_loss_pct": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Largest per-task balanced-accuracy regression relative to C-MDL on the slice."
-        }
-      },
-      "results": {
-        "c_mdl": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0, "max_pairwise_loss_pct": 0.0},
-        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 9.2, "max_pairwise_loss_pct": 4.8}
-      }
-    },
-    "negative_only_balance": {
-      "description": "One-class negative training result reported for the paper's practical approximation: MML improves balanced test accuracy over C-MDL with no reported pairwise loss.",
-      "weight": 0.25,
-      "primary_metric": "balanced_accuracy_delta_pct",
-      "metrics": {
-        "balanced_accuracy_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean balanced test accuracy improvement over the C-MDL baseline on the slice tasks."
-        },
-        "tpr_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Mean test true-positive-rate improvement over C-MDL, included to catch all-negative shortcut rules."
-        },
-        "tnr_delta_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Mean test true-negative-rate improvement over C-MDL, included to catch overly broad rules."
-        },
-        "max_pairwise_loss_pct": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Largest per-task balanced-accuracy regression relative to C-MDL on the slice."
-        }
-      },
-      "results": {
-        "c_mdl": {"type": "baseline", "balanced_accuracy_delta_pct": 0.0, "max_pairwise_loss_pct": 0.0},
-        "mml": {"type": "proposed", "balanced_accuracy_delta_pct": 25.9, "max_pairwise_loss_pct": 0.0}
-      }
-    },
     "balanced_general_parity": {
       "description": "Q1/Q5 standard-task constraint: MML remains comparable to C-MDL on ordinary balanced examples.",
-      "weight": 0.15,
+      "weight": 0.2,
       "primary_metric": "balanced_accuracy_delta_pct",
       "metrics": {
         "balanced_accuracy_delta_pct": {
@@ -95,7 +33,7 @@
     },
     "one_example_data_efficiency": {
       "description": "Q3 RandomLearner result at training size 1: MML is more data efficient than C-MDL.",
-      "weight": 0.2,
+      "weight": 0.5,
       "primary_metric": "balanced_accuracy_delta_pct",
       "metrics": {
         "balanced_accuracy_delta_pct": {
@@ -126,7 +64,7 @@
     },
     "generality_prior_ablation": {
       "description": "Q4 RandomLearner ablation at training size 1: predicate generality priors improve MML over uniform predicate priors.",
-      "weight": 0.15,
+      "weight": 0.3,
       "primary_metric": "balanced_accuracy_delta_pct",
       "metrics": {
         "balanced_accuracy_delta_pct": {

@@ -61,35 +61,11 @@ def mean_metric(rows: list[dict], split: str, scorer: str, metric: str) -> float
 def score(input_path: Path, tasks_path: Path) -> dict:
     artifact = json.loads(input_path.read_text())
     rows = attach_recomputed_metrics(artifact["results"], json.loads(tasks_path.read_text()))
-    pos_metrics = paired_metrics(rows, "positive_only_20")
-    neg_metrics = paired_metrics(rows, "negative_only_20")
     one_metrics = paired_metrics(rows, "one_example")
     prior_metrics = paired_metrics(rows, "one_example", proposed="mml", baseline="mml_uniform")
 
     return {
         "experiments": {
-            "positive_only_balance": {
-                "results": {
-                    "c_mdl": {
-                        "balanced_accuracy_delta_pct": 0.0,
-                        "tpr_delta_pct": 0.0,
-                        "tnr_delta_pct": 0.0,
-                        "max_pairwise_loss_pct": 0.0,
-                    },
-                    "mml": pos_metrics,
-                }
-            },
-            "negative_only_balance": {
-                "results": {
-                    "c_mdl": {
-                        "balanced_accuracy_delta_pct": 0.0,
-                        "tpr_delta_pct": 0.0,
-                        "tnr_delta_pct": 0.0,
-                        "max_pairwise_loss_pct": 0.0,
-                    },
-                    "mml": neg_metrics,
-                }
-            },
             "balanced_general_parity": {
                 "results": {
                     "c_mdl": {

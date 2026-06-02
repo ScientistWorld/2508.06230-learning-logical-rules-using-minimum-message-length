@@ -14,10 +14,8 @@ tasks.
 
 ## Evaluation Targets
 
-The reusable gym scores five low-label logical-rule learning settings:
+The reusable gym scores three low-label logical-rule learning settings:
 
-- `positive_only_balance`: all observed training examples are positive.
-- `negative_only_balance`: all observed training examples are negative.
 - `balanced_general_parity`: ordinary balanced labels are available.
 - `one_example_data_efficiency`: only one labelled example is available.
 - `generality_prior_ablation`: the default candidate is compared with a

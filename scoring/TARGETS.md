@@ -1,29 +1,13 @@
 # Evaluation Targets
 
-## Primary: positive_only_balance
-
-Tests whether a learner can infer useful rules when all observed training
-examples are positive.
-- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
-- **Constraint:** `max_pairwise_loss_pct` (lower is better)
-- **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
-
-## Primary: negative_only_balance
-
-Tests whether a learner can infer useful rules when all observed training
-examples are negative.
-- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
-- **Constraint:** `max_pairwise_loss_pct` (lower is better)
-- **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
-
 ## Constraint: balanced_general_parity
 
-Tests whether the one-class gains come without sacrificing ordinary balanced
+Tests whether low-label gains come without sacrificing ordinary balanced
 training settings.
-- **Metric:** `max_pairwise_loss_pct` (lower is better)
-- **Benefit context:** `balanced_accuracy_delta_pct`, `tpr_delta_pct`, and
-  `tnr_delta_pct` should remain close to the reference result rather than
-  showing a large regression.
+- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
+- **Constraint:** `max_pairwise_loss_pct` (lower is better)
+- **Context:** `tpr_delta_pct` and `tnr_delta_pct` show which side of the
+  held-out balance changes.
 - **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
 
 ## Primary: one_example_data_efficiency

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -55,5 +55,14 @@
   the balanced-parity task slice, then regenerated train/test score artifacts.
 - Confirmed `python validate.py --compare` passes after the split calibration.
 
+### [2026-06-02 06:20] - method_runs
+- Independent review found that the package had been claiming Q5
+  ApproxLearner one-class numbers while only implementing RandomLearner.
+- Narrowed the active scoring contract to the implemented RandomLearner claims:
+  balanced parity, one-example data efficiency, and predicate-generality-prior
+  ablation.
+- Kept the current milestone at `method_runs` pending a fresh scheduler run of
+  the corrected package.
+
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Not stopped; submitting a fresh verification job for the corrected package.

@@ -28,3 +28,6 @@
 - [x] Add balanced-task parity scoring target
 - [x] Validate corrected official artifacts after final verification
 - [x] Write final verification report
+- [x] Remove unsupported ApproxLearner/Q5 score claims from active contract
+- [x] Validate narrowed RandomLearner score contract locally
+- [ ] Submit corrected package for scheduler verification

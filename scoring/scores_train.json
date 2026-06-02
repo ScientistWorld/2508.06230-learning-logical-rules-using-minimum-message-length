@@ -32,38 +32,6 @@
     ]
   },
   "experiments": {
-    "positive_only_balance": {
-      "results": {
-        "c_mdl": {
-          "balanced_accuracy_delta_pct": 0.0,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
-        },
-        "mml": {
-          "balanced_accuracy_delta_pct": 10.869565217391305,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 21.73913043478261,
-          "max_pairwise_loss_pct": 0.0
-        }
-      }
-    },
-    "negative_only_balance": {
-      "results": {
-        "c_mdl": {
-          "balanced_accuracy_delta_pct": 0.0,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
-        },
-        "mml": {
-          "balanced_accuracy_delta_pct": 49.42028985507246,
-          "tpr_delta_pct": 100.0,
-          "tnr_delta_pct": -1.1594202898550723,
-          "max_pairwise_loss_pct": 0.0
-        }
-      }
-    },
     "balanced_general_parity": {
       "results": {
         "c_mdl": {

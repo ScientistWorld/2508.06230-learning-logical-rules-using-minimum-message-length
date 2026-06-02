@@ -1,4 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
-milestone: secondary_claims
-notes: "Final verification passed; workspace is ready for gym use at secondary_claims with the documented scaled-task limitation."
+action: submit
+gpus: 0
+test: true
+milestone: method_runs
+notes: "CPU verification job for the corrected RandomLearner-only score contract. It reruns the method, regenerates scores/train/test scores, and validates after all artifacts are written."

@@ -11,38 +11,6 @@
     "train_scores": "scoring/scores_train.json"
   },
   "experiments": {
-    "positive_only_balance": {
-      "results": {
-        "c_mdl": {
-          "balanced_accuracy_delta_pct": 0.0,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
-        },
-        "mml": {
-          "balanced_accuracy_delta_pct": 50.0,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 100.0,
-          "max_pairwise_loss_pct": 0.0
-        }
-      }
-    },
-    "negative_only_balance": {
-      "results": {
-        "c_mdl": {
-          "balanced_accuracy_delta_pct": 0.0,
-          "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
-        },
-        "mml": {
-          "balanced_accuracy_delta_pct": 50.0,
-          "tpr_delta_pct": 100.0,
-          "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
-        }
-      }
-    },
     "balanced_general_parity": {
       "results": {
         "c_mdl": {

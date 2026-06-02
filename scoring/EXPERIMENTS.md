@@ -1,18 +1,5 @@
 # Experiment Overview
 
-## positive_only_balance
-
-This experiment tests whether the system remains useful when training data
-contains only positive examples. It is designed to catch degenerate learners
-that explain the observed labels by predicting every possible test atom as
-positive.
-
-## negative_only_balance
-
-This experiment tests whether the system remains useful when training data
-contains only negative examples. It checks whether a learner can avoid a
-degenerate rule set while still identifying positive held-out atoms.
-
 ## balanced_general_parity
 
 This experiment checks the no-sacrifice side of the claim. It uses the same

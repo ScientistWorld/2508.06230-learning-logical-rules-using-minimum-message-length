@@ -13,9 +13,9 @@
 - The corrected compute job `ff3ad6bd-5e4` ran the end-to-end reproduction,
   wrote method artifacts, wrote `scoring/scores.json`, and passed
   `python validate.py --compare`.
-- The core one-class imbalance claim is reproduced: MML improves balanced
-  accuracy over C-MDL on positive-only and negative-only training splits while
-  preserving the max-pairwise-loss constraint.
+- The current active score contract is narrowed to the RandomLearner claims
+  that this implementation actually runs: balanced parity, one-example data
+  efficiency, and predicate-generality-prior ablation.
 - Added task-specific background predicates so the one-example and
   generality-prior experiments expose the paper's intended inductive-bias
   effect instead of being tied under both objectives.
@@ -52,10 +52,6 @@
 ## Results
 
 - Current validated scores:
-  - `positive_only_balance`: MML delta +12.5 percentage points, max pairwise
-    loss 0.0, compared with the paper's +9.2 and max-loss constraint 4.8.
-  - `negative_only_balance`: MML delta +49.444 percentage points, max pairwise
-    loss 0.0, compared with the paper's +25.9 and max-loss constraint 0.0.
   - `balanced_general_parity`: MML delta +0.278 percentage points, max
     pairwise loss 0.0, measuring the no-sacrifice side of the claim.
   - `one_example_data_efficiency`: MML delta +8.333 percentage points,
@@ -63,17 +59,18 @@
   - `generality_prior_ablation`: MML with the default configuration improves
     over the less informative ablation by +6.25 percentage points, compared
     with the paper's +6.6.
-- Current milestone: `secondary_claims`.
+- Current milestone: `method_runs` pending a fresh scheduler run of the
+  corrected score contract.
 - Current train/test parity slices: train has 23 tasks with MML balanced
   delta +0.290 and max pairwise loss 0.0; test has 1 disjoint task with MML
   balanced delta 0.0 and max pairwise loss 0.0.
 
 ## Remaining
 
-- Higher milestones would require reproducing the unavailable original
-  benchmark suite, adding broad balanced/noisy task matrices, or implementing
-  the larger CP-SAT APPROXLEARNER search. The packaged environment is usable for
-  future agents at the current `secondary_claims` state.
+- Re-run the corrected package through the scheduler. If it passes,
+  `core_claim` is defensible for the RandomLearner data-efficiency claim.
+- Higher milestones require implementing the CP-SAT APPROXLEARNER search before
+  reintroducing the paper's Q5 positive-only/negative-only reference numbers.
 
 ## Issues
 
@@ -99,6 +96,10 @@
   `test_tpr`, and `test_tnr` values written by `method/`. This is now fixed by
   `eval/program_eval.py`, which parses the emitted rules and recomputes metrics
   without importing from `method/`.
+- Independent review found that prior scoring mixed Q5 ApproxLearner reference
+  numbers with a RandomLearner implementation. The active reference and scores
+  have been narrowed to the implemented RandomLearner claims; ApproxLearner is
+  documented as remaining work.
 - The prior fixed per-literal syntax cost has been removed because it was not
   part of the paper's syntax message. To keep the scaled benchmark nontrivial,
   broad synthetic tasks now include a universal distractor predicate rather
@@ -118,4 +119,5 @@
 - The implementation reproduces RANDOMLEARNER-style exact scoring, not the
   CP-SAT APPROXLEARNER. This is a scaled procedural subset: candidate programs
   are generated and scored exactly with the paper's MML/C-MDL objectives, but
-  the large CP-SAT search is left for future expansion.
+  the large CP-SAT search is left for future expansion. Q5 ApproxLearner
+  one-class numbers are therefore not part of the active scoring contract.
