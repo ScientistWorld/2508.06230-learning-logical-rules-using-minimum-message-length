@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Disjoint 10-task train / 14-task held-out test split; 32 train metrics, 32 test metrics; MML primary gaps are +4.29, +0.19, +5.71, +2.14 pct points for positive, negative, one-example, and prior-ablation respectively; python validate.py passes."
+notes: "Packaging audit complete: no external artifacts needed; entrypoint scripts now resolve paths relative to the fresh clone."
