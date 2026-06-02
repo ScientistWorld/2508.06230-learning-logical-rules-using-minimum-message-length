@@ -64,8 +64,8 @@
     over the less informative ablation by +6.25 percentage points, compared
     with the paper's +6.6.
 - Current milestone: `secondary_claims`.
-- Current train/test parity slices: train has 14 tasks with MML balanced
-  delta +0.476 and max pairwise loss 0.0; test has 10 disjoint tasks with MML
+- Current train/test parity slices: train has 23 tasks with MML balanced
+  delta +0.290 and max pairwise loss 0.0; test has 1 disjoint task with MML
   balanced delta 0.0 and max pairwise loss 0.0.
 
 ## Remaining

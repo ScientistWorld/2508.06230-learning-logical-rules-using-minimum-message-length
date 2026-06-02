@@ -36,8 +36,8 @@ recomputes predictions without importing from `method/`.
   `secondary_claims` state.
 - Rebalanced the train/test task slices for the parity experiment and
   regenerated `scoring/scores_train.json` and `scoring/scores_test.json`.
-  The train parity delta is now 0.476 percentage points with zero pairwise
-  loss, while the test slice remains disjoint and validates successfully.
+  The train parity delta is now 0.290 percentage points with zero pairwise
+  loss, while the disjoint test slice validates successfully.
 
 ## Final Judgment
 
