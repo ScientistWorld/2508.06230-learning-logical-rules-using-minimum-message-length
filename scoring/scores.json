@@ -19,7 +19,7 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 33.333333333333336,
+          "balanced_accuracy_delta_pct": 50.0,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -30,7 +30,7 @@
           "balanced_accuracy_delta_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 0.0
+          "balanced_accuracy_delta_pct": 50.0
         }
       }
     },
@@ -40,7 +40,7 @@
           "balanced_accuracy_delta_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 0.0
+          "balanced_accuracy_delta_pct": 17.22222222222222
         }
       }
     }

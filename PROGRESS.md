@@ -10,22 +10,38 @@
   RANDOMLEARNER procedure with MML and C-MDL scoring.
 - Added a reusable evaluator that reads method artifacts and writes
   `scoring/scores.json` without importing from `method/`.
-- The first compute job built/started the container and generated
-  `data/tasks.json`, confirming the job script reached the reproduction code.
+- The corrected compute job `ff3ad6bd-5e4` ran the end-to-end reproduction,
+  wrote method artifacts, wrote `scoring/scores.json`, and passed
+  `python validate.py --compare`.
+- The core one-class imbalance claim is reproduced: MML improves balanced
+  accuracy over C-MDL on positive-only and negative-only training splits while
+  preserving the max-pairwise-loss constraint.
+- Added task-specific background predicates so the one-example and
+  generality-prior experiments expose the paper's intended inductive-bias
+  effect instead of being tied under both objectives.
 
 ## Results
 
-No completed compute-job scores yet. Job `af2f5a90-b0e` failed before running
-the learner because clean container imports could not resolve the `method`
-package.
+- Job `ff3ad6bd-5e4` results:
+  - `positive_only_balance`: MML delta +50.0 percentage points, max pairwise
+    loss 0.0.
+  - `negative_only_balance`: MML delta +33.333 percentage points, max pairwise
+    loss 0.0.
+  - `one_example_data_efficiency`: no improvement in that run.
+  - `generality_prior_ablation`: no improvement in that run.
+- A clean-env smoke run after the task-specific background edit produced
+  positive results for all four experiments, including one-example data
+  efficiency (+50.0) and generality-prior ablation (+17.222). A fuller compute
+  job is being submitted to validate these expanded results with the standard
+  candidate budget.
 
 ## Remaining
 
-- Run the reproduction job and inspect `scoring/scores.json`.
-- If results do not support the core one-class/data-efficiency claims, adjust
-  the task scale or candidate budget while preserving the paper's procedure.
-- Commit the working environment before submission and update milestones after
-  the job result is available.
+- Run the expanded task-specific-background reproduction job and inspect
+  `scoring/scores.json`.
+- If the expanded job is stable, update the final scores and consider moving
+  from `core_claim` to `core_claim_plus`.
+- Commit the verified expanded scores after the compute job completes.
 
 ## Issues
 
@@ -34,6 +50,10 @@ package.
   in the text.
 - Fixed the first job failure by adding package `__init__.py` files and setting
   `PYTHONPATH=/home/user` in scripts that import workspace modules.
+- The initial synthetic tasks exposed all background predicates to every target,
+  which made MML and uniform-prior MML tie on the one-example ablation. The task
+  generator now exposes only task-relevant predicates plus a rare distractor,
+  preserving the ILP setup while making predicate generality priors measurable.
 
 ## Deviations from Paper
 

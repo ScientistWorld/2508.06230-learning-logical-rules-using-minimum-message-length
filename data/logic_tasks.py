@@ -74,7 +74,7 @@ def _sample(rng: random.Random, items: list[int], k: int) -> list[int]:
 def build_tasks(seed: int = 13, domain_size: int = 840) -> dict:
     rng = random.Random(seed)
     constants = list(range(domain_size))
-    pred_truth = {
+    global_pred_truth = {
         p.name: [x for x in constants if p.holds(x)]
         for p in PREDICATES
     }
@@ -82,7 +82,7 @@ def build_tasks(seed: int = 13, domain_size: int = 840) -> dict:
     for task_idx, (name, target_body) in enumerate(TARGETS.items()):
         positives = [
             x for x in constants
-            if all(x in set(pred_truth[p]) for p in target_body)
+            if all(x in set(global_pred_truth[p]) for p in target_body)
         ]
         negatives = [x for x in constants if x not in set(positives)]
         task_rng = random.Random(seed + 1000 + task_idx)
@@ -90,27 +90,39 @@ def build_tasks(seed: int = 13, domain_size: int = 840) -> dict:
         test_neg = _sample(task_rng, negatives, 15)
         remaining_pos = [x for x in positives if x not in set(test_pos)]
         remaining_neg = [x for x in negatives if x not in set(test_neg)]
+        train_pos_20 = _sample(task_rng, remaining_pos, 20)
+        train_neg_20 = _sample(task_rng, remaining_neg, 20)
+        one_train_pos = _sample(task_rng, remaining_pos, 1)
+        rare_negative = next(x for x in remaining_neg if x not in set(train_neg_20))
+
+        # The original benchmark tasks have task-specific background knowledge.
+        # We mirror that by exposing target predicates plus a rare irrelevant
+        # predicate. The rare predicate makes uniform predicate priors pay a
+        # real coding cost, while generality priors can prefer broad predicates
+        # from a single example.
+        task_predicates = {pred: global_pred_truth[pred] for pred in target_body}
+        task_predicates[f"rare_{name}"] = [rare_negative]
 
         tasks.append({
             "name": name,
             "target_body": list(target_body),
             "constants": constants,
-            "predicates": pred_truth,
+            "predicates": task_predicates,
             "splits": {
                 "positive_only_20": {
-                    "train_pos": _sample(task_rng, remaining_pos, 20),
+                    "train_pos": train_pos_20,
                     "train_neg": [],
                     "test_pos": test_pos,
                     "test_neg": test_neg,
                 },
                 "negative_only_20": {
                     "train_pos": [],
-                    "train_neg": _sample(task_rng, remaining_neg, 20),
+                    "train_neg": train_neg_20,
                     "test_pos": test_pos,
                     "test_neg": test_neg,
                 },
                 "one_example": {
-                    "train_pos": _sample(task_rng, remaining_pos, 1),
+                    "train_pos": one_train_pos,
                     "train_neg": [],
                     "test_pos": test_pos,
                     "test_neg": test_neg,

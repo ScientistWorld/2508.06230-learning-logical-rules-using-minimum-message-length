@@ -10,6 +10,9 @@
 - [x] Fill target/constraint/direction docs
 - [x] Run first compute job
 - [x] Analyze first job failure
-- [ ] Run corrected compute job
-- [ ] Analyze corrected job results
-- [ ] Update milestone after verified run
+- [x] Run corrected compute job
+- [x] Analyze corrected job results
+- [x] Update milestone after verified run
+- [x] Patch task generator for expanded one-example/prior experiments
+- [ ] Run expanded reproduction job
+- [ ] Analyze expanded job results

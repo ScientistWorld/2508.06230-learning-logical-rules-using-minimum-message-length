@@ -211,7 +211,7 @@ def random_programs(task: dict, rng: random.Random, trials: int, max_rule_size: 
     for rule in rules:
         programs.add(Program((rule,)))
     for _ in range(trials):
-        c = rng.randint(1, max_clauses)
+        c = rng.randint(1, min(max_clauses, len(rules)))
         picked = tuple(sorted(rng.sample(rules, c), key=lambda r: r.body))
         programs.add(Program(picked))
     return list(programs)
