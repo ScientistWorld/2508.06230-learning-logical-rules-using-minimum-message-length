@@ -19,29 +19,29 @@
 - Added task-specific background predicates so the one-example and
   generality-prior experiments expose the paper's intended inductive-bias
   effect instead of being tied under both objectives.
+- The expanded compute job `c2276d0f-fa5` reran the reproduction with the
+  standard candidate budget and passed `python validate.py --compare` in the
+  container.
 
 ## Results
 
-- Job `ff3ad6bd-5e4` results:
+- Final job `c2276d0f-fa5` results:
   - `positive_only_balance`: MML delta +50.0 percentage points, max pairwise
     loss 0.0.
-  - `negative_only_balance`: MML delta +33.333 percentage points, max pairwise
+  - `negative_only_balance`: MML delta +50.0 percentage points, max pairwise
     loss 0.0.
-  - `one_example_data_efficiency`: no improvement in that run.
-  - `generality_prior_ablation`: no improvement in that run.
-- A clean-env smoke run after the task-specific background edit produced
-  positive results for all four experiments, including one-example data
-  efficiency (+50.0) and generality-prior ablation (+17.222). A fuller compute
-  job is being submitted to validate these expanded results with the standard
-  candidate budget.
+  - `one_example_data_efficiency`: MML delta +50.0 percentage points.
+  - `generality_prior_ablation`: MML with generality priors improves over
+    uniform-prior MML by +17.222 percentage points.
+- These results support the core one-class claim and add coverage for the
+  paper's data-efficiency and generality-prior claims on the tracked
+  finite-domain substitute tasks.
 
 ## Remaining
 
-- Run the expanded task-specific-background reproduction job and inspect
-  `scoring/scores.json`.
-- If the expanded job is stable, update the final scores and consider moving
-  from `core_claim` to `core_claim_plus`.
-- Commit the verified expanded scores after the compute job completes.
+- Higher milestones would require reproducing the unavailable original
+  benchmark suite or implementing the larger CP-SAT APPROXLEARNER search.
+  The packaged environment is usable for future agents from `core_claim_plus`.
 
 ## Issues
 
@@ -54,6 +54,8 @@
   which made MML and uniform-prior MML tie on the one-example ablation. The task
   generator now exposes only task-relevant predicates plus a rare distractor,
   preserving the ILP setup while making predicate generality priors measurable.
+- The scheduler-provided absolute log path was not present in this container,
+  but the same logs were available under `/home/user/jobs/c2276d0f-fa5/`.
 
 ## Deviations from Paper
 

@@ -14,5 +14,7 @@
 - [x] Analyze corrected job results
 - [x] Update milestone after verified run
 - [x] Patch task generator for expanded one-example/prior experiments
-- [ ] Run expanded reproduction job
-- [ ] Analyze expanded job results
+- [x] Run expanded reproduction job
+- [x] Analyze expanded job results
+- [x] Validate final `scoring/scores.json`
+- [x] Mark final milestone and stop condition

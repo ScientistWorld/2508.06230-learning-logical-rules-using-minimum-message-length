@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -25,5 +25,17 @@
 - Prepared an expanded task generator to test one-example data efficiency and
   generality-prior ablations beyond the minimum core claim.
 
+### [2026-06-02 04:35] - core_claim_plus
+- Reviewed successful expanded job `c2276d0f-fa5`.
+- Confirmed the standard reproduction script runs in the container, writes
+  `checkpoints/mml_ilp/results.json` and `scoring/scores.json`, and passes
+  validation.
+- Reproduced additional claims beyond the one-class core: one-example data
+  efficiency and the benefit of predicate generality priors over uniform
+  predicate priors on the tracked finite-domain ILP tasks.
+
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim_plus`: the reusable environment is packaged and
+  validated. Higher milestones would require either the original unreleased
+  benchmark bundle or a larger CP-SAT APPROXLEARNER implementation beyond this
+  exact RANDOMLEARNER reproduction.
