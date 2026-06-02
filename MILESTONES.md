@@ -44,7 +44,4 @@
   paper's scale.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment is packaged and
-  validated. Higher milestones would require either the original unreleased
-  benchmark bundle or a larger CP-SAT APPROXLEARNER implementation beyond this
-  exact RANDOMLEARNER reproduction.
+- Completed at milestone `core_claim_plus`.

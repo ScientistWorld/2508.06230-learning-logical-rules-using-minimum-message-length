@@ -1,26 +1,176 @@
+# Overview
+
+- **Paper ID:** 2508.06230
+- **Title:** Learning Logical Rules Using Minimum Message Length
+- **Domain:** Inductive Logic Programming / Probabilistic Logic
+- **TL;DR:** The paper replaces an MDL-style ILP objective with a Bayesian MML
+  message-length objective that better handles sparse and one-class examples.
+
+## Short Summary
+
+The paper studies learning logical rules from examples and background
+knowledge, especially when examples are noisy, sparse, or imbalanced. It derives
+a two-part MML cost for probabilistic wrappers around deterministic Datalog
+programs and compares this cost to C-MDL. The reported experiments show similar
+performance on standard balanced/noisy tasks, but better performance when only
+few examples or one class of examples are available.
+
+## Key Results
+
+- On exclusively positive examples, MML improves over C-MDL by 9.2 percentage
+  points in balanced accuracy.
+- On exclusively negative examples, MML improves over C-MDL by 25.9 percentage
+  points.
+- With one training example, MML improves over C-MDL by 6.8 percentage points,
+  and generality priors improve over uniform predicate priors by 6.6 points.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+The task is to learn logical rules from finite relational background knowledge
+and labelled ground examples when the labels may be sparse, noisy, or strongly
+imbalanced. A successful learner should return a compact hypothesis that
+generalises beyond the observed examples instead of merely fitting the labelled
+training atoms.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Many scientific and symbolic-learning problems have few labelled relational
+examples, and sometimes only examples from one class. A useful ILP learner must
+still infer rules that make accurate predictions on unseen atoms.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success is measured by balanced test accuracy on held-out positive and negative
+examples. The most important settings are one-class training sets and very small
+training sets, where a method must avoid degenerate all-positive or all-negative
+rules while keeping good predictive accuracy.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper formulates ILP hypothesis selection as a Bayesian minimum message
+length problem. A deterministic Datalog program is wrapped as a probabilistic
+logic program with two parameters: one for entailed atoms and one for
+non-entailed atoms. The selected hypothesis is the one with the shortest
+two-part message: the hypothesis plus the examples given the hypothesis.
+
+## Approach
+
+The message length combines syntax cost, continuous theta-parameter cost,
+coverage cost, atom-selection likelihood, and label likelihood. Predicate costs
+use predicate generality in the Herbrand base, so more general predicates can
+receive shorter codes than rare predicates. The paper compares this score with
+C-MDL, whose cost is deterministic program size plus training errors.
+
+The paper gives two learners. RANDOMLEARNER samples many candidate Datalog
+programs from the syntactic bias, evaluates exact MML and C-MDL costs, and
+keeps the lowest-cost hypothesis for each score. APPROXLEARNER generates and
+tests candidate rules, then uses CP-SAT with a piecewise-linear approximation
+of MML to search over rule combinations.
+
+## Main Claims
+
+The central claim is that MML selects logical rules that are more robust to
+few-shot and one-class example imbalance than C-MDL, while performing similarly
+on ordinary balanced/noisy tasks. A secondary claim is that explicit predicate
+generality priors improve data efficiency compared with uniform predicate
+priors.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The primary metric is balanced test accuracy, averaged over tasks. Reported
+scores use pairwise percentage-point differences relative to a reference
+learner on the same task and split. Higher balanced-accuracy delta is better.
+
+For one-class settings, `max_pairwise_loss_pct` is a constraint metric: it is
+the worst task-level loss of the proposed learner relative to the reference
+learner. Lower is better because the paper claims improvement without large
+losses on individual tasks.
+
+## Baselines and Targets
+
+The paper compares against C-MDL, a minimum-description-length ILP cost equal
+to program size plus false positives plus false negatives. The reported numeric
+targets available from the paper are:
+
+- Exclusively positive examples: MML improves over C-MDL by 9.2 +/- 2.7
+  percentage points, with maximum loss 4.8 percentage points.
+- Exclusively negative examples: MML improves over C-MDL by 25.9 +/- 4.0
+  percentage points, with maximum loss 0.0 percentage points.
+- One training example: MML improves over C-MDL by 6.8 +/- 2.4 percentage
+  points.
+- One training example with predicate generality priors: standard MML improves
+  over MML with uniform predicate priors by 6.6 +/- 2.6 percentage points.
+
+## Evaluation Protocol
+
+The reusable evaluator reads a method artifact containing per-task predictions
+or scored task rows, computes per-task balanced test accuracy, and writes
+`scoring/scores.json`. It does not import from `method/`. The reproduction uses
+fixed finite-domain ILP tasks with held-out positive and negative examples so
+future methods are evaluated on the same examples.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 03:50] - none
+- Read the paper and identified the ILP/MML method, C-MDL baseline, datasets,
+  metrics, and reported numeric claims.
+- Implemented the initial finite-domain RANDOMLEARNER reproduction and prepared
+  a CPU job to test it end-to-end.
+
+### [2026-06-02 04:05] - none
+- Reviewed failed job `af2f5a90-b0e`.
+- Diagnosed the failure as a clean-environment Python package import issue and
+  patched the workspace scripts/packages before resubmission.
+
+### [2026-06-02 04:20] - core_claim
+- Reviewed successful job `ff3ad6bd-5e4`.
+- Verified the end-to-end reproduction writes method artifacts and passes
+  `python validate.py --compare`.
+- Reproduced the core one-class imbalance claim: MML improves balanced
+  accuracy over C-MDL on positive-only and negative-only splits with no
+  reproduced max-pairwise-loss penalty.
+- Prepared an expanded task generator to test one-example data efficiency and
+  generality-prior ablations beyond the minimum core claim.
+
+### [2026-06-02 04:35] - core_claim_plus
+- Reviewed successful expanded job `c2276d0f-fa5`.
+- Confirmed the standard reproduction script runs in the container, writes
+  `checkpoints/mml_ilp/results.json` and `scoring/scores.json`, and passes
+  validation.
+- Reproduced additional claims beyond the one-class core: one-example data
+  efficiency and the benefit of predicate generality priors over uniform
+  predicate priors on the tracked finite-domain ILP tasks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
