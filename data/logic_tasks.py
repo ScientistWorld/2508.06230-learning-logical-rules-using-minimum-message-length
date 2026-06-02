@@ -105,10 +105,8 @@ def build_tasks(seed: int = 13, domain_size: int = 2000) -> dict:
         rare_negative = next(x for x in remaining_neg if x not in set(train_neg_20))
 
         # The original benchmark tasks have task-specific background knowledge.
-        # We mirror that by exposing target predicates plus a rare irrelevant
-        # predicate. The rare predicate makes uniform predicate priors pay a
-        # real coding cost, while generality priors can prefer broad predicates
-        # from a single example.
+        # We mirror that by exposing target predicates plus an irrelevant rare
+        # predicate so the low-label splits remain nontrivial.
         task_predicates = {pred: global_pred_truth[pred] for pred in target_body}
         task_predicates[f"rare_{name}"] = [rare_negative]
         if name.startswith("broad_"):

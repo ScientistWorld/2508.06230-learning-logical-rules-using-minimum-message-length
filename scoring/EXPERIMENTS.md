@@ -17,7 +17,7 @@ degenerate rule set while still identifying positive held-out atoms.
 
 This experiment checks the no-sacrifice side of the claim. It uses the same
 tasks with ordinary balanced training labels and measures whether the method
-stays comparable to the C-MDL baseline instead of trading one-class gains for
+stays comparable to the reference result instead of trading one-class gains for
 standard-setting regressions.
 
 ## one_example_data_efficiency
@@ -28,6 +28,6 @@ measured on a balanced held-out set.
 
 ## generality_prior_ablation
 
-This experiment checks whether the claimed prior preference matters in the
-low-label setting. It compares the standard configuration against a version
-with a less informative predicate prior.
+This experiment checks whether an important inductive-bias component matters in
+the low-label setting. It compares the default configuration against a
+deliberately less informative configuration.

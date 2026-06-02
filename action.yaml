@@ -1,6 +1,4 @@
 # The system reads this file after the turn ends.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "Regenerate corrected MML RANDOMLEARNER artifacts with independent rule evaluation, exact documented syntax cost, and balanced parity scoring. Expected to pass validate.py --compare and support core_claim if results match the smoke pattern."
+action: done
+milestone: secondary_claims
+notes: "Final verification passed; workspace is ready for gym use at secondary_claims with the documented scaled-task limitation."

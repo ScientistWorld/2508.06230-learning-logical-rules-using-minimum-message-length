@@ -42,37 +42,32 @@
   match the paper's documented equations and worked example more closely.
 - Added a balanced-general parity target so the scores measure the
   no-sacrifice side of the paper's claim, not only one-class benefits.
+- Final verification confirmed the corrected package passes
+  `python validate.py --compare`, including train/test checks and evaluator
+  independence from `method/`.
 
 ## Results
 
-- Last fully validated scores before the correction:
+- Current validated scores:
   - `positive_only_balance`: MML delta +12.5 percentage points, max pairwise
-    loss 0.0, compared with the paper's +9.2.
+    loss 0.0, compared with the paper's +9.2 and max-loss constraint 4.8.
   - `negative_only_balance`: MML delta +49.444 percentage points, max pairwise
-    loss 0.0, compared with the paper's +25.9 and reported maximum possible
-    improvement of 50.0.
+    loss 0.0, compared with the paper's +25.9 and max-loss constraint 0.0.
+  - `balanced_general_parity`: MML delta +0.278 percentage points, max
+    pairwise loss 0.0, measuring the no-sacrifice side of the claim.
   - `one_example_data_efficiency`: MML delta +8.333 percentage points,
     compared with the paper's +6.8.
-  - `generality_prior_ablation`: MML with generality priors improves over
-    uniform-prior MML by +6.25 percentage points, compared with the paper's
-    +6.6.
-- A local 100-candidate smoke run of the corrected package produced the
-  expected qualitative pattern: positive-only MML delta +12.5 points,
-  negative-only +49.444 points, balanced-general parity max loss 0.0,
-  one-example +12.5 points, and generality-prior ablation +4.722 points.
-  These smoke numbers are not the official result; the corrected default run is
-  being submitted to regenerate `data/tasks.json`, `checkpoints/`, and
-  `scoring/scores.json` in the container.
-- Current milestone: `method_runs` pending the fresh corrected scheduler run.
+  - `generality_prior_ablation`: MML with the default configuration improves
+    over the less informative ablation by +6.25 percentage points, compared
+    with the paper's +6.6.
+- Current milestone: `secondary_claims`.
 
 ## Remaining
 
-- Regenerate the official artifacts with the corrected method/evaluator and run
-  `python validate.py --compare` in the container.
 - Higher milestones would require reproducing the unavailable original
   benchmark suite, adding broad balanced/noisy task matrices, or implementing
   the larger CP-SAT APPROXLEARNER search. The packaged environment is usable for
-  future agents beyond the current corrected `method_runs` state.
+  future agents at the current `secondary_claims` state.
 
 ## Issues
 
@@ -102,6 +97,9 @@
   part of the paper's syntax message. To keep the scaled benchmark nontrivial,
   broad synthetic tasks now include a universal distractor predicate rather
   than altering the MML objective.
+- Final verification found method details in method-agnostic documentation;
+  those descriptions were rewritten to describe only the problem, artifact
+  contract, and evaluation goals.
 
 ## Deviations from Paper
 

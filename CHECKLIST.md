@@ -26,4 +26,5 @@
 - [x] Replace method-emitted metric scoring with independent rule evaluation
 - [x] Remove undocumented MML literal tax and correct worked-example costs
 - [x] Add balanced-task parity scoring target
-- [ ] Regenerate corrected official artifacts in a scheduler job
+- [x] Validate corrected official artifacts after final verification
+- [x] Write final verification report

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -39,5 +39,17 @@
 - Demoted the active milestone pending a fresh scheduler run of the corrected
   package; a small local smoke run confirms the corrected method executes.
 
+### [2026-06-02 05:40] - secondary_claims
+- Final verification confirmed `python validate.py --compare` passes with the
+  corrected method artifacts, top-level scores, train/test scores, import
+  separation, and method-output evaluation checks.
+- Confirmed the scored reproduction covers the core one-class imbalance claim,
+  the balanced-setting no-sacrifice constraint, the one-example data-efficiency
+  claim, and the inductive-bias ablation on the tracked scaled ILP tasks.
+- Cleaned method-agnostic documentation so from-scratch scientists can read
+  the problem and experiment descriptions without receiving implementation
+  details from the paper's method.
+
 ## Stop Justification
-- Fresh corrected package submitted for validation; no stop condition yet.
+- Final verification completed; workspace is ready for gym use at
+  `secondary_claims` with the documented scaled-task limitation.
