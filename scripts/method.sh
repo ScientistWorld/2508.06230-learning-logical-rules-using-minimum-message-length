@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:${PYTHONPATH}}
 
 python data/logic_tasks.py --output data/tasks.json
 python method/run_mml_ilp.py \

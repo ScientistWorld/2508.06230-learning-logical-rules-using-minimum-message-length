@@ -8,6 +8,8 @@
 - [x] Implement evaluator that writes `scoring/scores.json`
 - [x] Fill `scoring/reference.json`
 - [x] Fill target/constraint/direction docs
-- [ ] Run compute job
-- [ ] Analyze job results
+- [x] Run first compute job
+- [x] Analyze first job failure
+- [ ] Run corrected compute job
+- [ ] Analyze corrected job results
 - [ ] Update milestone after verified run

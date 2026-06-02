@@ -10,10 +10,14 @@
   RANDOMLEARNER procedure with MML and C-MDL scoring.
 - Added a reusable evaluator that reads method artifacts and writes
   `scoring/scores.json` without importing from `method/`.
+- The first compute job built/started the container and generated
+  `data/tasks.json`, confirming the job script reached the reproduction code.
 
 ## Results
 
-No compute-job results yet. A CPU smoke/full job is prepared in `scripts/run.sh`.
+No completed compute-job scores yet. Job `af2f5a90-b0e` failed before running
+the learner because clean container imports could not resolve the `method`
+package.
 
 ## Remaining
 
@@ -28,6 +32,8 @@ No compute-job results yet. A CPU smoke/full job is prepared in `scripts/run.sh`
 - The paper reports few exact numeric values and no absolute accuracy tables, so
   `reference.json` uses only the numeric deltas and max-loss constraints stated
   in the text.
+- Fixed the first job failure by adding package `__init__.py` files and setting
+  `PYTHONPATH=/home/user` in scripts that import workspace modules.
 
 ## Deviations from Paper
 
