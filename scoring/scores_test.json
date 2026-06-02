@@ -1,0 +1,90 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "task_count": 12,
+    "tasks": [
+      "broad_1",
+      "broad_11",
+      "broad_13",
+      "broad_15",
+      "broad_17",
+      "broad_3",
+      "broad_5",
+      "broad_7",
+      "broad_9",
+      "large_and_mod5_3",
+      "odd",
+      "small"
+    ],
+    "inputs": [
+      "/home/user/checkpoints/mml_ilp/results.json"
+    ],
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "positive_only_balance": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": 12.5,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 25.0,
+          "max_pairwise_loss_pct": 0.0
+        }
+      }
+    },
+    "negative_only_balance": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": 49.44444444444444,
+          "tpr_delta_pct": 100.0,
+          "tnr_delta_pct": -1.111111111111111,
+          "max_pairwise_loss_pct": 0.0
+        }
+      }
+    },
+    "one_example_data_efficiency": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": 8.333333333333334,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 16.666666666666668,
+          "max_pairwise_loss_pct": 0.0
+        }
+      }
+    },
+    "generality_prior_ablation": {
+      "results": {
+        "mml_uniform_priors": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": 4.166666666666667,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 8.333333333333334,
+          "max_pairwise_loss_pct": 0.0
+        }
+      }
+    }
+  }
+}
