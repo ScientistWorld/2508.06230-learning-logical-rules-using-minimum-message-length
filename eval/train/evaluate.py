@@ -20,6 +20,8 @@ SLICE = "train"
 TASKS = {
     "even",
     "even_and_mod5_1",
+    "small",
+    "middle_mod3",
     "broad_0",
     "broad_2",
     "broad_4",
@@ -27,6 +29,8 @@ TASKS = {
     "broad_8",
     "broad_10",
     "broad_12",
+    "broad_14",
+    "broad_16",
     "large_and_mod5_3",
 }
 

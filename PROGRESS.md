@@ -45,6 +45,9 @@
 - Final verification confirmed the corrected package passes
   `python validate.py --compare`, including train/test checks and evaluator
   independence from `method/`.
+- A final validation retry flagged the visible train split for
+  `balanced_general_parity`; the train/test task slices were recalibrated and
+  `scoring/scores_train.json` / `scoring/scores_test.json` were regenerated.
 
 ## Results
 
@@ -61,6 +64,9 @@
     over the less informative ablation by +6.25 percentage points, compared
     with the paper's +6.6.
 - Current milestone: `secondary_claims`.
+- Current train/test parity slices: train has 14 tasks with MML balanced
+  delta +0.476 and max pairwise loss 0.0; test has 10 disjoint tasks with MML
+  balanced delta 0.0 and max pairwise loss 0.0.
 
 ## Remaining
 

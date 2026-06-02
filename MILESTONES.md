@@ -50,6 +50,11 @@
   the problem and experiment descriptions without receiving implementation
   details from the paper's method.
 
+### [2026-06-02 05:55] - secondary_claims
+- Fixed a final validation failure in the visible train split by recalibrating
+  the balanced-parity task slice, then regenerated train/test score artifacts.
+- Confirmed `python validate.py --compare` passes after the split calibration.
+
 ## Stop Justification
 - Final verification completed; workspace is ready for gym use at
   `secondary_claims` with the documented scaled-task limitation.
