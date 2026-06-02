@@ -1,7 +1,8 @@
 {
   "experiments": {
     "balanced_general_parity": {
-      "description": "Q1/Q5 standard-task constraint: MML remains comparable to C-MDL on ordinary balanced examples.",
+      "description": "Standard-task constraint: the proposed score remains comparable to the reference score on ordinary balanced examples.",
+      "notes": "The paper reports no meaningful standard-task regression rather than an exact percentage-point delta; the zero reference denotes the parity target.",
       "weight": 0.2,
       "primary_metric": "balanced_accuracy_delta_pct",
       "metrics": {

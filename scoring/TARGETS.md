@@ -19,8 +19,8 @@ Tests whether a learner can generalise from a single labelled training example.
 
 ## Ablation: generality_prior_ablation
 
-Tests whether a configured inductive-bias component affects single-example
-generalisation.
+Tests whether the default allowed configuration affects single-example
+generalisation relative to a matched less-informative configuration.
 - **Metric:** `balanced_accuracy_delta_pct` (higher is better)
 - **Paper context:** the reported size-1 improvement is `+6.6 +/- 2.6%`.
 - **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`

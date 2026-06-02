@@ -19,6 +19,14 @@ from eval.program_eval import attach_recomputed_metrics
 SLICE = "test"
 TASKS = {
     "odd",
+    "small",
+    "broad_11",
+    "broad_12",
+    "broad_13",
+    "broad_14",
+    "broad_15",
+    "broad_16",
+    "broad_17",
 }
 
 

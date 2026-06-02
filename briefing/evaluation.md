@@ -18,8 +18,8 @@ The reusable gym scores three low-label logical-rule learning settings:
 
 - `balanced_general_parity`: ordinary balanced labels are available.
 - `one_example_data_efficiency`: only one labelled example is available.
-- `generality_prior_ablation`: the default candidate is compared with a
-  deliberately less informative configuration.
+- `generality_prior_ablation`: the submitted default result is compared with a
+  matched less informative configuration.
 
 The paper-reported reference values for these settings are recorded in
 `scoring/reference.json`.

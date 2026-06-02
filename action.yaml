@@ -1,6 +1,4 @@
 # The system reads this file after the turn ends.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU verification job for the corrected RandomLearner-only score contract. It reruns the method, regenerates scores/train/test scores, and validates after all artifacts are written."
+action: done
+milestone: secondary_claims
+notes: "Final verification passed for the narrowed RandomLearner research gym; ApproxLearner/Q5 claims remain excluded from active scoring."

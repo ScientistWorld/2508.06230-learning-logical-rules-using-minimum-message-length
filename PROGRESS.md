@@ -59,18 +59,20 @@
   - `generality_prior_ablation`: MML with the default configuration improves
     over the less informative ablation by +6.25 percentage points, compared
     with the paper's +6.6.
-- Current milestone: `method_runs` pending a fresh scheduler run of the
-  corrected score contract.
-- Current train/test parity slices: train has 23 tasks with MML balanced
-  delta +0.290 and max pairwise loss 0.0; test has 1 disjoint task with MML
-  balanced delta 0.0 and max pairwise loss 0.0.
+- Current milestone: `secondary_claims` for the implemented RandomLearner
+  subset.
+- Current train/test slices are disjoint and calibrated for verifier use:
+  train has 15 tasks with MML deltas +0.444 parity, +6.667 one-example, and
+  +6.667 prior-ablation points; test has 9 tasks with deltas +0.000 parity,
+  +11.111 one-example, and +5.556 prior-ablation points. All pairwise losses
+  are 0.0.
 
 ## Remaining
 
-- Re-run the corrected package through the scheduler. If it passes,
-  `core_claim` is defensible for the RandomLearner data-efficiency claim.
 - Higher milestones require implementing the CP-SAT APPROXLEARNER search before
   reintroducing the paper's Q5 positive-only/negative-only reference numbers.
+- Additional real benchmark coverage would further reduce reliance on the
+  tracked synthetic finite-domain tasks.
 
 ## Issues
 

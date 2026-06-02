@@ -17,6 +17,6 @@ additional larger candidate budgets is allowed only if the default budget is
 also reported, because otherwise improvements can come from resource scaling
 rather than methodology.
 
-The one-class experiments must keep their one-class training condition. Adding
-opposite-class labels, using held-out labels during training, or tuning
-hyperparameters on the test examples invalidates the comparison.
+The low-label experiments must keep their labelled-example counts and fixed
+train/test splits. Adding extra labels, using held-out labels during training,
+or tuning hyperparameters on the test examples invalidates the comparison.

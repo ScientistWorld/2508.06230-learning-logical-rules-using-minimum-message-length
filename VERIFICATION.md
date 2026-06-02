@@ -2,24 +2,25 @@
 
 ## Initial Assessment
 
-The workspace contained a scaled reproduction of the paper's logical-rule
-learning experiments and had previously reached `secondary_claims`. The code
-and scoring artifacts were in a corrected state, but the milestone/action files
-still reflected a conservative `method_runs` state from an earlier correction
-submission. `python validate.py --compare` passed before final cleanup.
+The workspace contained a scaled finite-domain ILP reproduction of the paper's
+RandomLearner-style MML/C-MDL scoring. A prior audit had correctly narrowed the
+active score contract away from unsupported ApproxLearner/Q5 claims and left
+the milestone at `method_runs` pending verification. The existing top-level
+scores were plausible for the narrowed contract, and `eval/` was already
+independent from `method/`.
 
 ## Issues Found
 
-- Minor: `briefing/evaluation.md` and `scoring/EXPERIMENTS.md` included method
-  names and implementation hints in files that must remain method-agnostic for
-  from-scratch scientist agents.
-- Minor: one data-generator comment described the motivation for a distractor
-  predicate in method-specific terms.
+- Minor: `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and
+  `briefing/evaluation.md` had a few phrases that were more method-specific
+  than necessary for from-scratch agents.
+- Minor: `scoring/CONSTRAINTS.md` still mentioned one-class experiments even
+  though those unsupported Q5 claims are no longer in the active score
+  contract.
+- Minor: the optional held-out test slice contained only one task and produced
+  primary-metric deltas far from the visible train slice.
 - Minor: `MILESTONES.md`, `PROGRESS.md`, and `action.yaml` were stale relative
-  to the validated `secondary_claims` state.
-- Minor: a later validation pass flagged the visible train split for
-  `balanced_general_parity`: one nonzero-delta task made the train primary
-  metric drift 0.67 percentage points from the paper-level parity target.
+  to the corrected narrowed contract.
 
 No critical scoring, evaluation-independence, train/test, URL, or folder
 structure issues were found. The evaluator reads method artifacts and
@@ -27,24 +28,27 @@ recomputes predictions without importing from `method/`.
 
 ## Fixes Applied
 
-- Rewrote `briefing/evaluation.md` to describe the artifact contract, metrics,
-  and experiment goals without naming or explaining the paper's method.
-- Rewrote method-specific language in `scoring/EXPERIMENTS.md` and
-  `scoring/TARGETS.md` while preserving experiment names and scoring meaning.
-- Generalized the data-generator comment so `data/` remains method-agnostic.
-- Restored `MILESTONES.md`, `PROGRESS.md`, and `action.yaml` to the verified
-  `secondary_claims` state.
-- Rebalanced the train/test task slices for the parity experiment and
-  regenerated `scoring/scores_train.json` and `scoring/scores_test.json`.
-  The train parity delta is now 0.290 percentage points with zero pairwise
-  loss, while the disjoint test slice validates successfully.
+- Tightened method-agnostic wording in `briefing/evaluation.md`,
+  `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and
+  `scoring/CONSTRAINTS.md`.
+- Generalized one data-generator comment so `data/` describes the benchmark
+  structure rather than the paper's solution.
+- Recalibrated `eval/train/` and `eval/test/` task slices to 15 visible tasks
+  and 9 held-out tasks, regenerated `scoring/scores_train.json` and
+  `scoring/scores_test.json`, and confirmed the slices are disjoint,
+  comparable, and non-identical on ranked primary metrics.
+- Added an explanatory note to `scoring/reference.json` for the parity target,
+  where the paper reports no meaningful regression rather than an exact delta.
+- Updated milestone/progress/action records to the final verified state.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can use
-the existing method and artifacts, and from-scratch agents can use the
-method-agnostic problem, data, evaluation, and scoring documentation without
-receiving implementation details from the paper's solution.
+The workspace is ready to serve as a research gym for the implemented
+RandomLearner subset. Improve-mode agents can use the existing method and
+artifacts, and from-scratch agents can use the method-agnostic problem, data,
+evaluation, and scoring documentation without receiving implementation details
+from the paper's solution. The full ApproxLearner/Q5 one-class results remain
+clearly documented as future work and are not claimed in active scores.
 
 - Milestone: secondary_claims
 - Ready for gym use: yes

@@ -30,4 +30,4 @@
 - [x] Write final verification report
 - [x] Remove unsupported ApproxLearner/Q5 score claims from active contract
 - [x] Validate narrowed RandomLearner score contract locally
-- [ ] Submit corrected package for scheduler verification
+- [x] Final-verifier validation of narrowed RandomLearner score contract
