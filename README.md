@@ -90,36 +90,37 @@ priors.
 ## Metrics
 
 The primary metric is balanced test accuracy, averaged over tasks. Reported
-scores use pairwise percentage-point differences relative to a reference
-learner on the same task and split. Higher balanced-accuracy delta is better.
+scores use pairwise percentage-point differences relative to the designated
+reference result on the same task and split. Higher balanced-accuracy delta is
+better.
 
 For one-class settings, `max_pairwise_loss_pct` is a constraint metric: it is
-the worst task-level loss of the proposed learner relative to the reference
-learner. Lower is better because the paper claims improvement without large
-losses on individual tasks.
+the worst task-level loss of a candidate relative to the reference result.
+Lower is better because improvement should not come from sacrificing individual
+tasks.
 
-## Baselines and Targets
+## Evaluation Targets
 
-The paper compares against C-MDL, a minimum-description-length ILP cost equal
-to program size plus false positives plus false negatives. The reported numeric
-targets available from the paper are:
+The reusable gym scores five low-label logical-rule learning settings:
 
-- Exclusively positive examples: MML improves over C-MDL by 9.2 +/- 2.7
-  percentage points, with maximum loss 4.8 percentage points.
-- Exclusively negative examples: MML improves over C-MDL by 25.9 +/- 4.0
-  percentage points, with maximum loss 0.0 percentage points.
-- One training example: MML improves over C-MDL by 6.8 +/- 2.4 percentage
-  points.
-- One training example with predicate generality priors: standard MML improves
-  over MML with uniform predicate priors by 6.6 +/- 2.6 percentage points.
+- `positive_only_balance`: all observed training examples are positive.
+- `negative_only_balance`: all observed training examples are negative.
+- `balanced_general_parity`: ordinary balanced labels are available.
+- `one_example_data_efficiency`: only one labelled example is available.
+- `generality_prior_ablation`: the default candidate is compared with a
+  deliberately less informative configuration.
+
+The paper-reported reference values for these settings are recorded in
+`scoring/reference.json`.
 
 ## Evaluation Protocol
 
 The reusable evaluator reads a method artifact containing per-task predictions
-or scored task rows, computes per-task balanced test accuracy, and writes
-`scoring/scores.json`. It does not import from `method/`. The reproduction uses
-fixed finite-domain ILP tasks with held-out positive and negative examples so
-future methods are evaluated on the same examples.
+or scored task rows, recomputes per-task balanced test accuracy against the
+fixed held-out labels, and writes `scoring/scores.json`. It does not import
+from `method/`. The reproduction uses fixed finite-domain logical-rule tasks
+with held-out positive and negative examples so future methods are evaluated on
+the same examples.
 
 ---
 
@@ -352,6 +353,62 @@ future methods are evaluated on the same examples.
 - Promoted the milestone because the validated run covers the core one-class
   claim plus secondary data-efficiency and predicate-generality-prior claims on
   the tracked scaled ILP tasks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 04:20] - core_claim
+- Verified an end-to-end container run that writes method artifacts and passes
+  `python validate.py --compare`.
+- Reproduced the central one-class imbalance claim on the tracked finite-domain
+  ILP tasks: MML improves balanced accuracy over C-MDL on positive-only and
+  negative-only splits while preserving the pairwise-loss constraint.
+
+### [2026-06-02 04:35] - core_claim_plus
+- Added and validated additional coverage for one-example data efficiency and
+  the predicate-generality-prior ablation.
+- Confirmed compute job `df059fee-890` reran the current adjusted package in
+  the container, regenerated `checkpoints/mml_ilp/results.json` and
+  `scoring/scores.json`, and passed `python validate.py --compare`.
+
+### [2026-06-02 04:50] - secondary_claims
+- Re-audited `method/`, `eval/`, `data/`, scripts, and scoring files as a
+  continuation agent.
+- Confirmed the implementation is the paper's actual RANDOMLEARNER-style
+  finite-domain MML/C-MDL hypothesis scoring, not a surrogate model.
+- Confirmed `scoring/scores.json` is regenerated from method artifacts by an
+  evaluator that does not import from `method/`.
+- Promoted the milestone because the validated run covers the core one-class
+  claim plus secondary data-efficiency and predicate-generality-prior claims on
+  the tracked scaled ILP tasks.
+
+### [2026-06-02 05:10] - method_runs
+- Replaced the prior ad hoc literal syntax tax with the paper's documented
+  syntax terms and corrected the coverage/theta calculations against the
+  worked MML example in the paper markdown.
+- Added method-independent evaluation that parses learned rules and recomputes
+  held-out predictions from `data/tasks.json`.
+- Added a balanced-task parity target for the no-sacrifice side of the claim.
+- Demoted the active milestone pending a fresh scheduler run of the corrected
+  package; a small local smoke run confirms the corrected method executes.
+
+### [2026-06-02 05:40] - secondary_claims
+- Final verification confirmed `python validate.py --compare` passes with the
+  corrected method artifacts, top-level scores, train/test scores, import
+  separation, and method-output evaluation checks.
+- Confirmed the scored reproduction covers the core one-class imbalance claim,
+  the balanced-setting no-sacrifice constraint, the one-example data-efficiency
+  claim, and the inductive-bias ablation on the tracked scaled ILP tasks.
+- Cleaned method-agnostic documentation so from-scratch scientists can read
+  the problem and experiment descriptions without receiving implementation
+  details from the paper's method.
 
 </details>
 

@@ -56,5 +56,4 @@
 - Confirmed `python validate.py --compare` passes after the split calibration.
 
 ## Stop Justification
-- Final verification completed; workspace is ready for gym use at
-  `secondary_claims` with the documented scaled-task limitation.
+- Completed at milestone `secondary_claims`.
