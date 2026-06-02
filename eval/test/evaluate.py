@@ -13,13 +13,15 @@ import json
 import statistics
 from pathlib import Path
 
+from eval.program_eval import attach_recomputed_metrics
+
 
 SLICE = "test"
 TASKS = {
     "odd",
     "small",
     "middle_mod3",
-    "large_and_mod5_3",
+    "broad_14",
     "broad_1",
     "broad_3",
     "broad_5",
@@ -90,12 +92,13 @@ def input_files(paths: list[Path]) -> list[Path]:
     return files
 
 
-def load_rows(paths: list[Path]) -> tuple[list[dict], list[str]]:
+def load_rows(paths: list[Path], tasks_path: Path) -> tuple[list[dict], list[str]]:
     rows: list[dict] = []
     files = input_files(paths)
     for path in files:
         artifact = json.loads(path.read_text())
         rows.extend(artifact["results"])
+    rows = attach_recomputed_metrics(rows, json.loads(tasks_path.read_text()))
     return rows, [str(path) for path in files]
 
 
@@ -227,8 +230,8 @@ def uniform_baseline_for(method: str, methods: set[str]) -> str | None:
     return None
 
 
-def score(input_paths: list[Path], train_scores_path: Path | None) -> dict:
-    all_rows, inputs = load_rows(input_paths)
+def score(input_paths: list[Path], train_scores_path: Path | None, tasks_path: Path) -> dict:
+    all_rows, inputs = load_rows(input_paths, tasks_path)
     rows = rows_for_slice(all_rows)
     if not rows:
         raise ValueError(f"no result rows matched {SLICE} task slice")
@@ -256,6 +259,13 @@ def score(input_paths: list[Path], train_scores_path: Path | None) -> dict:
                 include_pairwise_loss=True,
                 target_methods=train_methods(train_scores_path, "negative_only_balance"),
             ),
+            "balanced_general_parity": score_delta_experiment(
+                rows,
+                "balanced_40",
+                "balanced_general_parity",
+                include_pairwise_loss=True,
+                target_methods=train_methods(train_scores_path, "balanced_general_parity"),
+            ),
             "one_example_data_efficiency": score_delta_experiment(
                 rows,
                 "one_example",
@@ -276,12 +286,13 @@ def main() -> None:
     parser.add_argument("inputs", nargs="*", default=["checkpoints"])
     parser.add_argument("--output", default="scoring/scores_test.json")
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--tasks", default="data/tasks.json")
     args = parser.parse_args()
 
     train_scores_path = Path(args.train_scores) if args.train_scores else None
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(score([Path(path) for path in args.inputs], train_scores_path), indent=2) + "\n")
+    out.write_text(json.dumps(score([Path(path) for path in args.inputs], train_scores_path, Path(args.tasks)), indent=2) + "\n")
     print(f"wrote {out}")
 
 

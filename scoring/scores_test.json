@@ -6,6 +6,7 @@
       "broad_1",
       "broad_11",
       "broad_13",
+      "broad_14",
       "broad_15",
       "broad_16",
       "broad_17",
@@ -13,13 +14,12 @@
       "broad_5",
       "broad_7",
       "broad_9",
-      "large_and_mod5_3",
       "middle_mod3",
       "odd",
       "small"
     ],
     "inputs": [
-      "/home/user/checkpoints/mml_ilp/results.json"
+      "checkpoints/mml_ilp/results.json"
     ],
     "train_scores": "scoring/scores_train.json"
   },
@@ -33,9 +33,9 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 14.285714285714286,
+          "balanced_accuracy_delta_pct": 10.714285714285714,
           "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 28.571428571428573,
+          "tnr_delta_pct": 21.428571428571427,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -49,9 +49,25 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 49.523809523809526,
+          "balanced_accuracy_delta_pct": 50.0,
           "tpr_delta_pct": 100.0,
-          "tnr_delta_pct": -0.9523809523809522,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        }
+      }
+    },
+    "balanced_general_parity": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
           "max_pairwise_loss_pct": 0.0
         }
       }

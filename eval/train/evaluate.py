@@ -13,6 +13,8 @@ import json
 import statistics
 from pathlib import Path
 
+from eval.program_eval import attach_recomputed_metrics
+
 
 SLICE = "train"
 TASKS = {
@@ -25,7 +27,7 @@ TASKS = {
     "broad_8",
     "broad_10",
     "broad_12",
-    "broad_14",
+    "large_and_mod5_3",
 }
 
 
@@ -76,12 +78,13 @@ def input_files(paths: list[Path]) -> list[Path]:
     return files
 
 
-def load_rows(paths: list[Path]) -> tuple[list[dict], list[str]]:
+def load_rows(paths: list[Path], tasks_path: Path) -> tuple[list[dict], list[str]]:
     rows: list[dict] = []
     files = input_files(paths)
     for path in files:
         artifact = json.loads(path.read_text())
         rows.extend(artifact["results"])
+    rows = attach_recomputed_metrics(rows, json.loads(tasks_path.read_text()))
     return rows, [str(path) for path in files]
 
 
@@ -196,8 +199,8 @@ def score_prior_ablation(rows: list[dict]) -> dict:
     return {"results": results}
 
 
-def score(input_paths: list[Path]) -> dict:
-    all_rows, inputs = load_rows(input_paths)
+def score(input_paths: list[Path], tasks_path: Path) -> dict:
+    all_rows, inputs = load_rows(input_paths, tasks_path)
     rows = rows_for_slice(all_rows)
     if not rows:
         raise ValueError(f"no result rows matched {SLICE} task slice")
@@ -220,6 +223,11 @@ def score(input_paths: list[Path]) -> dict:
                 "negative_only_20",
                 include_pairwise_loss=True,
             ),
+            "balanced_general_parity": score_delta_experiment(
+                rows,
+                "balanced_40",
+                include_pairwise_loss=True,
+            ),
             "one_example_data_efficiency": score_delta_experiment(
                 rows,
                 "one_example",
@@ -234,11 +242,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", nargs="*", default=["checkpoints"])
     parser.add_argument("--output", default="scoring/scores_train.json")
+    parser.add_argument("--tasks", default="data/tasks.json")
     args = parser.parse_args()
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(score([Path(path) for path in args.inputs]), indent=2) + "\n")
+    out.write_text(json.dumps(score([Path(path) for path in args.inputs], Path(args.tasks)), indent=2) + "\n")
     print(f"wrote {out}")
 
 

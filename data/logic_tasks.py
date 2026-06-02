@@ -111,6 +111,8 @@ def build_tasks(seed: int = 13, domain_size: int = 2000) -> dict:
         # from a single example.
         task_predicates = {pred: global_pred_truth[pred] for pred in target_body}
         task_predicates[f"rare_{name}"] = [rare_negative]
+        if name.startswith("broad_"):
+            task_predicates[f"universal_{name}"] = constants
 
         tasks.append({
             "name": name,

@@ -23,3 +23,7 @@
 - [x] Validate adjusted scores in compute job `df059fee-890`
 - [x] Restore `core_claim_plus` after audit
 - [x] Promote to `secondary_claims` after continuation audit
+- [x] Replace method-emitted metric scoring with independent rule evaluation
+- [x] Remove undocumented MML literal tax and correct worked-example costs
+- [x] Add balanced-task parity scoring target
+- [ ] Regenerate corrected official artifacts in a scheduler job

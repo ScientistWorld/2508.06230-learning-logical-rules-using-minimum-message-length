@@ -34,10 +34,18 @@
   RANDOMLEARNER reproduction of the paper's MML/C-MDL hypothesis scoring, not a
   surrogate. The evaluator remains independent from `method/` and reads method
   artifacts rather than rerunning the learner.
+- A later audit found two integrity gaps in that version: the top-level
+  evaluator trusted method-emitted metrics, and the method used an undocumented
+  fixed per-literal syntax cost to tune the synthetic benchmark. Both have now
+  been corrected. The evaluator parses learned rules and recomputes held-out
+  metrics from `data/tasks.json`, and the method syntax/coverage/theta terms
+  match the paper's documented equations and worked example more closely.
+- Added a balanced-general parity target so the scores measure the
+  no-sacrifice side of the paper's claim, not only one-class benefits.
 
 ## Results
 
-- Final validated scores:
+- Last fully validated scores before the correction:
   - `positive_only_balance`: MML delta +12.5 percentage points, max pairwise
     loss 0.0, compared with the paper's +9.2.
   - `negative_only_balance`: MML delta +49.444 percentage points, max pairwise
@@ -48,18 +56,23 @@
   - `generality_prior_ablation`: MML with generality priors improves over
     uniform-prior MML by +6.25 percentage points, compared with the paper's
     +6.6.
-- These results support the core one-class claim and add verified coverage for
-  the paper's data-efficiency and generality-prior claims on the tracked
-  finite-domain substitute tasks.
-- Current milestone: `secondary_claims`, because the validated results cover
-  the central one-class effect plus two secondary claims on the scaled tasks.
+- A local 100-candidate smoke run of the corrected package produced the
+  expected qualitative pattern: positive-only MML delta +12.5 points,
+  negative-only +49.444 points, balanced-general parity max loss 0.0,
+  one-example +12.5 points, and generality-prior ablation +4.722 points.
+  These smoke numbers are not the official result; the corrected default run is
+  being submitted to regenerate `data/tasks.json`, `checkpoints/`, and
+  `scoring/scores.json` in the container.
+- Current milestone: `method_runs` pending the fresh corrected scheduler run.
 
 ## Remaining
 
+- Regenerate the official artifacts with the corrected method/evaluator and run
+  `python validate.py --compare` in the container.
 - Higher milestones would require reproducing the unavailable original
   benchmark suite, adding broad balanced/noisy task matrices, or implementing
   the larger CP-SAT APPROXLEARNER search. The packaged environment is usable for
-  future agents from `secondary_claims`.
+  future agents beyond the current corrected `method_runs` state.
 
 ## Issues
 
@@ -81,6 +94,14 @@
 - The final post-adjustment container job confirmed those regenerated scores,
   resolving the earlier gap between local validation and compute-node
   validation.
+- The top-level evaluator previously trusted `test_balanced_accuracy`,
+  `test_tpr`, and `test_tnr` values written by `method/`. This is now fixed by
+  `eval/program_eval.py`, which parses the emitted rules and recomputes metrics
+  without importing from `method/`.
+- The prior fixed per-literal syntax cost has been removed because it was not
+  part of the paper's syntax message. To keep the scaled benchmark nontrivial,
+  broad synthetic tasks now include a universal distractor predicate rather
+  than altering the MML objective.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -29,5 +29,15 @@
   claim plus secondary data-efficiency and predicate-generality-prior claims on
   the tracked scaled ILP tasks.
 
+### [2026-06-02 05:10] - method_runs
+- Replaced the prior ad hoc literal syntax tax with the paper's documented
+  syntax terms and corrected the coverage/theta calculations against the
+  worked MML example in the paper markdown.
+- Added method-independent evaluation that parses learned rules and recomputes
+  held-out predictions from `data/tasks.json`.
+- Added a balanced-task parity target for the no-sacrifice side of the claim.
+- Demoted the active milestone pending a fresh scheduler run of the corrected
+  package; a small local smoke run confirms the corrected method executes.
+
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Fresh corrected package submitted for validation; no stop condition yet.

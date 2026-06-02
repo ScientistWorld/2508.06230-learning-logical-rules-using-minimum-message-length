@@ -13,6 +13,13 @@ This experiment tests whether the system remains useful when training data
 contains only negative examples. It checks whether a learner can avoid a
 degenerate rule set while still identifying positive held-out atoms.
 
+## balanced_general_parity
+
+This experiment checks the no-sacrifice side of the claim. It uses the same
+tasks with ordinary balanced training labels and measures whether the method
+stays comparable to the C-MDL baseline instead of trading one-class gains for
+standard-setting regressions.
+
 ## one_example_data_efficiency
 
 This experiment tests the data-efficiency claim under an extreme low-label
