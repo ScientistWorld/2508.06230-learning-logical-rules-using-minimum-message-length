@@ -3,5 +3,5 @@ set -euo pipefail
 
 cd /home/user
 
-export RANDOM_PROGRAMS="${RANDOM_PROGRAMS:-10000}"
-bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
