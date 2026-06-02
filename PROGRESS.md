@@ -30,6 +30,10 @@
 - The post-adjustment compute job `df059fee-890` reran the current package in
   the container, regenerated `checkpoints/mml_ilp/results.json` and
   `scoring/scores.json`, and passed `python validate.py --compare`.
+- A continuation audit confirmed the implementation is a genuine scaled
+  RANDOMLEARNER reproduction of the paper's MML/C-MDL hypothesis scoring, not a
+  surrogate. The evaluator remains independent from `method/` and reads method
+  artifacts rather than rerunning the learner.
 
 ## Results
 
@@ -47,12 +51,15 @@
 - These results support the core one-class claim and add verified coverage for
   the paper's data-efficiency and generality-prior claims on the tracked
   finite-domain substitute tasks.
+- Current milestone: `secondary_claims`, because the validated results cover
+  the central one-class effect plus two secondary claims on the scaled tasks.
 
 ## Remaining
 
 - Higher milestones would require reproducing the unavailable original
-  benchmark suite or implementing the larger CP-SAT APPROXLEARNER search.
-  The packaged environment is usable for future agents from `core_claim_plus`.
+  benchmark suite, adding broad balanced/noisy task matrices, or implementing
+  the larger CP-SAT APPROXLEARNER search. The packaged environment is usable for
+  future agents from `secondary_claims`.
 
 ## Issues
 

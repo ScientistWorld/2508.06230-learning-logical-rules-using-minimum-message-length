@@ -22,3 +22,4 @@
 - [x] Regenerate `data/tasks.json` and `scoring/scores.json`
 - [x] Validate adjusted scores in compute job `df059fee-890`
 - [x] Restore `core_claim_plus` after audit
+- [x] Promote to `secondary_claims` after continuation audit
