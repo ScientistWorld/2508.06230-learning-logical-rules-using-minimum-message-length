@@ -75,12 +75,34 @@ def train_methods(train_scores_path: Path | None, experiment: str) -> list[str] 
     return [method for method in results if not method.startswith("_")]
 
 
-def paired_delta(
+def input_files(paths: list[Path]) -> list[Path]:
+    files: list[Path] = []
+    for path in paths:
+        if path.is_dir():
+            files.extend(sorted(path.rglob("results.json")))
+        else:
+            files.append(path)
+    files = [path for path in files if path.exists()]
+    if not files:
+        raise FileNotFoundError(f"no result artifacts found under: {[str(p) for p in paths]}")
+    return files
+
+
+def load_rows(paths: list[Path]) -> tuple[list[dict], list[str]]:
+    rows: list[dict] = []
+    files = input_files(paths)
+    for path in files:
+        artifact = json.loads(path.read_text())
+        rows.extend(artifact["results"])
+    return rows, [str(path) for path in files]
+
+
+def paired_metrics(
     rows: list[dict],
     split: str,
     proposed: str,
     baseline: str,
-) -> tuple[float, float]:
+) -> dict[str, float]:
     by_task = {
         (row["task"], scorer_key(row)): row
         for row in rows
@@ -88,22 +110,33 @@ def paired_delta(
     }
     proposed_key = raw_key(proposed)
     baseline_key = raw_key(baseline)
-    deltas = []
+    balanced_deltas = []
+    tpr_deltas = []
+    tnr_deltas = []
     losses = []
     for task in sorted(TASKS):
         proposed_row = by_task.get((task, proposed_key))
         baseline_row = by_task.get((task, baseline_key))
         if proposed_row is None or baseline_row is None:
             continue
-        delta = 100.0 * (
+        balanced_delta = 100.0 * (
             proposed_row["test_balanced_accuracy"]
             - baseline_row["test_balanced_accuracy"]
         )
-        deltas.append(delta)
-        losses.append(max(0.0, -delta))
-    if not deltas:
+        tpr_delta = 100.0 * (proposed_row["test_tpr"] - baseline_row["test_tpr"])
+        tnr_delta = 100.0 * (proposed_row["test_tnr"] - baseline_row["test_tnr"])
+        balanced_deltas.append(balanced_delta)
+        tpr_deltas.append(tpr_delta)
+        tnr_deltas.append(tnr_delta)
+        losses.append(max(0.0, -balanced_delta))
+    if not balanced_deltas:
         raise ValueError(f"no paired rows for {split}: {proposed} vs {baseline}")
-    return statistics.mean(deltas), max(losses)
+    return {
+        "balanced_accuracy_delta_pct": statistics.mean(balanced_deltas),
+        "tpr_delta_pct": statistics.mean(tpr_deltas),
+        "tnr_delta_pct": statistics.mean(tnr_deltas),
+        "max_pairwise_loss_pct": max(losses),
+    }
 
 
 def score_delta_experiment(
@@ -123,7 +156,11 @@ def score_delta_experiment(
         raise ValueError(f"{experiment} missing method rows in test artifact: {missing}")
 
     results: dict[str, dict[str, float]] = {
-        "c_mdl": {"balanced_accuracy_delta_pct": 0.0}
+        "c_mdl": {
+            "balanced_accuracy_delta_pct": 0.0,
+            "tpr_delta_pct": 0.0,
+            "tnr_delta_pct": 0.0,
+        }
     }
     if include_pairwise_loss:
         results["c_mdl"]["max_pairwise_loss_pct"] = 0.0
@@ -131,10 +168,10 @@ def score_delta_experiment(
     for method in methods:
         if method in {"c_mdl", "mml_uniform_priors"}:
             continue
-        delta, max_loss = paired_delta(rows, split, method, "c_mdl")
-        results[method] = {"balanced_accuracy_delta_pct": delta}
-        if include_pairwise_loss:
-            results[method]["max_pairwise_loss_pct"] = max_loss
+        metrics = paired_metrics(rows, split, method, "c_mdl")
+        if not include_pairwise_loss:
+            metrics.pop("max_pairwise_loss_pct")
+        results[method] = metrics
 
     return {"results": results}
 
@@ -158,13 +195,17 @@ def score_prior_ablation(rows: list[dict], target_methods: list[str] | None) -> 
     results: dict[str, dict[str, float]] = {}
     for method in target_methods:
         if method.endswith("_uniform_priors") or method.endswith("_uniform"):
-            results[method] = {"balanced_accuracy_delta_pct": 0.0}
+            results[method] = {
+                "balanced_accuracy_delta_pct": 0.0,
+                "tpr_delta_pct": 0.0,
+                "tnr_delta_pct": 0.0,
+                "max_pairwise_loss_pct": 0.0,
+            }
             continue
         baseline = uniform_baseline_for(method, methods)
         if baseline is None or baseline not in target_methods:
             continue
-        delta, _ = paired_delta(rows, "one_example", method, baseline)
-        results[method] = {"balanced_accuracy_delta_pct": delta}
+        results[method] = paired_metrics(rows, "one_example", method, baseline)
 
     if not results:
         raise ValueError("no method/uniform-prior pairs found for generality_prior_ablation")
@@ -184,9 +225,9 @@ def uniform_baseline_for(method: str, methods: set[str]) -> str | None:
     return None
 
 
-def score(input_path: Path, train_scores_path: Path | None) -> dict:
-    artifact = json.loads(input_path.read_text())
-    rows = rows_for_slice(artifact["results"])
+def score(input_paths: list[Path], train_scores_path: Path | None) -> dict:
+    all_rows, inputs = load_rows(input_paths)
+    rows = rows_for_slice(all_rows)
     if not rows:
         raise ValueError(f"no result rows matched {SLICE} task slice")
 
@@ -195,7 +236,7 @@ def score(input_path: Path, train_scores_path: Path | None) -> dict:
             "slice": SLICE,
             "task_count": len(TASKS),
             "tasks": sorted(TASKS),
-            "input": str(input_path),
+            "inputs": inputs,
             "train_scores": str(train_scores_path) if train_scores_path else None,
         },
         "experiments": {
@@ -217,7 +258,7 @@ def score(input_path: Path, train_scores_path: Path | None) -> dict:
                 rows,
                 "one_example",
                 "one_example_data_efficiency",
-                include_pairwise_loss=False,
+                include_pairwise_loss=True,
                 target_methods=train_methods(train_scores_path, "one_example_data_efficiency"),
             ),
             "generality_prior_ablation": score_prior_ablation(
@@ -230,7 +271,7 @@ def score(input_path: Path, train_scores_path: Path | None) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("input", nargs="?", default="checkpoints/mml_ilp/results.json")
+    parser.add_argument("inputs", nargs="*", default=["checkpoints"])
     parser.add_argument("--output", default="scoring/scores_test.json")
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
     args = parser.parse_args()
@@ -238,7 +279,7 @@ def main() -> None:
     train_scores_path = Path(args.train_scores) if args.train_scores else None
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(score(Path(args.input), train_scores_path), indent=2) + "\n")
+    out.write_text(json.dumps(score([Path(path) for path in args.inputs], train_scores_path), indent=2) + "\n")
     print(f"wrote {out}")
 
 
