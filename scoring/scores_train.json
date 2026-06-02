@@ -1,20 +1,18 @@
 {
   "_metadata": {
     "slice": "train",
-    "task_count": 12,
+    "task_count": 10,
     "tasks": [
       "broad_0",
       "broad_10",
       "broad_12",
       "broad_14",
-      "broad_16",
       "broad_2",
       "broad_4",
       "broad_6",
       "broad_8",
       "even",
-      "even_and_mod5_1",
-      "middle_mod3"
+      "even_and_mod5_1"
     ],
     "inputs": [
       "/home/user/checkpoints/mml_ilp/results.json"
@@ -30,9 +28,9 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 12.5,
+          "balanced_accuracy_delta_pct": 10.0,
           "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 25.0,
+          "tnr_delta_pct": 20.0,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -46,9 +44,9 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 49.44444444444444,
+          "balanced_accuracy_delta_pct": 49.333333333333336,
           "tpr_delta_pct": 100.0,
-          "tnr_delta_pct": -1.111111111111111,
+          "tnr_delta_pct": -1.333333333333333,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -62,9 +60,9 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 8.333333333333334,
+          "balanced_accuracy_delta_pct": 5.0,
           "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 16.666666666666668,
+          "tnr_delta_pct": 10.0,
           "max_pairwise_loss_pct": 0.0
         }
       }
@@ -78,9 +76,9 @@
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 8.333333333333334,
+          "balanced_accuracy_delta_pct": 5.0,
           "tpr_delta_pct": 0.0,
-          "tnr_delta_pct": 16.666666666666668,
+          "tnr_delta_pct": 10.0,
           "max_pairwise_loss_pct": 0.0
         }
       }
