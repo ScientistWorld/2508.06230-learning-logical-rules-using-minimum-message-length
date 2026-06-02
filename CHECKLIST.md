@@ -20,3 +20,5 @@
 - [x] Mark final milestone and stop condition
 - [x] Fix external score-scale validation failure
 - [x] Regenerate `data/tasks.json` and `scoring/scores.json`
+- [x] Validate adjusted scores in compute job `df059fee-890`
+- [x] Restore `core_claim_plus` after audit

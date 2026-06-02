@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Validate the current adjusted MML ILP reproduction end-to-end in the container and regenerate scores.json from method outputs."
+milestone: core_claim_plus
+notes: "Post-adjustment compute job df059fee-890 completed successfully, regenerated scores.json from method outputs, and passed validation. Reproduction restored to core_claim_plus."

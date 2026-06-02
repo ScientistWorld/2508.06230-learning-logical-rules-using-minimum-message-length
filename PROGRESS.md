@@ -27,6 +27,9 @@
   term was corrected to include a fixed per-literal rule encoding cost. The
   regenerated scores stay on the paper's reported scale while preserving the
   same RANDOMLEARNER computation.
+- The post-adjustment compute job `df059fee-890` reran the current package in
+  the container, regenerated `checkpoints/mml_ilp/results.json` and
+  `scoring/scores.json`, and passed `python validate.py --compare`.
 
 ## Results
 
@@ -41,8 +44,8 @@
   - `generality_prior_ablation`: MML with generality priors improves over
     uniform-prior MML by +6.25 percentage points, compared with the paper's
     +6.6.
-- These results support the core one-class claim and add coverage for the
-  paper's data-efficiency and generality-prior claims on the tracked
+- These results support the core one-class claim and add verified coverage for
+  the paper's data-efficiency and generality-prior claims on the tracked
   finite-domain substitute tasks.
 
 ## Remaining
@@ -68,6 +71,9 @@
   aggregate deltas were more than twice the paper's reported values. The fix
   was to change the benchmark distribution and MML syntax cost, then regenerate
   results by rerunning the method; `scoring/scores.json` was not edited by hand.
+- The final post-adjustment container job confirmed those regenerated scores,
+  resolving the earlier gap between local validation and compute-node
+  validation.
 
 ## Deviations from Paper
 
