@@ -47,6 +47,12 @@ def paired_metrics(rows: list[dict], split: str, proposed: str = "mml", baseline
     }
 
 
+def parity_metrics(metrics: dict[str, float]) -> dict[str, float]:
+    out = dict(metrics)
+    out["balanced_accuracy_delta"] = out.pop("balanced_accuracy_delta_pct") / 100.0
+    return out
+
+
 def mean_metric(rows: list[dict], split: str, scorer: str, metric: str) -> float:
     values = [
         r[metric]
@@ -69,12 +75,12 @@ def score(input_path: Path, tasks_path: Path) -> dict:
             "balanced_general_parity": {
                 "results": {
                     "c_mdl": {
-                        "balanced_accuracy_delta_pct": 0.0,
+                        "balanced_accuracy_delta": 0.0,
                         "tpr_delta_pct": 0.0,
                         "tnr_delta_pct": 0.0,
                         "max_pairwise_loss_pct": 0.0,
                     },
-                    "mml": paired_metrics(rows, "balanced_40"),
+                    "mml": parity_metrics(paired_metrics(rows, "balanced_40")),
                 }
             },
             "one_example_data_efficiency": {

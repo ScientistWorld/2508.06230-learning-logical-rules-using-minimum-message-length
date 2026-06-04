@@ -1,4 +1,4 @@
 # The system reads this file after the turn ends.
 action: done
 milestone: secondary_claims
-notes: "Final verification passed: workspace is gym-ready for the scoped RandomLearner reproduction at secondary_claims."
+notes: "Validation retry fixed: parity split metric uses fractional delta, scores regenerated, and workspace remains gym-ready at secondary_claims."

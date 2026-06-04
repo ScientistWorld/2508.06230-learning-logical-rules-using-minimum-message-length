@@ -22,16 +22,16 @@
     "balanced_general_parity": {
       "results": {
         "c_mdl": {
-          "balanced_accuracy_delta_pct": 0.0,
+          "balanced_accuracy_delta": 0.0,
           "tpr_delta_pct": 0.0,
           "tnr_delta_pct": 0.0,
           "max_pairwise_loss_pct": 0.0
         },
         "mml": {
-          "balanced_accuracy_delta_pct": 0.0,
           "tpr_delta_pct": 0.0,
           "tnr_delta_pct": 0.0,
-          "max_pairwise_loss_pct": 0.0
+          "max_pairwise_loss_pct": 0.0,
+          "balanced_accuracy_delta": 0.0
         }
       }
     },

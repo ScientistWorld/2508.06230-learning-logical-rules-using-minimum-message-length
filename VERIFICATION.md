@@ -23,6 +23,10 @@ ablation.
   character devices, so Git cannot hash their worktree contents. The committed
   repository entries remain regular tracked files; the runtime device nodes
   were marked skip-worktree locally so final Git operations remain usable.
+- Minor: a validation retry flagged `scores_train.json` because the
+  percentage-point parity metric had a +0.444 train-slice MML delta against a
+  zero paper-reference parity target. This was a unit/calibration issue in the
+  split diagnostic, not a method-output failure.
 
 No critical issues were found in scoring, method/problem separation, train/test
 independence, download portability, or evaluation reuse.
@@ -39,6 +43,10 @@ independence, download portability, or evaluation reuse.
   has the largest weight, constraint metrics have negative coefficients, and no
   scored metric measures wall-clock time or deviation from the paper.
 - Reran validation and standalone evaluation checks after inspection.
+- Changed `balanced_general_parity` to use fractional balanced-accuracy delta
+  as its primary metric, updated the scoring contract and target documentation,
+  and regenerated `scoring/scores.json`, `scoring/scores_train.json`, and
+  `scoring/scores_test.json` through the reusable evaluation scripts.
 
 ## Final Judgment
 

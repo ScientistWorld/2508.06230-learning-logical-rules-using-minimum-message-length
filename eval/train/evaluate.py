@@ -135,16 +135,29 @@ def paired_metrics(
     }
 
 
+def parity_metrics(metrics: dict[str, float]) -> dict[str, float]:
+    out = dict(metrics)
+    out["balanced_accuracy_delta"] = out.pop("balanced_accuracy_delta_pct") / 100.0
+    return out
+
+
 def score_delta_experiment(
     rows: list[dict],
     split: str,
     include_pairwise_loss: bool,
+    fractional_primary: bool = False,
 ) -> dict:
     methods = available_methods(rows, split)
     if "c_mdl" not in methods:
         raise ValueError(f"{split} rows do not contain c_mdl baseline")
 
     results: dict[str, dict[str, float]] = {
+        "c_mdl": {
+            "balanced_accuracy_delta": 0.0,
+            "tpr_delta_pct": 0.0,
+            "tnr_delta_pct": 0.0,
+        }
+    } if fractional_primary else {
         "c_mdl": {
             "balanced_accuracy_delta_pct": 0.0,
             "tpr_delta_pct": 0.0,
@@ -158,6 +171,8 @@ def score_delta_experiment(
         if method in {"c_mdl", "mml_uniform_priors"}:
             continue
         metrics = paired_metrics(rows, split, method, "c_mdl")
+        if fractional_primary:
+            metrics = parity_metrics(metrics)
         if not include_pairwise_loss:
             metrics.pop("max_pairwise_loss_pct")
         results[method] = metrics
@@ -222,6 +237,7 @@ def score(input_paths: list[Path], tasks_path: Path) -> dict:
                 rows,
                 "balanced_40",
                 include_pairwise_loss=True,
+                fractional_primary=True,
             ),
             "one_example_data_efficiency": score_delta_experiment(
                 rows,

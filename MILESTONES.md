@@ -67,6 +67,13 @@
 - Confirmed `scripts/evaluate.sh` and `python validate.py --compare` pass, and
   kept the milestone at `secondary_claims`.
 
+### [2026-06-04 23:25] - secondary_claims
+- Fixed a validation retry failure in `scores_train.json` by changing the
+  `balanced_general_parity` primary metric to fractional balanced-accuracy
+  delta and regenerating top-level, train, and test scores.
+- Confirmed `python validate.py --compare` passes after the scoring schema
+  update and kept the milestone at `secondary_claims`.
+
 ## Stop Justification
 - Final verifier judged the workspace ready as a research gym at
   `secondary_claims` for the implemented RandomLearner subset. Full

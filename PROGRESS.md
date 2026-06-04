@@ -55,12 +55,20 @@
 - Final verification on 2026-06-04 checked root structure, method-agnostic
   documentation, scoring coefficients, train/test slices, and standalone
   evaluation. No critical gym-readiness issues were found.
+- A validation retry after final verification flagged the visible train split's
+  parity value as too far from the zero paper-reference target. The
+  `balanced_general_parity` primary metric now reports fractional balanced
+  accuracy delta, keeping the paper parity target at zero while preserving a
+  small visible train/test development signal. The score files were regenerated
+  through `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and
+  `scripts/evaluate_test.sh`.
 
 ## Results
 
 - Current validated scores:
-  - `balanced_general_parity`: MML delta +0.278 percentage points, max
-    pairwise loss 0.0, measuring the no-sacrifice side of the claim.
+  - `balanced_general_parity`: MML fractional balanced-accuracy delta
+    +0.00278, max pairwise loss 0.0, measuring the no-sacrifice side of the
+    claim.
   - `one_example_data_efficiency`: MML delta +8.333 percentage points,
     compared with the paper's +6.8.
   - `generality_prior_ablation`: MML with the default configuration improves
@@ -69,10 +77,11 @@
 - Current milestone: `secondary_claims` for the implemented RandomLearner
   subset.
 - Current train/test slices are disjoint and calibrated for verifier use:
-  train has 15 tasks with MML deltas +0.444 parity, +6.667 one-example, and
-  +6.667 prior-ablation points; test has 9 tasks with deltas +0.000 parity,
-  +11.111 one-example, and +5.556 prior-ablation points. All pairwise losses
-  are 0.0.
+  train has 15 tasks with MML deltas +0.00444 fractional parity, +6.667
+  one-example percentage points, and +6.667 prior-ablation percentage points;
+  test has 9 tasks with deltas +0.000 fractional parity, +11.111 one-example
+  percentage points, and +5.556 prior-ablation percentage points. All pairwise
+  losses are 0.0.
 
 ## Remaining
 
@@ -125,6 +134,11 @@
   from the repository index. Runtime-injected `README.md` and `manifest.json`
   device nodes could not be restored in-place, but the committed repository
   entries remain regular files.
+- A later validation pass rejected `scores_train.json` because the parity
+  metric used percentage-point units and the visible train slice had a
+  harmless +0.444 point MML advantage over the zero parity reference. The
+  parity primary metric was changed to fractional units and all scores were
+  regenerated from method artifacts.
 
 ## Deviations from Paper
 

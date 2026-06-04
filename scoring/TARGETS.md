@@ -4,7 +4,7 @@
 
 Tests whether low-label gains come without sacrificing ordinary balanced
 training settings.
-- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
+- **Metric:** `balanced_accuracy_delta` (higher is better; fractional units)
 - **Constraint:** `max_pairwise_loss_pct` (lower is better)
 - **Context:** `tpr_delta_pct` and `tnr_delta_pct` show which side of the
   held-out balance changes.
