@@ -75,6 +75,4 @@
   update and kept the milestone at `secondary_claims`.
 
 ## Stop Justification
-- Final verifier judged the workspace ready as a research gym at
-  `secondary_claims` for the implemented RandomLearner subset. Full
-  ApproxLearner/Q5 coverage remains out of scope for this package.
+- Completed at milestone `secondary_claims`.
