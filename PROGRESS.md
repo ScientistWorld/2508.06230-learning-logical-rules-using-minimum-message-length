@@ -48,6 +48,10 @@
 - A final validation retry flagged the visible train split for
   `balanced_general_parity`; the train/test task slices were recalibrated and
   `scoring/scores_train.json` / `scoring/scores_test.json` were regenerated.
+- A 2026-06-04 audit reran `python validate.py --compare` and reconfirmed the
+  package is internally consistent at `secondary_claims`. A separate paper
+  summary pass also confirmed that the unimplemented ApproxLearner/Q5 result
+  should remain outside the active score contract.
 
 ## Results
 
@@ -73,6 +77,9 @@
   reintroducing the paper's Q5 positive-only/negative-only reference numbers.
 - Additional real benchmark coverage would further reduce reliance on the
   tracked synthetic finite-domain tasks.
+- The existing positive-only and negative-only RandomLearner artifacts can be
+  used as diagnostic outputs, but they are not active targets because Q2 gives
+  only significance/count statements rather than exact aggregate deltas.
 
 ## Issues
 

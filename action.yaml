@@ -1,4 +1,4 @@
 # The system reads this file after the turn ends.
 action: done
 milestone: secondary_claims
-notes: "Final verification passed for the narrowed RandomLearner research gym; ApproxLearner/Q5 claims remain excluded from active scoring."
+notes: "2026-06-04 audit reran validation successfully. The narrowed RandomLearner research gym remains at secondary_claims; ApproxLearner/Q5 claims stay excluded from active scoring."

@@ -50,6 +50,16 @@
 - Left full ApproxLearner/Q5 one-class reproduction documented as future work
   rather than an active scored claim.
 
+### [2026-06-04 00:00] - secondary_claims
+- Re-audited the package against the current instructions and reran
+  `python validate.py --compare`; all scoring and structural checks pass.
+- Checked the already-generated positive-only and negative-only RandomLearner
+  artifacts. They show an MML advantage, but remain outside the active scoring
+  contract because the paper gives no exact Q2 aggregate number and Q5 belongs
+  to the unimplemented ApproxLearner procedure.
+- Kept the milestone at `secondary_claims` for the verified RandomLearner
+  subset rather than overclaiming ApproxLearner coverage.
+
 ## Stop Justification
 - Final verifier judged the workspace ready as a research gym at
   `secondary_claims` for the implemented RandomLearner subset. Full
