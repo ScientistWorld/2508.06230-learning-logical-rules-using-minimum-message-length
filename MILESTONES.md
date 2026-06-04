@@ -60,6 +60,13 @@
 - Kept the milestone at `secondary_claims` for the verified RandomLearner
   subset rather than overclaiming ApproxLearner coverage.
 
+### [2026-06-04 23:00] - secondary_claims
+- Completed final verification of structure, scoring, method/problem
+  separation, train/test slices, and reusable evaluation.
+- Removed unused tracked trajectory telemetry files from the repository index.
+- Confirmed `scripts/evaluate.sh` and `python validate.py --compare` pass, and
+  kept the milestone at `secondary_claims`.
+
 ## Stop Justification
 - Final verifier judged the workspace ready as a research gym at
   `secondary_claims` for the implemented RandomLearner subset. Full

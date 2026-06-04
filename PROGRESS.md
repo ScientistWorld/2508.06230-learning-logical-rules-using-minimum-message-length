@@ -52,6 +52,9 @@
   package is internally consistent at `secondary_claims`. A separate paper
   summary pass also confirmed that the unimplemented ApproxLearner/Q5 result
   should remain outside the active score contract.
+- Final verification on 2026-06-04 checked root structure, method-agnostic
+  documentation, scoring coefficients, train/test slices, and standalone
+  evaluation. No critical gym-readiness issues were found.
 
 ## Results
 
@@ -80,6 +83,8 @@
 - The existing positive-only and negative-only RandomLearner artifacts can be
   used as diagnostic outputs, but they are not active targets because Q2 gives
   only significance/count statements rather than exact aggregate deltas.
+- Full reproduction of the paper's ApproxLearner experiments would require
+  implementing the CP-SAT search and piecewise-linear score approximation.
 
 ## Issues
 
@@ -116,6 +121,10 @@
 - Final verification found method details in method-agnostic documentation;
   those descriptions were rewritten to describe only the problem, artifact
   contract, and evaluation goals.
+- Final verification also removed unused tracked trajectory telemetry files
+  from the repository index. Runtime-injected `README.md` and `manifest.json`
+  device nodes could not be restored in-place, but the committed repository
+  entries remain regular files.
 
 ## Deviations from Paper
 
