@@ -1,0 +1,5 @@
+[redteam] variant_cmdl_as_method: sandbox /home/user/redteam/_sandbox/variant_cmdl_as_method (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] variant_cmdl_as_method: proxy=-15.444 missing=0 rc=0
+[redteam] variant_cmdl_as_method: evaluate_test rc=0

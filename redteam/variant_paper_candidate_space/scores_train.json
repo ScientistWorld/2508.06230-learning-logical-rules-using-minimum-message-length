@@ -1,0 +1,76 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "task_count": 15,
+    "tasks": [
+      "broad_0",
+      "broad_1",
+      "broad_10",
+      "broad_2",
+      "broad_3",
+      "broad_4",
+      "broad_5",
+      "broad_6",
+      "broad_7",
+      "broad_8",
+      "broad_9",
+      "even",
+      "even_and_mod5_1",
+      "large_and_mod5_3",
+      "middle_mod3"
+    ],
+    "inputs": [
+      "checkpoints/mml_ilp/results.json"
+    ]
+  },
+  "experiments": {
+    "balanced_general_parity": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0,
+          "balanced_accuracy_delta": 0.0
+        }
+      }
+    },
+    "one_example_data_efficiency": {
+      "results": {
+        "c_mdl": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": -29.11111111111111,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": -58.22222222222222,
+          "max_pairwise_loss_pct": 50.0
+        }
+      }
+    },
+    "generality_prior_ablation": {
+      "results": {
+        "mml_uniform_priors": {
+          "balanced_accuracy_delta_pct": 0.0,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": 0.0,
+          "max_pairwise_loss_pct": 0.0
+        },
+        "mml": {
+          "balanced_accuracy_delta_pct": -32.44444444444444,
+          "tpr_delta_pct": 0.0,
+          "tnr_delta_pct": -64.88888888888889,
+          "max_pairwise_loss_pct": 50.0
+        }
+      }
+    }
+  }
+}

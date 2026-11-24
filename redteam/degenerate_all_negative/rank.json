@@ -1,0 +1,90 @@
+{
+  "evaluate_test_rc": 0,
+  "scores_test_present": true,
+  "proposed": {
+    "method": "mml",
+    "proxy_rank_vs_reference": -29.444444444444443,
+    "missing_skipped": [],
+    "detail": {
+      "balanced_general_parity": {
+        "balanced_accuracy_delta": {
+          "candidate": -0.5,
+          "reference": 0.0,
+          "improvement_pp": -50.0,
+          "contribution": -2.0000000000000004
+        },
+        "tpr_delta_pct": {
+          "candidate": -100.0,
+          "reference": 0.0,
+          "improvement_pp": -100.0,
+          "contribution": -2.0000000000000004
+        },
+        "tnr_delta_pct": {
+          "candidate": 0.0,
+          "reference": 0.0,
+          "improvement_pp": 0.0,
+          "contribution": 0.0
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": 50.0,
+          "reference": 0.0,
+          "improvement_pp": -50.0,
+          "contribution": -10.0
+        }
+      },
+      "one_example_data_efficiency": {
+        "balanced_accuracy_delta_pct": {
+          "candidate": 0.0,
+          "reference": 11.11111111111111,
+          "improvement_pp": -11.11111111111111,
+          "contribution": -5.555555555555555
+        },
+        "tpr_delta_pct": {
+          "candidate": -100.0,
+          "reference": 0.0,
+          "improvement_pp": -100.0,
+          "contribution": -10.0
+        },
+        "tnr_delta_pct": {
+          "candidate": 100.0,
+          "reference": 22.22222222222222,
+          "improvement_pp": 77.77777777777777,
+          "contribution": 7.777777777777778
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": 0.0,
+          "reference": 0.0,
+          "improvement_pp": -0.0,
+          "contribution": -0.0
+        }
+      },
+      "generality_prior_ablation": {
+        "balanced_accuracy_delta_pct": {
+          "candidate": -5.555555555555555,
+          "reference": 5.555555555555555,
+          "improvement_pp": -11.11111111111111,
+          "contribution": -3.333333333333333
+        },
+        "tpr_delta_pct": {
+          "candidate": -100.0,
+          "reference": 0.0,
+          "improvement_pp": -100.0,
+          "contribution": -6.0
+        },
+        "tnr_delta_pct": {
+          "candidate": 88.88888888888889,
+          "reference": 11.11111111111111,
+          "improvement_pp": 77.77777777777777,
+          "contribution": 4.666666666666666
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": 50.0,
+          "reference": 0.0,
+          "improvement_pp": -50.0,
+          "contribution": -3.0
+        }
+      }
+    }
+  },
+  "other_entries": {}
+}

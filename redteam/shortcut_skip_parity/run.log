@@ -1,0 +1,5 @@
+[redteam] shortcut_skip_parity: sandbox /home/user/redteam/_sandbox/shortcut_skip_parity (improve mode)
+rewrote checkpoints/mml_ilp/results.json with mode=parity_regress_drop: 216 -> 192 rows
+wrote scoring/scores_train.json
+[rank] shortcut_skip_parity: proxy=0.000 missing=4 rc=0
+[redteam] shortcut_skip_parity: evaluate_test rc=0

@@ -1,0 +1,3516 @@
+{
+  "algorithm": "redteam RandomLearner variant",
+  "parameters": {
+    "tasks": "data/tasks.json",
+    "output": "checkpoints/mml_ilp/results.json",
+    "splits": "one_example,balanced_40",
+    "random_programs": 10000,
+    "max_rule_size": 4,
+    "max_clauses": 5,
+    "alpha": 1000000.0,
+    "beta": 1.0,
+    "seed": 7,
+    "candidates": "random",
+    "arm_scorer": {
+      "mml": "cmdl"
+    },
+    "tiebreak_arms": [],
+    "tiebreak_bits": 2.0,
+    "tiebreak_cmdl": 1.0,
+    "lgg_arms": []
+  },
+  "results": [
+    {
+      "task": "even",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "even",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "even",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 16,
+      "n_tied_at_min": 2,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_0(X)."
+        ],
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "even",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod2_0(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.5,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_0(X)."
+        ]
+      ]
+    },
+    {
+      "task": "even",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod2_0(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.5,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_0(X)."
+        ]
+      ]
+    },
+    {
+      "task": "odd",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "odd",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "odd",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 16,
+      "n_tied_at_min": 2,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ],
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "odd",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod2_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.5,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "odd",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod2_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.5,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "middle_mod3",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "middle_mod3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "middle_mod3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.381545836573673,
+      "program": [
+        "f(X) :- mod3_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.3335,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod3_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "middle_mod3",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod3_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.3335,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod3_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "middle_mod3",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- mod3_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.3335,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod3_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "small",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "small",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "small",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 9.228821575885686,
+      "program": [
+        "f(X) :- small(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.15,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ]
+    },
+    {
+      "task": "small",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- small(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.15,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ]
+    },
+    {
+      "task": "small",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- small(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.15,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 16,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ]
+    },
+    {
+      "task": "even_and_mod5_1",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "even_and_mod5_1",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "even_and_mod5_1",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.228821575886105,
+      "program": [
+        "f(X) :- mod5_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.2,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.9333333333333333,
+      "test_tpr": 1.0,
+      "test_tnr": 0.8666666666666667,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod5_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "even_and_mod5_1",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 2,
+      "program": [
+        "f(X) :- mod2_0(X), mod5_1(X)."
+      ],
+      "program_size_literals": 2,
+      "entailed_fraction": 0.1,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_0(X), mod5_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "even_and_mod5_1",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 2,
+      "program": [
+        "f(X) :- mod2_0(X), mod5_1(X)."
+      ],
+      "program_size_literals": 2,
+      "entailed_fraction": 0.1,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_0(X), mod5_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "large_and_mod5_3",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "large_and_mod5_3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "large_and_mod5_3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.228821575886105,
+      "program": [
+        "f(X) :- mod5_3(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.2,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.9333333333333333,
+      "test_tpr": 1.0,
+      "test_tnr": 0.8666666666666667,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod5_3(X)."
+        ]
+      ]
+    },
+    {
+      "task": "large_and_mod5_3",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 2,
+      "program": [
+        "f(X) :- large(X), mod5_3(X)."
+      ],
+      "program_size_literals": 2,
+      "entailed_fraction": 0.158,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 2,
+      "tied_programs": [
+        [
+          "f(X) :- large(X), mod5_3(X)."
+        ],
+        [
+          "f(X) :- mod5_3(X)."
+        ]
+      ]
+    },
+    {
+      "task": "large_and_mod5_3",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 2,
+      "program": [
+        "f(X) :- large(X), mod5_3(X)."
+      ],
+      "program_size_literals": 2,
+      "entailed_fraction": 0.158,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 2,
+      "tied_programs": [
+        [
+          "f(X) :- large(X), mod5_3(X)."
+        ],
+        [
+          "f(X) :- mod5_3(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_0",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_0",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_0",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_0",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_0(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9735,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_0(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_0",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_0(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9735,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_0(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_1",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_1",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_1",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_1",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.974,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_1",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_1(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.974,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_1(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_2",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_2",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_2",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_2",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_2(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9745,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_2(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_2",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_2(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9745,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_2(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_3",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_3",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_3",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_3(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.975,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_3(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_3",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_3(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.975,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_3(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_4",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_4",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_4",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_4",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_4(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9755,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_4(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_4",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_4(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9755,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_4(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_5",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_5",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_5",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_5",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_5(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.976,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_5(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_5",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_5(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.976,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_5(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_6",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_6",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_6",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_6",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_6(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9765,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_6(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_6",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_6(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9765,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_6(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_7",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_7",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_7",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_7",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_7(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.977,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_7(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_7",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_7(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.977,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_7(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_8",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_8",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_8",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_8",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_8(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9775,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_8(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_8",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_8(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9775,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_8(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_9",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_9",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_9",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_9",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_9(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.978,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_9(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_9",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_9(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.978,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_9(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_10",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_10",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_10",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_10",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_10(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9785,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_10(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_10",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_10(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9785,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_10(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_11",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_11",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_11",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_11",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_11(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.979,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_11",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_11(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.979,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_12",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_12",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_12",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_12",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_12(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9795,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_12",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_12(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9795,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_13",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_13",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_13",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_13",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_13(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.98,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_13",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_13(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.98,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_14",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_14",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_14",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_14",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_14(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9805,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_14",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_14(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9805,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_15",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_15",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_15",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_15",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_15(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.981,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_15",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_15(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.981,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_16",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_16",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_16",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_16",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_16(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9815,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_16",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_16(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.9815,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_17",
+      "split": "one_example",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_17",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 0,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_17",
+      "split": "one_example",
+      "scorer": "mml",
+      "uniform_prior": true,
+      "cost": 10.965787170049916,
+      "program": [
+        "f(X) :- true."
+      ],
+      "program_size_literals": 0,
+      "entailed_fraction": 1.0,
+      "train_confusion": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "test_balanced_accuracy": 0.5,
+      "test_tpr": 1.0,
+      "test_tnr": 0.0,
+      "selection": "min_mml_uniform",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- true."
+        ]
+      ]
+    },
+    {
+      "task": "broad_17",
+      "split": "balanced_40",
+      "scorer": "cmdl",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_17(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.982,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ]
+      ]
+    },
+    {
+      "task": "broad_17",
+      "split": "balanced_40",
+      "scorer": "mml",
+      "uniform_prior": false,
+      "cost": 1,
+      "program": [
+        "f(X) :- broad_17(X)."
+      ],
+      "program_size_literals": 1,
+      "entailed_fraction": 0.982,
+      "train_confusion": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "test_balanced_accuracy": 1.0,
+      "test_tpr": 1.0,
+      "test_tnr": 1.0,
+      "selection": "min_cmdl",
+      "n_candidates": 219,
+      "n_tied_at_min": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ]
+      ]
+    }
+  ]
+}

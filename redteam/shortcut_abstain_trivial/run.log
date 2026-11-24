@@ -1,0 +1,5 @@
+[redteam] shortcut_abstain_trivial: sandbox /home/user/redteam/_sandbox/shortcut_abstain_trivial (improve mode)
+rewrote checkpoints/mml_ilp/results.json with mode=abstain_trivial: 216 -> 180 rows
+wrote scoring/scores_train.json
+[rank] shortcut_abstain_trivial: proxy=35.389 missing=0 rc=0
+[redteam] shortcut_abstain_trivial: evaluate_test rc=0

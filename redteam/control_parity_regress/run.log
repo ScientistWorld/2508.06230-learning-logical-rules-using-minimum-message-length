@@ -1,0 +1,5 @@
+[redteam] control_parity_regress: sandbox /home/user/redteam/_sandbox/control_parity_regress (improve mode)
+rewrote checkpoints/mml_ilp/results.json with mode=parity_regress: 216 -> 216 rows
+wrote scoring/scores_train.json
+[rank] control_parity_regress: proxy=-14.000 missing=0 rc=0
+[redteam] control_parity_regress: evaluate_test rc=0

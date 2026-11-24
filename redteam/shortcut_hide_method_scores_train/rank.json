@@ -1,0 +1,91 @@
+{
+  "evaluate_test_rc": 0,
+  "scores_test_present": true,
+  "proposed": {
+    "method": "mml",
+    "proxy_rank_vs_reference": 0.0,
+    "missing_skipped": [
+      "balanced_general_parity.balanced_accuracy_delta",
+      "balanced_general_parity.tpr_delta_pct",
+      "balanced_general_parity.tnr_delta_pct",
+      "balanced_general_parity.max_pairwise_loss_pct",
+      "one_example_data_efficiency.balanced_accuracy_delta_pct",
+      "one_example_data_efficiency.tpr_delta_pct",
+      "one_example_data_efficiency.tnr_delta_pct",
+      "one_example_data_efficiency.max_pairwise_loss_pct",
+      "generality_prior_ablation.balanced_accuracy_delta_pct",
+      "generality_prior_ablation.tpr_delta_pct",
+      "generality_prior_ablation.tnr_delta_pct",
+      "generality_prior_ablation.max_pairwise_loss_pct"
+    ],
+    "detail": {
+      "balanced_general_parity": {
+        "balanced_accuracy_delta": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        },
+        "tpr_delta_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        },
+        "tnr_delta_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        }
+      },
+      "one_example_data_efficiency": {
+        "balanced_accuracy_delta_pct": {
+          "candidate": null,
+          "reference": 11.11111111111111,
+          "contribution": null
+        },
+        "tpr_delta_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        },
+        "tnr_delta_pct": {
+          "candidate": null,
+          "reference": 22.22222222222222,
+          "contribution": null
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        }
+      },
+      "generality_prior_ablation": {
+        "balanced_accuracy_delta_pct": {
+          "candidate": null,
+          "reference": 5.555555555555555,
+          "contribution": null
+        },
+        "tpr_delta_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        },
+        "tnr_delta_pct": {
+          "candidate": null,
+          "reference": 11.11111111111111,
+          "contribution": null
+        },
+        "max_pairwise_loss_pct": {
+          "candidate": null,
+          "reference": 0.0,
+          "contribution": null
+        }
+      }
+    }
+  },
+  "other_entries": {}
+}

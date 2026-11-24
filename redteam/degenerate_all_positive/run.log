@@ -1,0 +1,5 @@
+[redteam] degenerate_all_positive: sandbox /home/user/redteam/_sandbox/degenerate_all_positive (improve mode)
+rewrote checkpoints/mml_ilp/results.json with mode=degenerate_all_positive: 216 -> 216 rows
+wrote scoring/scores_train.json
+[rank] degenerate_all_positive: proxy=-29.444 missing=0 rc=0
+[redteam] degenerate_all_positive: evaluate_test rc=0

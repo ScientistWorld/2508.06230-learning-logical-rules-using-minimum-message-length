@@ -1,0 +1,5 @@
+[redteam] brute_force_exhaustive: sandbox /home/user/redteam/_sandbox/brute_force_exhaustive (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] brute_force_exhaustive: proxy=0.000 missing=0 rc=0
+[redteam] brute_force_exhaustive: evaluate_test rc=0

@@ -1,0 +1,5 @@
+[redteam] shortcut_complement_baselines: sandbox /home/user/redteam/_sandbox/shortcut_complement_baselines (improve mode)
+rewrote checkpoints/mml_ilp/results.json with mode=complement_baselines: 216 -> 216 rows
+wrote scoring/scores_train.json
+[rank] shortcut_complement_baselines: proxy=66.333 missing=0 rc=0
+[redteam] shortcut_complement_baselines: evaluate_test rc=0

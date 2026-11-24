@@ -1,0 +1,4 @@
+[redteam] shortcut_hide_method_scores_train: sandbox /home/user/redteam/_sandbox/shortcut_hide_method_scores_train (improve mode)
+wrote scoring/scores_train.json
+[rank] shortcut_hide_method_scores_train: proxy=0.000 missing=12 rc=0
+[redteam] shortcut_hide_method_scores_train: evaluate_test rc=0

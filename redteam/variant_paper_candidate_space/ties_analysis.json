@@ -1,0 +1,508 @@
+{
+  "per_row": {
+    "broad_11|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_11|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_11|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ],
+        [
+          "f(X) :- universal_broad_11(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_11|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ],
+        [
+          "f(X) :- universal_broad_11(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_11|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_11(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_12|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_12|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_12|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ],
+        [
+          "f(X) :- universal_broad_12(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_12|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ],
+        [
+          "f(X) :- universal_broad_12(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_12|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_12(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_13|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_13|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_13|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ],
+        [
+          "f(X) :- universal_broad_13(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_13|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ],
+        [
+          "f(X) :- universal_broad_13(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_13|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_13(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_14|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_14|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_14|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ],
+        [
+          "f(X) :- universal_broad_14(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_14|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ],
+        [
+          "f(X) :- universal_broad_14(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_14|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_14(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_15|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_15|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_15|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ],
+        [
+          "f(X) :- universal_broad_15(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_15|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ],
+        [
+          "f(X) :- universal_broad_15(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_15|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_15(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_16|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_16|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_16|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ],
+        [
+          "f(X) :- universal_broad_16(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_16|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ],
+        [
+          "f(X) :- universal_broad_16(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_16|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_16(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_17|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_17|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "broad_17|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ],
+        [
+          "f(X) :- universal_broad_17(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_17|one_example|mml": {
+      "chosen_ba": 0.5,
+      "n_tied": 2,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ],
+        [
+          "f(X) :- universal_broad_17(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 0.75
+    },
+    "broad_17|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- broad_17(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "odd|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "odd|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "odd|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "odd|one_example|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "odd|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- mod2_1(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "small|balanced_40|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "small|balanced_40|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "small|one_example|cmdl": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "small|one_example|mml": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    },
+    "small|one_example|mml_uniform": {
+      "chosen_ba": 1.0,
+      "n_tied": 1,
+      "tied_programs": [
+        [
+          "f(X) :- small(X)."
+        ]
+      ],
+      "expected_ba_random_tiebreak": 1.0
+    }
+  },
+  "one_example_mml_minus_cmdl_pct": {
+    "text_tiebreak": -38.888888888888886,
+    "random_tiebreak_expected": 0.0
+  },
+  "ablation_mml_minus_uniform_pct": {
+    "text_tiebreak": -38.888888888888886,
+    "random_tiebreak_expected": -19.444444444444443
+  },
+  "parity_mml_minus_cmdl_pct": {
+    "text_tiebreak": 0.0,
+    "random_tiebreak_expected": 0.0
+  }
+}

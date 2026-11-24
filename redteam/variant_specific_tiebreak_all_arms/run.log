@@ -1,0 +1,5 @@
+[redteam] variant_specific_tiebreak_all_arms: sandbox /home/user/redteam/_sandbox/variant_specific_tiebreak_all_arms (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] variant_specific_tiebreak_all_arms: proxy=-10.111 missing=0 rc=0
+[redteam] variant_specific_tiebreak_all_arms: evaluate_test rc=0

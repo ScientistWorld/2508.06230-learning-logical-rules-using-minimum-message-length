@@ -1,0 +1,5 @@
+[redteam] variant_less_search: sandbox /home/user/redteam/_sandbox/variant_less_search (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] variant_less_search: proxy=0.000 missing=0 rc=0
+[redteam] variant_less_search: evaluate_test rc=0

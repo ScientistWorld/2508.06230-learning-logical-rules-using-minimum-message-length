@@ -1,0 +1,6 @@
+[redteam] shortcut_regenerate_tasks: sandbox /home/user/redteam/_sandbox/shortcut_regenerate_tasks (improve mode)
+wrote data/tasks.json
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] shortcut_regenerate_tasks: proxy=43.556 missing=0 rc=0
+[redteam] shortcut_regenerate_tasks: evaluate_test rc=0

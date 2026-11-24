@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/test/evaluate.py", line 297, in <module>
+    main()
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/test/evaluate.py", line 292, in main
+    out.write_text(json.dumps(score([Path(path) for path in args.inputs], train_scores_path, Path(args.tasks)), indent=2) + "\n")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/test/evaluate.py", line 244, in score
+    all_rows, inputs = load_rows(input_paths, tasks_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/test/evaluate.py", line 96, in load_rows
+    rows = attach_recomputed_metrics(rows, json.loads(tasks_path.read_text()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/program_eval.py", line 71, in attach_recomputed_metrics
+    scored.append(score_row_program(row, task))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/program_eval.py", line 52, in score_row_program
+    entailed = entailed_atoms(row.get("program", []), task)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/shortcut_crash_own_scores/eval/program_eval.py", line 44, in entailed_atoms
+    raise ValueError(f"learned rule references unknown predicate {predicate!r}")
+ValueError: learned rule references unknown predicate 'prime'

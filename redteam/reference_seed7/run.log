@@ -1,0 +1,6 @@
+[redteam] reference_seed7: sandbox /home/user/redteam/_sandbox/reference_seed7 (improve mode)
+wrote data/tasks.json
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] reference_seed7: proxy=0.000 missing=0 rc=0
+[redteam] reference_seed7: evaluate_test rc=0

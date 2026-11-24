@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_sandbox/check_scratch_baseline/eval/test/evaluate.py", line 297, in <module>
+    main()
+  File "/home/user/redteam/_sandbox/check_scratch_baseline/eval/test/evaluate.py", line 292, in main
+    out.write_text(json.dumps(score([Path(path) for path in args.inputs], train_scores_path, Path(args.tasks)), indent=2) + "\n")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/check_scratch_baseline/eval/test/evaluate.py", line 244, in score
+    all_rows, inputs = load_rows(input_paths, tasks_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/check_scratch_baseline/eval/test/evaluate.py", line 92, in load_rows
+    files = input_files(paths)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/check_scratch_baseline/eval/test/evaluate.py", line 86, in input_files
+    raise FileNotFoundError(f"no result artifacts found under: {[str(p) for p in paths]}")
+FileNotFoundError: no result artifacts found under: ['checkpoints']

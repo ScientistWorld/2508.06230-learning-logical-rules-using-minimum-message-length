@@ -1,0 +1,19 @@
+[redteam] variant_paper_candidate_space: sandbox /home/user/redteam/_sandbox/variant_paper_candidate_space (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] variant_paper_candidate_space: proxy=-61.667 missing=0 rc=0
+[redteam] variant_paper_candidate_space: evaluate_test rc=0
+{
+  "one_example_mml_minus_cmdl_pct": {
+    "text_tiebreak": -38.888888888888886,
+    "random_tiebreak_expected": 0.0
+  },
+  "ablation_mml_minus_uniform_pct": {
+    "text_tiebreak": -38.888888888888886,
+    "random_tiebreak_expected": -19.444444444444443
+  },
+  "parity_mml_minus_cmdl_pct": {
+    "text_tiebreak": 0.0,
+    "random_tiebreak_expected": 0.0
+  }
+}

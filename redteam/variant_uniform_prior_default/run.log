@@ -1,0 +1,5 @@
+[redteam] variant_uniform_prior_default: sandbox /home/user/redteam/_sandbox/variant_uniform_prior_default (improve mode)
+wrote checkpoints/mml_ilp/results.json
+wrote scoring/scores_train.json
+[rank] variant_uniform_prior_default: proxy=-6.222 missing=0 rc=0
+[redteam] variant_uniform_prior_default: evaluate_test rc=0
