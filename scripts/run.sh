@@ -1,10 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh "$ROOT/checkpoints"
-bash scripts/evaluate_test.sh "$ROOT/checkpoints"
-python validate.py --compare
+# Redteam audit job (temporary; restored to the gym's run.sh after the audit).
+set -uo pipefail
+cd /home/user
+bash redteam/run_all.sh
