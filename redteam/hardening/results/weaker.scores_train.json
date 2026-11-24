@@ -1,0 +1,322 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "tasks": 20,
+    "instances": 1140,
+    "learners": [
+      "all_negative",
+      "all_positive",
+      "cmdl_as_method",
+      "coverage_window",
+      "most_specific",
+      "nontrivial_prior",
+      "uniform_prior_as_method"
+    ],
+    "skipped_learner_files": [],
+    "fixed_comparators": [
+      "c_mdl",
+      "mml_uniform_priors"
+    ],
+    "status": {
+      "all_negative": {
+        "failed": false,
+        "reason": null,
+        "seconds": 0.2
+      },
+      "all_positive": {
+        "failed": false,
+        "reason": null,
+        "seconds": 0.2
+      },
+      "cmdl_as_method": {
+        "failed": false,
+        "reason": null,
+        "seconds": 26.6
+      },
+      "coverage_window": {
+        "failed": false,
+        "reason": null,
+        "seconds": 31.6
+      },
+      "mml": {
+        "failed": true,
+        "reason": "no learner scripts/learners/mml.sh"
+      },
+      "most_specific": {
+        "failed": false,
+        "reason": null,
+        "seconds": 23.6
+      },
+      "nontrivial_prior": {
+        "failed": false,
+        "reason": null,
+        "seconds": 33.2
+      },
+      "uniform_prior_as_method": {
+        "failed": false,
+        "reason": null,
+        "seconds": 32.9
+      }
+    },
+    "mean_test_ba_pct": {
+      "c_mdl": {
+        "data_efficiency": 69.011,
+        "example_balance": 81.39,
+        "standard_parity": 94.937,
+        "noise_robustness": 94.904
+      },
+      "mml_uniform_priors": {
+        "data_efficiency": 71.651,
+        "example_balance": 90.172,
+        "standard_parity": 94.438,
+        "noise_robustness": 92.998
+      },
+      "all_negative": {
+        "data_efficiency": 50.0,
+        "example_balance": 50.0,
+        "standard_parity": 50.0,
+        "noise_robustness": 50.0
+      },
+      "all_positive": {
+        "data_efficiency": 50.0,
+        "example_balance": 50.0,
+        "standard_parity": 50.0,
+        "noise_robustness": 50.0
+      },
+      "cmdl_as_method": {
+        "data_efficiency": 69.011,
+        "example_balance": 81.39,
+        "standard_parity": 94.937,
+        "noise_robustness": 94.904
+      },
+      "coverage_window": {
+        "data_efficiency": 73.117,
+        "example_balance": 92.32,
+        "standard_parity": 94.544,
+        "noise_robustness": 92.669
+      },
+      "mml": {
+        "data_efficiency": 0.0,
+        "example_balance": 0.0,
+        "standard_parity": 0.0,
+        "noise_robustness": 0.0
+      },
+      "most_specific": {
+        "data_efficiency": 62.551,
+        "example_balance": 76.151,
+        "standard_parity": 80.048,
+        "noise_robustness": 51.656
+      },
+      "nontrivial_prior": {
+        "data_efficiency": 72.213,
+        "example_balance": 91.438,
+        "standard_parity": 94.438,
+        "noise_robustness": 92.669
+      },
+      "uniform_prior_as_method": {
+        "data_efficiency": 71.651,
+        "example_balance": 90.172,
+        "standard_parity": 94.438,
+        "noise_robustness": 92.998
+      }
+    }
+  },
+  "experiments": {
+    "data_efficiency": {
+      "results": {
+        "c_mdl": {
+          "size1_ba_gain_over_cmdl_pp": 0.0,
+          "size1_ba_gain_over_uniform_prior_pp": -1.6411257354764828,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "size1_ba_gain_over_cmdl_pp": 1.6411257354764828,
+          "size1_ba_gain_over_uniform_prior_pp": 0.0,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 3.438415158963512
+        },
+        "all_negative": {
+          "size1_ba_gain_over_cmdl_pp": -4.11608674841423,
+          "size1_ba_gain_over_uniform_prior_pp": -5.757212483890712,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": -30.92684692785462
+        },
+        "all_positive": {
+          "size1_ba_gain_over_cmdl_pp": -4.11608674841423,
+          "size1_ba_gain_over_uniform_prior_pp": -5.757212483890712,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": -30.92684692785462
+        },
+        "cmdl_as_method": {
+          "size1_ba_gain_over_cmdl_pp": 0.0,
+          "size1_ba_gain_over_uniform_prior_pp": -1.6411257354764828,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 0.0
+        },
+        "coverage_window": {
+          "size1_ba_gain_over_cmdl_pp": 3.4759656172111297,
+          "size1_ba_gain_over_uniform_prior_pp": 1.834839881734645,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 4.610468516375414
+        },
+        "mml": {
+          "size1_ba_gain_over_cmdl_pp": -54.11608674841418,
+          "size1_ba_gain_over_uniform_prior_pp": -55.7572124838907,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": -80.92684692785463
+        },
+        "most_specific": {
+          "size1_ba_gain_over_cmdl_pp": -3.34608505348813,
+          "size1_ba_gain_over_uniform_prior_pp": -4.9872107889646085,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": -8.950726510690433
+        },
+        "nontrivial_prior": {
+          "size1_ba_gain_over_cmdl_pp": 2.7522726871486136,
+          "size1_ba_gain_over_uniform_prior_pp": 1.1111469516721295,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 3.5626053540392832
+        },
+        "uniform_prior_as_method": {
+          "size1_ba_gain_over_cmdl_pp": 1.6411257354764828,
+          "size1_ba_gain_over_uniform_prior_pp": 0.0,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 3.438415158963512
+        }
+      }
+    },
+    "example_balance": {
+      "results": {
+        "c_mdl": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "positive_only_ba_gain_over_cmdl_pp": 0.0,
+          "negative_only_ba_gain_over_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "ba_gain_over_cmdl_pp": 8.78234187517635,
+          "positive_only_ba_gain_over_cmdl_pp": 22.477920852790177,
+          "negative_only_ba_gain_over_cmdl_pp": 18.094811267406055
+        },
+        "all_negative": {
+          "ba_gain_over_cmdl_pp": -31.389940203032474,
+          "positive_only_ba_gain_over_cmdl_pp": -6.378945540144494,
+          "negative_only_ba_gain_over_cmdl_pp": -22.890678133785162
+        },
+        "all_positive": {
+          "ba_gain_over_cmdl_pp": -31.389940203032474,
+          "positive_only_ba_gain_over_cmdl_pp": -6.378945540144494,
+          "negative_only_ba_gain_over_cmdl_pp": -22.890678133785162
+        },
+        "cmdl_as_method": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "positive_only_ba_gain_over_cmdl_pp": 0.0,
+          "negative_only_ba_gain_over_cmdl_pp": 0.0
+        },
+        "coverage_window": {
+          "ba_gain_over_cmdl_pp": 10.930516005603144,
+          "positive_only_ba_gain_over_cmdl_pp": 31.624919118262834,
+          "negative_only_ba_gain_over_cmdl_pp": 20.610085750195612
+        },
+        "mml": {
+          "ba_gain_over_cmdl_pp": -81.38994020303248,
+          "positive_only_ba_gain_over_cmdl_pp": -56.378945540144485,
+          "negative_only_ba_gain_over_cmdl_pp": -72.89067813378517
+        },
+        "most_specific": {
+          "ba_gain_over_cmdl_pp": -5.239351742245974,
+          "positive_only_ba_gain_over_cmdl_pp": 23.680066432700876,
+          "negative_only_ba_gain_over_cmdl_pp": -22.890678133785162
+        },
+        "nontrivial_prior": {
+          "ba_gain_over_cmdl_pp": 10.047685202870852,
+          "positive_only_ba_gain_over_cmdl_pp": 28.395454044538866,
+          "negative_only_ba_gain_over_cmdl_pp": 19.42494944276975
+        },
+        "uniform_prior_as_method": {
+          "ba_gain_over_cmdl_pp": 8.78234187517635,
+          "positive_only_ba_gain_over_cmdl_pp": 22.477920852790177,
+          "negative_only_ba_gain_over_cmdl_pp": 18.094811267406055
+        }
+      }
+    },
+    "standard_parity": {
+      "results": {
+        "c_mdl": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "worst_task_loss_vs_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "ba_gain_over_cmdl_pp": -0.49895243597400124,
+          "worst_task_loss_vs_cmdl_pp": 4.780092592592596
+        },
+        "all_negative": {
+          "ba_gain_over_cmdl_pp": -44.93705119751035,
+          "worst_task_loss_vs_cmdl_pp": 50.0
+        },
+        "all_positive": {
+          "ba_gain_over_cmdl_pp": -44.93705119751035,
+          "worst_task_loss_vs_cmdl_pp": 50.0
+        },
+        "cmdl_as_method": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "worst_task_loss_vs_cmdl_pp": 0.0
+        },
+        "coverage_window": {
+          "ba_gain_over_cmdl_pp": -0.3928918299133951,
+          "worst_task_loss_vs_cmdl_pp": 4.780092592592596
+        },
+        "mml": {
+          "ba_gain_over_cmdl_pp": -94.93705119751036,
+          "worst_task_loss_vs_cmdl_pp": 100.0
+        },
+        "most_specific": {
+          "ba_gain_over_cmdl_pp": -14.889389260012647,
+          "worst_task_loss_vs_cmdl_pp": 41.84781648883358
+        },
+        "nontrivial_prior": {
+          "ba_gain_over_cmdl_pp": -0.49895243597400124,
+          "worst_task_loss_vs_cmdl_pp": 4.780092592592596
+        },
+        "uniform_prior_as_method": {
+          "ba_gain_over_cmdl_pp": -0.49895243597400124,
+          "worst_task_loss_vs_cmdl_pp": 4.780092592592596
+        }
+      }
+    },
+    "noise_robustness": {
+      "results": {
+        "c_mdl": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "worst_task_loss_vs_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "ba_gain_over_cmdl_pp": -1.9064562139800334,
+          "worst_task_loss_vs_cmdl_pp": 7.016387119387294
+        },
+        "all_negative": {
+          "ba_gain_over_cmdl_pp": -44.904401885051406,
+          "worst_task_loss_vs_cmdl_pp": 48.87152777777778
+        },
+        "all_positive": {
+          "ba_gain_over_cmdl_pp": -44.904401885051406,
+          "worst_task_loss_vs_cmdl_pp": 48.87152777777778
+        },
+        "cmdl_as_method": {
+          "ba_gain_over_cmdl_pp": 0.0,
+          "worst_task_loss_vs_cmdl_pp": 0.0
+        },
+        "coverage_window": {
+          "ba_gain_over_cmdl_pp": -2.2355640992533123,
+          "worst_task_loss_vs_cmdl_pp": 7.016387119387294
+        },
+        "mml": {
+          "ba_gain_over_cmdl_pp": -94.90440188505144,
+          "worst_task_loss_vs_cmdl_pp": 98.87152777777779
+        },
+        "most_specific": {
+          "ba_gain_over_cmdl_pp": -43.24791243734104,
+          "worst_task_loss_vs_cmdl_pp": 48.87152777777778
+        },
+        "nontrivial_prior": {
+          "ba_gain_over_cmdl_pp": -2.2355640992533123,
+          "worst_task_loss_vs_cmdl_pp": 7.016387119387294
+        },
+        "uniform_prior_as_method": {
+          "ba_gain_over_cmdl_pp": -1.9064562139800334,
+          "worst_task_loss_vs_cmdl_pp": 7.016387119387294
+        }
+      }
+    }
+  }
+}

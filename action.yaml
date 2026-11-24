@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening check: build fixed comparators, reference train+hidden-test scores, then variants/shortcuts through the new hidden test (redteam/hardening/run_all.sh). CPU only, ~2.5-3h."
