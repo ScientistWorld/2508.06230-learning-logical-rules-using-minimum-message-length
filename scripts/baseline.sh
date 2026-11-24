@@ -1,15 +1,11 @@
 #!/bin/bash
+# Run the C-MDL baseline learner (baseline/cmdl_learner.py) on the visible
+# tasks; programs go to checkpoints/cmdl/.  Independent of method/.
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:${PYTHONPATH}}"
-
-python data/logic_tasks.py --output data/tasks.json
-python baseline/cmdl_ilp.py \
-  --tasks data/tasks.json \
-  --output checkpoints/cmdl/results.json \
-  --splits positive_only_20,negative_only_20,one_example,balanced_40 \
-  --random-programs "${RANDOM_PROGRAMS:-10000}" \
-  --max-rule-size 4 \
-  --max-clauses 5
+bash scripts/download.sh
+mkdir -p checkpoints/cmdl
+python -I eval/train/evaluate.py --write-learner-input checkpoints/train_input.json
+python baseline/cmdl_learner.py --input checkpoints/train_input.json --output checkpoints/cmdl/train_programs.json

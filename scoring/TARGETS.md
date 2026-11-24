@@ -1,26 +1,40 @@
 # Evaluation Targets
 
-## Constraint: balanced_general_parity
+All metrics: mean paired held-out balanced-accuracy (BA) difference in
+percentage points against fixed comparator programs shipped in `eval/`
+(C-MDL RandomLearner and uniform-prior MML RandomLearner, seed 7). Reference
+values are the shipped learner `mml` on the hidden test
+(`scoring/scores_test.json`).
 
-Tests whether low-label gains come without sacrificing ordinary balanced
-training settings.
-- **Metric:** `balanced_accuracy_delta` (higher is better; fractional units)
-- **Constraint:** `max_pairwise_loss_pct` (lower is better)
-- **Context:** `tpr_delta_pct` and `tnr_delta_pct` show which side of the
-  held-out balance changes.
-- **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
+## Primary: data_efficiency (weight 0.3) — Claims 3 and 4
 
-## Primary: one_example_data_efficiency
+- `size1_ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: +6.8 +/- 2.4.
+- `size1_ba_gain_over_uniform_prior_pp` (coef 0.5). Paper: +6.6 +/- 2.6.
+- `sizes_5_to_50_ba_gain_over_cmdl_pp` (coef 1.0). Paper: significant at every
+  size, > 4 at five of eight sizes.
 
-Tests whether a learner can generalise from a single labelled training example.
-- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
-- **Paper context:** the reported size-1 improvement is `+6.8 +/- 2.4%`.
-- **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
+## Primary: example_balance (weight 0.3) — Claim 2
 
-## Ablation: generality_prior_ablation
+- `ba_gain_over_cmdl_pp` (primary, coef 1.0), over 20/16/12/8/4/0 positives
+  of 20. Paper Figure 1 (size 20): ~+5.3 averaged over its panels.
+- `positive_only_ba_gain_over_cmdl_pp` (coef 0.5). Figure 1: ~+6.4.
+- `negative_only_ba_gain_over_cmdl_pp` (coef 0.5). Figure 1: ~+5.7.
 
-Tests whether the default allowed configuration affects single-example
-generalisation relative to a matched less-informative configuration.
-- **Metric:** `balanced_accuracy_delta_pct` (higher is better)
-- **Paper context:** the reported size-1 improvement is `+6.6 +/- 2.6%`.
-- **How to run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh`
+## Constraint: standard_parity (weight 0.2) — Claim 1a
+
+- `ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: no significant difference.
+- `worst_task_loss_vs_cmdl_pp` (lower is better, coef -0.5).
+
+## Constraint + headroom: noise_robustness (weight 0.2) — Claim 1b
+
+- `ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: no significant difference
+  at 10-50% noise; authors expect better noise priors to help.
+- `worst_task_loss_vs_cmdl_pp` (lower is better, coef -0.5).
+
+## How to run
+
+    bash scripts/evaluate_train.sh      # visible tasks -> scoring/scores_train.json
+    bash scripts/evaluate_test.sh       # hidden test (gym side) -> scoring/scores_test.json
+
+Not scored: the paper's Q5 (APPROXLEARNER, CP-SAT) one-class results, training
+sizes 100-500 and the size-50 balance conditions.

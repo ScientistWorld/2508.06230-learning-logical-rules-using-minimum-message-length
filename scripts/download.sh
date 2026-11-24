@@ -1,14 +1,13 @@
 #!/bin/bash
-# Estimated total download size: 0 GB
-# Estimated disk usage after generation: <1 MB
+# Estimated total download size: 0 GB (no external datasets or models).
 #
-# This reproduction uses tracked, procedurally generated finite-domain ILP
-# tasks and has no external dataset or model downloads.
-
+# The relational ILP tasks are generated procedurally by data/ilp_tasks.py
+# (fixed seed, deterministic across Python versions).  data/train_tasks.json is
+# tracked in git; this script regenerates it if it is missing.
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:${PYTHONPATH}}"
-
-python data/logic_tasks.py --output data/tasks.json
+if [ ! -f data/train_tasks.json ]; then
+  python data/ilp_tasks.py --output data/train_tasks.json
+fi

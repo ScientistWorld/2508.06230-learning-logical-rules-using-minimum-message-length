@@ -1,9 +1,8 @@
 #!/bin/bash
+# Development evaluation on the visible split (same as evaluate_train.sh);
+# also mirrors the result to scoring/scores.json.
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-export PYTHONPATH="$ROOT${PYTHONPATH:+:${PYTHONPATH}}"
-
-INPUT="${1:-checkpoints/mml_ilp/results.json}"
-python eval/score_ilp.py "$INPUT" --output scoring/scores.json
+bash scripts/evaluate_train.sh
+cp scoring/scores_train.json scoring/scores.json

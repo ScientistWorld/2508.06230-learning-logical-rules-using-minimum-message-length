@@ -3,19 +3,26 @@
 - **Paper ID:** 2508.06230
 - **Title:** Learning Logical Rules Using Minimum Message Length
 - **Domain:** Inductive Logic Programming / Probabilistic Logic
-- **TL;DR:** The paper replaces an MDL-style ILP objective with a Bayesian MML
-  message-length objective that better handles sparse and one-class examples.
+- **TL;DR:** A Bayesian MML message-length objective for choosing logic
+  programs, compared with the C-MDL (size + errors) objective of MaxSynth.
 
 ## Short Summary
 
-The paper studies learning logical rules from examples and background
-knowledge, especially when examples are noisy, sparse, or imbalanced. It derives
-a two-part MML cost for probabilistic wrappers around deterministic Datalog
-programs and compares this cost to C-MDL. The reported experiments show similar
-performance on standard balanced/noisy tasks, but better performance when only
-few examples or one class of examples are available.
+The paper derives a two-part MML cost for probabilistic wrappers around
+deterministic Datalog programs and scores random candidate programs with it
+(RandomLearner). Against C-MDL it reports parity on standard and noisy tasks
+and gains with few or class-imbalanced examples.
 
-## Key Results
+## Key Results (paper)
 
-- With one training example, MML improves over C-MDL by 6.8 percentage points,
-  and generality priors improve over uniform predicate priors by 6.6 points.
+- Size-1 training sets: MML +6.8 +/- 2.4 pp balanced accuracy over C-MDL;
+  generality priors +6.6 +/- 2.6 pp over uniform priors.
+- Size 20, varying positive proportion: MML ahead in 11/12 conditions
+  (Figure 1).
+- Standard and 10-50% noise tasks: no significant difference.
+
+## This gym
+
+60 hidden Trains/Zendo-style relational tasks (synthetic, generated like the
+paper's Trains and Zendo benchmarks) replace the paper's 30 datasets; the
+reference learner is the paper's RandomLearner with the paper's settings.

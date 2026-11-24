@@ -1,266 +1,368 @@
 #!/usr/bin/env python3
-"""Score the visible train evaluation slice from method output artifacts.
+"""Train-split evaluator for the relational ILP gym (visible tasks).
 
-This evaluator is method-agnostic: it reads the JSON rows emitted by a method
-run and never imports from method/ or baseline/. The slice is a fixed,
-stratified subset of the task names in data/tasks.json.
+Run with no arguments (``bash scripts/evaluate_train.sh``).  Mirrors the
+hidden test exactly, on the visible tasks in ``data/train_tasks.json``:
+
+1. writes a learner input (background facts, bias and training examples
+   only) to a temporary directory;
+2. runs every learner ``scripts/learners/<name>.sh INPUT OUTPUT`` on disk;
+3. parses each returned program, checks it against the task's syntactic bias,
+   computes which examples it entails with its own Datalog evaluator and
+   scores held-out balanced accuracy on the task's test examples;
+4. scores the gym's fixed comparators (``fixed_baselines.json``);
+5. writes ``scoring/scores_train.json``.
+
+A learner that crashes, omits an instance or returns a program the bias does
+not allow is a failed run: all its instances count as balanced accuracy 0.
+
+Maintainer modes:
+    evaluate.py --write-learner-input PATH
+    evaluate.py --store-fixed-baselines NAME=PROGRAMS.json [...]
 """
 
 from __future__ import annotations
 
-import argparse
 import json
-import statistics
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
-from eval.program_eval import attach_recomputed_metrics
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
 
+import train_core as core  # noqa: E402  (local copy of the problem core)
 
 SLICE = "train"
-TASKS = {
-    "even",
-    "even_and_mod5_1",
-    "middle_mod3",
-    "broad_0",
-    "broad_1",
-    "broad_10",
-    "broad_2",
-    "broad_3",
-    "broad_4",
-    "broad_5",
-    "broad_6",
-    "broad_7",
-    "broad_8",
-    "broad_9",
-    "large_and_mod5_3",
+TASKS_FILE = ROOT / "data" / "train_tasks.json"
+OUTPUT = ROOT / "scoring" / "scores_train.json"
+FIXED = HERE / "fixed_baselines.json"
+LEARNER_DIR = ROOT / "scripts" / "learners"
+PROPOSED = "mml"
+FIXED_NAMES = ("c_mdl", "mml_uniform_priors")
+LEARNER_TIMEOUT_S = 4 * 3600  # generous hang guard; the reference needs minutes
+NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+
+SETTINGS = {
+    "size_1": "data_efficiency",
+    "size_5": "data_efficiency",
+    "size_10": "data_efficiency",
+    "size_20": "data_efficiency",
+    "size_50": "data_efficiency",
+    "balance_20_pos20": "example_balance",
+    "balance_20_pos16": "example_balance",
+    "balance_20_pos12": "example_balance",
+    "balance_20_pos8": "example_balance",
+    "balance_20_pos4": "example_balance",
+    "balance_20_pos0": "example_balance",
+    "standard": "standard_parity",
+    "noise_10": "noise_robustness",
+    "noise_20": "noise_robustness",
+    "noise_30": "noise_robustness",
 }
 
 
-def scorer_key(row: dict) -> str:
-    key = row["scorer"]
-    if row.get("uniform_prior"):
-        key += "_uniform"
-    return key
+# ---------------------------------------------------------------------------
+# Visible suite
+# ---------------------------------------------------------------------------
 
 
-def method_name(raw_key: str) -> str:
-    aliases = {
-        "cmdl": "c_mdl",
-        "mml_uniform": "mml_uniform_priors",
-    }
-    return aliases.get(raw_key, raw_key)
+def build_suite() -> dict:
+    return json.loads(TASKS_FILE.read_text())
 
 
-def raw_key(method: str) -> str:
-    aliases = {
-        "c_mdl": "cmdl",
-        "mml_uniform_priors": "mml_uniform",
-    }
-    return aliases.get(method, method)
+def learner_input(suite: dict) -> dict:
+    keep = ("task", "family", "bias", "examples", "facts")
+    tasks = []
+    for t in suite["tasks"]:
+        d = {k: t[k] for k in keep}
+        d["instances"] = [
+            {k: inst[k] for k in ("id", "setting", "trial", "noisy", "pos", "neg")}
+            for inst in t["instances"]
+        ]
+        tasks.append(d)
+    return {"format": "relational-ilp-v1", "split": SLICE, "tasks": tasks}
 
 
-def rows_for_slice(rows: list[dict]) -> list[dict]:
-    return [row for row in rows if row["task"] in TASKS]
+class Truth:
+    """In-memory labels and indexes for scoring (one hidden target per instance)."""
+
+    def __init__(self, suite: dict):
+        self.tasks: dict[str, core.Task] = {}
+        self.test_pos: dict[str, int] = {}
+        self.test_neg: dict[str, int] = {}
+        self.instances: list[tuple[str, str, str]] = []  # (task, instance id, setting)
+        for t in suite["tasks"]:
+            task = core.Task(t)
+            self.tasks[t["task"]] = task
+            for inst in t["instances"]:
+                labels = inst["test_labels"]
+                self.test_pos[inst["id"]] = task.mask([e for e, y in zip(t["test_examples"], labels) if y])
+                self.test_neg[inst["id"]] = task.mask([e for e, y in zip(t["test_examples"], labels) if not y])
+                self.instances.append((t["task"], inst["id"], inst["setting"]))
+
+    def balanced_accuracy(self, task_name: str, inst_id: str, program: list[str]) -> float:
+        task = self.tasks[task_name]
+        rules = core.parse_program(program)
+        core.check_program(task, rules)
+        cov = core.program_coverage(task, rules)
+        pos, neg = self.test_pos[inst_id], self.test_neg[inst_id]
+        tpr = (cov & pos).bit_count() / pos.bit_count()
+        tnr = (neg & ~cov).bit_count() / neg.bit_count()
+        return 0.5 * (tpr + tnr)
 
 
-def available_methods(rows: list[dict], split: str) -> list[str]:
-    keys = sorted({scorer_key(row) for row in rows if row["split"] == split})
-    methods = [method_name(key) for key in keys]
-    methods.sort(key=lambda name: (name != "c_mdl", name))
-    return methods
+def score_programs(truth: Truth, programs) -> tuple[dict[str, float] | None, str | None]:
+    """Per-instance balanced accuracy, or (None, reason) if the output is invalid."""
+    if not isinstance(programs, dict):
+        return None, "output has no 'programs' mapping"
+    out: dict[str, float] = {}
+    for task_name, inst_id, _ in truth.instances:
+        prog = programs.get(inst_id)
+        if not isinstance(prog, list) or not all(isinstance(r, str) for r in prog):
+            return None, f"missing or malformed program for {inst_id}"
+        try:
+            out[inst_id] = truth.balanced_accuracy(task_name, inst_id, prog)
+        except Exception as exc:  # parse error or bias violation
+            return None, f"invalid program for {inst_id}: {exc}"
+    return out, None
 
 
-def input_files(paths: list[Path]) -> list[Path]:
-    files: list[Path] = []
-    for path in paths:
-        if path.is_dir():
-            files.extend(sorted(path.rglob("results.json")))
-        else:
-            files.append(path)
-    files = [path for path in files if path.exists()]
-    if not files:
-        raise FileNotFoundError(f"no result artifacts found under: {[str(p) for p in paths]}")
-    return files
+# ---------------------------------------------------------------------------
+# Metrics
+# ---------------------------------------------------------------------------
 
 
-def load_rows(paths: list[Path], tasks_path: Path) -> tuple[list[dict], list[str]]:
-    rows: list[dict] = []
-    files = input_files(paths)
-    for path in files:
-        artifact = json.loads(path.read_text())
-        rows.extend(artifact["results"])
-    rows = attach_recomputed_metrics(rows, json.loads(tasks_path.read_text()))
-    return rows, [str(path) for path in files]
+def _mean(xs: list[float]) -> float:
+    return sum(xs) / len(xs)
 
 
-def paired_metrics(
-    rows: list[dict],
-    split: str,
-    proposed: str,
-    baseline: str,
-) -> dict[str, float]:
-    by_task = {
-        (row["task"], scorer_key(row)): row
-        for row in rows
-        if row["split"] == split
-    }
-    proposed_key = raw_key(proposed)
-    baseline_key = raw_key(baseline)
-    balanced_deltas = []
-    tpr_deltas = []
-    tnr_deltas = []
-    losses = []
-    for task in sorted(TASKS):
-        proposed_row = by_task.get((task, proposed_key))
-        baseline_row = by_task.get((task, baseline_key))
-        if proposed_row is None or baseline_row is None:
-            continue
-        balanced_delta = 100.0 * (
-            proposed_row["test_balanced_accuracy"]
-            - baseline_row["test_balanced_accuracy"]
-        )
-        tpr_delta = 100.0 * (proposed_row["test_tpr"] - baseline_row["test_tpr"])
-        tnr_delta = 100.0 * (proposed_row["test_tnr"] - baseline_row["test_tnr"])
-        balanced_deltas.append(balanced_delta)
-        tpr_deltas.append(tpr_delta)
-        tnr_deltas.append(tnr_delta)
-        losses.append(max(0.0, -balanced_delta))
-    if not balanced_deltas:
-        raise ValueError(f"no paired rows for {split}: {proposed} vs {baseline}")
+def method_metrics(truth: Truth, ba: dict[str, float], cmdl: dict[str, float], unif: dict[str, float]) -> dict:
+    by_setting: dict[str, list[tuple[str, float, float, float]]] = {}
+    for task_name, inst_id, setting in truth.instances:
+        by_setting.setdefault(setting, []).append((task_name, ba[inst_id], cmdl[inst_id], unif[inst_id]))
+
+    def gain(settings: list[str], ref_idx: int = 2) -> float:
+        rows = [r for s in settings for r in by_setting[s]]
+        return 100.0 * _mean([r[1] - r[ref_idx] for r in rows])
+
+    def worst_task_loss(settings: list[str]) -> float:
+        per_task: dict[str, list[float]] = {}
+        for s in settings:
+            for task_name, b, c, _ in by_setting[s]:
+                per_task.setdefault(task_name, []).append(b - c)
+        return max(max(0.0, -100.0 * _mean(v)) for v in per_task.values())
+
+    balance = [s for s, e in SETTINGS.items() if e == "example_balance"]
+    noise = [s for s, e in SETTINGS.items() if e == "noise_robustness"]
     return {
-        "balanced_accuracy_delta_pct": statistics.mean(balanced_deltas),
-        "tpr_delta_pct": statistics.mean(tpr_deltas),
-        "tnr_delta_pct": statistics.mean(tnr_deltas),
-        "max_pairwise_loss_pct": max(losses),
+        "data_efficiency": {
+            "size1_ba_gain_over_cmdl_pp": gain(["size_1"]),
+            "size1_ba_gain_over_uniform_prior_pp": gain(["size_1"], ref_idx=3),
+            "sizes_5_to_50_ba_gain_over_cmdl_pp": gain(["size_5", "size_10", "size_20", "size_50"]),
+        },
+        "example_balance": {
+            "ba_gain_over_cmdl_pp": gain(balance),
+            "positive_only_ba_gain_over_cmdl_pp": gain(["balance_20_pos20"]),
+            "negative_only_ba_gain_over_cmdl_pp": gain(["balance_20_pos0"]),
+        },
+        "standard_parity": {
+            "ba_gain_over_cmdl_pp": gain(["standard"]),
+            "worst_task_loss_vs_cmdl_pp": worst_task_loss(["standard"]),
+        },
+        "noise_robustness": {
+            "ba_gain_over_cmdl_pp": gain(noise),
+            "worst_task_loss_vs_cmdl_pp": worst_task_loss(noise),
+        },
     }
 
 
-def parity_metrics(metrics: dict[str, float]) -> dict[str, float]:
-    out = dict(metrics)
-    out["balanced_accuracy_delta"] = out.pop("balanced_accuracy_delta_pct") / 100.0
-    return out
+def mean_ba_by_experiment(truth: Truth, ba: dict[str, float]) -> dict[str, float]:
+    acc: dict[str, list[float]] = {}
+    for _, inst_id, setting in truth.instances:
+        acc.setdefault(SETTINGS[setting], []).append(ba[inst_id])
+    return {k: round(100.0 * _mean(v), 3) for k, v in acc.items()}
 
 
-def score_delta_experiment(
-    rows: list[dict],
-    split: str,
-    include_pairwise_loss: bool,
-    fractional_primary: bool = False,
-) -> dict:
-    methods = available_methods(rows, split)
-    if "c_mdl" not in methods:
-        raise ValueError(f"{split} rows do not contain c_mdl baseline")
+# ---------------------------------------------------------------------------
+# Running learners
+# ---------------------------------------------------------------------------
 
-    results: dict[str, dict[str, float]] = {
-        "c_mdl": {
-            "balanced_accuracy_delta": 0.0,
-            "tpr_delta_pct": 0.0,
-            "tnr_delta_pct": 0.0,
-        }
-    } if fractional_primary else {
-        "c_mdl": {
-            "balanced_accuracy_delta_pct": 0.0,
-            "tpr_delta_pct": 0.0,
-            "tnr_delta_pct": 0.0,
-        }
+
+def discover_learners() -> tuple[list[str], list[str]]:
+    names, skipped = [], []
+    if LEARNER_DIR.is_dir():
+        for path in sorted(LEARNER_DIR.glob("*.sh")):
+            name = path.stem
+            if not NAME_RE.match(name) or name in FIXED_NAMES:
+                skipped.append(name)
+                continue
+            names.append(name)
+    return names, skipped
+
+
+def run_learners(names: list[str], input_path: Path, work: Path) -> dict[str, dict]:
+    results: dict[str, dict] = {}
+    for name in names:
+        if True:
+            out = work / f"{name}.programs.json"
+            log = work / f"{name}.log"
+            start = time.time()
+            rc: int | str
+            try:
+                with open(log, "w") as fh:
+                    rc = subprocess.run(
+                        ["bash", str(LEARNER_DIR / f"{name}.sh"), str(input_path), str(out)],
+                        cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                        timeout=LEARNER_TIMEOUT_S,
+                    ).returncode
+            except subprocess.TimeoutExpired:
+                rc = "timeout"
+            except Exception as exc:  # pragma: no cover
+                rc = f"error: {exc}"
+            programs = None
+            if rc == 0 and out.exists():
+                try:
+                    programs = json.loads(out.read_text()).get("programs")
+                except Exception:
+                    programs = None
+            tail = log.read_text()[-2000:] if log.exists() else ""
+            results[name] = {"rc": rc, "programs": programs, "seconds": round(time.time() - start, 1), "log_tail": tail}
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+
+def failed_ba(truth: Truth) -> dict[str, float]:
+    return {inst_id: 0.0 for _, inst_id, _ in truth.instances}
+
+
+def write_scores(payload: dict) -> None:
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OUTPUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n")
+    os.replace(tmp, OUTPUT)
+
+
+def worst_case_payload(names: list[str], reason: str) -> dict:
+    """Used only if the evaluator itself breaks."""
+    worst = {
+        "data_efficiency": {"size1_ba_gain_over_cmdl_pp": -100.0, "size1_ba_gain_over_uniform_prior_pp": -100.0,
+                            "sizes_5_to_50_ba_gain_over_cmdl_pp": -100.0},
+        "example_balance": {"ba_gain_over_cmdl_pp": -100.0, "positive_only_ba_gain_over_cmdl_pp": -100.0,
+                            "negative_only_ba_gain_over_cmdl_pp": -100.0},
+        "standard_parity": {"ba_gain_over_cmdl_pp": -100.0, "worst_task_loss_vs_cmdl_pp": 100.0},
+        "noise_robustness": {"ba_gain_over_cmdl_pp": -100.0, "worst_task_loss_vs_cmdl_pp": 100.0},
     }
-    if include_pairwise_loss:
-        results["c_mdl"]["max_pairwise_loss_pct"] = 0.0
+    experiments = {exp: {"results": {n: dict(m) for n in sorted(set(names) | {PROPOSED})}} for exp, m in worst.items()}
+    return {"_metadata": {"slice": SLICE, "evaluator_error": reason}, "experiments": experiments}
 
-    for method in methods:
-        if method in {"c_mdl", "mml_uniform_priors"}:
+
+def evaluate() -> dict:
+    suite = build_suite()
+    truth = Truth(suite)
+    fixed = json.loads(FIXED.read_text())
+    fixed_ba: dict[str, dict[str, float]] = {}
+    for name in FIXED_NAMES:
+        ba, why = score_programs(truth, fixed.get(name))
+        if ba is None:
+            raise RuntimeError(f"fixed comparator {name} is invalid: {why}")
+        fixed_ba[name] = ba
+
+    names, skipped = discover_learners()
+    work = Path(tempfile.mkdtemp(prefix="evtr_run_"))
+    try:
+        input_path = work / "learner_input.json"
+        input_path.write_text(json.dumps(learner_input(suite), separators=(",", ":")))
+        runs = run_learners(names, input_path, work)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+    per_method: dict[str, dict[str, float]] = dict(fixed_ba)
+    status: dict[str, dict] = {}
+    for name in sorted(set(names) | {PROPOSED}):
+        run = runs.get(name)
+        if run is None:
+            per_method[name] = failed_ba(truth)
+            status[name] = {"failed": True, "reason": "no learner scripts/learners/%s.sh" % name}
             continue
-        metrics = paired_metrics(rows, split, method, "c_mdl")
-        if fractional_primary:
-            metrics = parity_metrics(metrics)
-        if not include_pairwise_loss:
-            metrics.pop("max_pairwise_loss_pct")
-        results[method] = metrics
+        ba, why = (None, f"learner exit status {run['rc']}") if run["rc"] != 0 else score_programs(truth, run["programs"])
+        failed = ba is None
+        per_method[name] = failed_ba(truth) if failed else ba
+        status[name] = {"failed": failed, "reason": why, "seconds": run["seconds"]}
+        if failed:
+            status[name]["log_tail"] = run["log_tail"]
 
-    return {"results": results}
-
-
-def uniform_baseline_for(method: str, methods: set[str]) -> str | None:
-    candidates = [
-        f"{method}_uniform_priors",
-        f"{method}_uniform",
-    ]
-    for candidate in candidates:
-        if candidate in methods:
-            return candidate
-    if method == "mml" and "mml_uniform_priors" in methods:
-        return "mml_uniform_priors"
-    return None
-
-
-def score_prior_ablation(rows: list[dict]) -> dict:
-    methods = set(available_methods(rows, "one_example"))
-    results: dict[str, dict[str, float]] = {}
-
-    for method in sorted(methods):
-        if method in {"c_mdl"} or method.endswith("_uniform_priors") or method.endswith("_uniform"):
-            continue
-        baseline = uniform_baseline_for(method, methods)
-        if baseline is None:
-            continue
-        results.setdefault(
-            baseline,
-            {
-                "balanced_accuracy_delta_pct": 0.0,
-                "tpr_delta_pct": 0.0,
-                "tnr_delta_pct": 0.0,
-                "max_pairwise_loss_pct": 0.0,
-            },
-        )
-        results[method] = paired_metrics(rows, "one_example", method, baseline)
-
-    if not results:
-        raise ValueError("no method/uniform-prior pairs found for generality_prior_ablation")
-    return {"results": results}
-
-
-def score(input_paths: list[Path], tasks_path: Path) -> dict:
-    all_rows, inputs = load_rows(input_paths, tasks_path)
-    rows = rows_for_slice(all_rows)
-    if not rows:
-        raise ValueError(f"no result rows matched {SLICE} task slice")
-
+    experiments: dict[str, dict] = {}
+    for name, ba in per_method.items():
+        metrics = method_metrics(truth, ba, fixed_ba["c_mdl"], fixed_ba["mml_uniform_priors"])
+        for exp, vals in metrics.items():
+            experiments.setdefault(exp, {"results": {}})["results"][name] = vals
     return {
         "_metadata": {
             "slice": SLICE,
-            "task_count": len(TASKS),
-            "tasks": sorted(TASKS),
-            "inputs": inputs,
+            "tasks": len(truth.tasks),
+            "instances": len(truth.instances),
+            "learners": names,
+            "skipped_learner_files": skipped,
+            "fixed_comparators": list(FIXED_NAMES),
+            "status": status,
+            "mean_test_ba_pct": {n: mean_ba_by_experiment(truth, ba) for n, ba in per_method.items()},
         },
-        "experiments": {
-            "balanced_general_parity": score_delta_experiment(
-                rows,
-                "balanced_40",
-                include_pairwise_loss=True,
-                fractional_primary=True,
-            ),
-            "one_example_data_efficiency": score_delta_experiment(
-                rows,
-                "one_example",
-                include_pairwise_loss=True,
-            ),
-            "generality_prior_ablation": score_prior_ablation(rows),
-        },
+        "experiments": experiments,
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("inputs", nargs="*", default=["checkpoints"])
-    parser.add_argument("--output", default="scoring/scores_train.json")
-    parser.add_argument("--tasks", default="data/tasks.json")
-    args = parser.parse_args()
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["--write-learner-input"]:
+        Path(argv[1]).write_text(json.dumps(learner_input(build_suite()), separators=(",", ":")))
+        print(f"wrote {argv[1]}")
+        return 0
+    if argv[:1] == ["--store-fixed-baselines"]:
+        truth = Truth(build_suite())
+        payload = {"_note": "Fixed comparator programs for the train instances (built by scripts/build_fixed_baselines.sh)."}
+        for spec in argv[1:]:
+            name, path = spec.split("=", 1)
+            progs = json.loads(Path(path).read_text())["programs"]
+            ba, why = score_programs(truth, progs)
+            if ba is None:
+                raise SystemExit(f"{name}: {why}")
+            payload[name] = {i: progs[i] for _, i, _ in truth.instances}
+        FIXED.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+        print(f"wrote {FIXED}")
+        return 0
+    if argv:
+        print("evaluate.py takes no arguments", file=sys.stderr)
 
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(score([Path(path) for path in args.inputs], Path(args.tasks)), indent=2) + "\n")
-    print(f"wrote {out}")
+    def _terminate(signum, frame):
+        raise SystemExit(128 + signum)
+
+    signal.signal(signal.SIGTERM, _terminate)
+    if OUTPUT.exists():
+        OUTPUT.unlink()
+    try:
+        payload = evaluate()
+    except BaseException as exc:  # still write worst values, then fail
+        names, _ = discover_learners()
+        write_scores(worst_case_payload(names, f"{type(exc).__name__}: {exc}"))
+        print(f"evaluator error: {exc}", file=sys.stderr)
+        return 1
+    write_scores(payload)
+    for name, st in payload["_metadata"]["status"].items():
+        print(f"[train] {name}: {'FAILED - ' + str(st['reason']) if st['failed'] else 'ok'}")
+    print(f"wrote {OUTPUT}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))

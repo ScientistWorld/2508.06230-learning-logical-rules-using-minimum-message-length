@@ -1,16 +1,10 @@
 #!/bin/bash
-set -euo pipefail
-
+# Hidden test: builds the test tasks in memory, runs every learner in
+# scripts/learners/*.sh on them (with eval/test moved out of reach), scores
+# their programs and the fixed comparators, writes scoring/scores_test.json.
+# Takes no arguments.
+set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-export PYTHONPATH="$ROOT${PYTHONPATH:+:${PYTHONPATH}}"
-
-if [ "$#" -gt 0 ]; then
-  python eval/test/evaluate.py "$@" \
-    --output scoring/scores_test.json \
-    --train-scores scoring/scores_train.json
-else
-  python eval/test/evaluate.py checkpoints \
-    --output scoring/scores_test.json \
-    --train-scores scoring/scores_train.json
-fi
+# -I: isolated mode, so nothing in the workspace can shadow the evaluator's imports.
+exec python -I eval/test/evaluate.py
