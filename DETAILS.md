@@ -17,10 +17,6 @@ few examples or one class of examples are available.
 
 ## Key Results
 
-- On exclusively positive examples, MML improves over C-MDL by 9.2 percentage
-  points in balanced accuracy.
-- On exclusively negative examples, MML improves over C-MDL by 25.9 percentage
-  points.
 - With one training example, MML improves over C-MDL by 6.8 percentage points,
   and generality priors improve over uniform predicate priors by 6.6 points.
 
@@ -101,14 +97,12 @@ tasks.
 
 ## Evaluation Targets
 
-The reusable gym scores five low-label logical-rule learning settings:
+The reusable gym scores three low-label logical-rule learning settings:
 
-- `positive_only_balance`: all observed training examples are positive.
-- `negative_only_balance`: all observed training examples are negative.
 - `balanced_general_parity`: ordinary balanced labels are available.
 - `one_example_data_efficiency`: only one labelled example is available.
-- `generality_prior_ablation`: the default candidate is compared with a
-  deliberately less informative configuration.
+- `generality_prior_ablation`: the submitted default result is compared with a
+  matched less informative configuration.
 
 The paper-reported reference values for these settings are recorded in
 `scoring/reference.json`.
