@@ -9,7 +9,7 @@ values are the shipped learner `mml` on the hidden test
 ## Primary: data_efficiency (weight 0.3) — Claims 3 and 4
 
 - `size1_ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: +6.8 +/- 2.4.
-- `size1_ba_gain_over_uniform_prior_pp` (coef 0.5). Paper: +6.6 +/- 2.6.
+- `size1_ba_gain_over_uniform_prior_pp` (coef 0.2; differs from the primary by a constant because both comparators are fixed). Paper: +6.6 +/- 2.6.
 - `sizes_5_to_50_ba_gain_over_cmdl_pp` (coef 1.0). Paper: significant at every
   size, > 4 at five of eight sizes.
 

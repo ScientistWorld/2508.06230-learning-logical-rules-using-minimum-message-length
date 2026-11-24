@@ -22,7 +22,7 @@ recover a useful concept.
 
 ## The Task Format
 
-Each task is a finite domain of 400 structured examples (trains made of
+Each task is a finite domain of 600 structured examples (trains made of
 cars, or scenes made of pieces). Every part has categorical attributes
 (unary predicates such as `short/1`, `red/1`) and parts are linked by a
 relation (`infront/2` or the symmetric `contact/2`); `has_car/2` /

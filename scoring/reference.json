@@ -14,7 +14,7 @@
         },
         "size1_ba_gain_over_uniform_prior_pp": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.2,
           "description": "Mean paired BA gain (pp) over the fixed uniform-prior MML comparator when trained on a single example."
         },
         "sizes_5_to_50_ba_gain_over_cmdl_pp": {

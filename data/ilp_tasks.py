@@ -13,9 +13,10 @@ Attribute-value frequencies are drawn per task, so predicate generalities
 differ between tasks.  Every learning instance has its own hidden target
 program (one rule of body size 2-4, or two rules of body size 2-3) drawn from
 the same hypothesis language learners use, so instances of a task share
-background knowledge but not concepts.  The instance space has 400 examples:
-a 200-example trial pool from which training sets are drawn and 200 held-out
-test examples.
+background knowledge but not concepts.  Targets may cover anywhere from 5% to
+95% of the instance space (only near-trivial concepts are excluded).  The
+instance space has 600 examples: a 400-example trial pool from which training
+sets are drawn and 200 held-out test examples.
 
 For every task and trial the generator emits learning instances matching the
 paper's experiments (each with a fresh target):
@@ -75,13 +76,15 @@ FAMILIES = {
 }
 
 BIAS = {"max_body_literals": 4, "max_vars": 6, "max_rules": 5}
-N_EXAMPLES = 400
-POOL_SIZE = 200
+N_EXAMPLES = 600
+POOL_SIZE = 400
 SIZES = {1: 4, 5: 2, 10: 1, 20: 1, 50: 1}  # size -> draws per trial
 BALANCE_POS = [20, 16, 12, 8, 4, 0]
 STANDARD_SIZE = 100
 NOISE_LEVELS = [10, 20, 30]
-COVERAGE_RANGE = (0.15, 0.85)
+COVERAGE_RANGE = (0.05, 0.95)  # only excludes near-trivial concepts
+MIN_TEST_PER_CLASS = 5
+MIN_POOL_PER_CLASS_BALANCE = 20
 
 
 def _randint(rng: random.Random, lo: int, hi: int) -> int:
@@ -216,26 +219,26 @@ def build_task(rng: random.Random, family: str, name: str, n_trials: int) -> dic
     """
     from data.ilp_core import format_rule
 
-    domain = build_domain(rng, family, prefix=f"{name}_e")
+    domain = build_domain(rng, family, prefix="e")
     task = Task({"task": name, "family": family, **domain})
     order = _shuffle(rng, list(range(task.n)))
     pool = sorted(order[:POOL_SIZE])
     test = sorted(order[POOL_SIZE:])
     ex = task.examples
 
-    def new_target():
+    def new_target(min_pool: int):
         while True:
             rules, cov = draw_target(rng, task)
             pos = [i for i in pool if cov >> i & 1]
             neg = [i for i in pool if not cov >> i & 1]
             tpos = sum(1 for i in test if cov >> i & 1)
-            if min(len(pos), len(neg)) >= 25 and min(tpos, len(test) - tpos) >= 15:
+            if min(len(pos), len(neg)) >= min_pool and min(tpos, len(test) - tpos) >= MIN_TEST_PER_CLASS:
                 return rules, cov, pos, neg
 
     instances = []
     for trial in range(n_trials):
-        def add(setting: str, sampler, noisy_level: int = 0, draw: str = ""):
-            rules, cov, pos, neg = new_target()
+        def add(setting: str, sampler, noisy_level: int = 0, draw: str = "", min_pool: int = 1):
+            rules, cov, pos, neg = new_target(min_pool)
             idx = sampler(pos, neg)
             labels = {i: bool(cov >> i & 1) for i in idx}
             if noisy_level:
@@ -257,7 +260,8 @@ def build_task(rng: random.Random, family: str, name: str, n_trials: int) -> dic
                 add(f"size_{size}", lambda p, n, k=size: _sample(rng, pool, k), draw=f"d{d}" if draws > 1 else "")
         for n_pos in BALANCE_POS:
             add(f"balance_20_pos{n_pos}",
-                lambda p, n, k=n_pos: sorted(_sample(rng, p, k) + _sample(rng, n, 20 - k)))
+                lambda p, n, k=n_pos: sorted(_sample(rng, p, k) + _sample(rng, n, 20 - k)),
+                min_pool=MIN_POOL_PER_CLASS_BALANCE)
         add("standard", lambda p, n: _sample(rng, pool, STANDARD_SIZE))
         for level in NOISE_LEVELS:
             add(f"noise_{level}", lambda p, n: _sample(rng, pool, STANDARD_SIZE), noisy_level=level)

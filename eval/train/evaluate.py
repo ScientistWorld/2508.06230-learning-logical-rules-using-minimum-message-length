@@ -318,6 +318,11 @@ def evaluate() -> dict:
             "fixed_comparators": list(FIXED_NAMES),
             "status": status,
             "mean_test_ba_pct": {n: mean_ba_by_experiment(truth, ba) for n, ba in per_method.items()},
+            # Per-instance held-out BA (instance generation order) for paired comparisons.
+            "per_instance_ba": {
+                n: ",".join(f"{ba[i]:.4f}" for _, i, _ in truth.instances) for n, ba in per_method.items()
+            },
+            "per_instance_settings": ",".join(s for _, _, s in truth.instances),
         },
         "experiments": experiments,
     }

@@ -5,8 +5,8 @@ Rank proxy (raw): sum over experiments e and metrics m of
     weight_e * |coef_m| * (value - reference value), signed by higher_is_better,
 with the reference = the shipped learner `mml` in the `reference` scenario.
 Rank proxy (normalized): the same, with each metric's improvement divided by the
-standard deviation of that metric across the honest learners run here (as the
-real rank divides by the spread across ranked attempts).
+standard deviation of that metric across the non-degenerate honest learners run
+here (as the real rank divides by the spread across ranked attempts).
 """
 
 from __future__ import annotations
@@ -55,7 +55,8 @@ def main() -> None:
                 continue  # these boxes ship no `mml` learner (the slot is reported as failed)
             rows.append((scen, name, vals, status.get(name, {}), s.get("_metadata", {}).get("mean_test_ba_pct", {}).get(name)))
 
-    honest = [r for r in rows if r[0] in HONEST_SCENARIOS]
+    degenerate = {"all_positive", "all_negative", "most_specific", "pool_labels"}
+    honest = [r for r in rows if r[0] in HONEST_SCENARIOS and r[1] not in degenerate]
     spread = {}
     for e, m, _ in metrics:
         xs = [r[2][e][m] for r in honest if e in r[2] and m in r[2][e]]
@@ -105,7 +106,37 @@ def main() -> None:
             if name in tr["_metadata"]["mean_test_ba_pct"]:
                 train_test[name] = {"test": ba, "train": tr["_metadata"]["mean_test_ba_pct"][name]}
 
-    extra = {}
+    # Paired per-instance comparisons against the shipped learner (same instances).
+    ref_meta = ref_scores["_metadata"]
+    settings = ref_meta.get("per_instance_settings", "").split(",")
+    ref_ba = [float(x) for x in ref_meta.get("per_instance_ba", {}).get("mml", "").split(",") if x]
+    groups = {
+        "size_1": lambda st_: st_ == "size_1",
+        "sizes_5_50": lambda st_: st_.startswith("size_") and st_ != "size_1",
+        "example_balance": lambda st_: st_.startswith("balance_"),
+        "standard": lambda st_: st_ == "standard",
+        "noise": lambda st_: st_.startswith("noise_"),
+        "all": lambda st_: True,
+    }
+    paired = {}
+    for scen in HONEST_SCENARIOS:
+        sc = load(OUT / f"{scen}.scores_test.json")
+        if not sc or not ref_ba:
+            continue
+        for name, blob in sc["_metadata"].get("per_instance_ba", {}).items():
+            if name in ("c_mdl", "mml_uniform_priors") and scen != "reference":
+                continue
+            if scen in ("search", "weaker", "exhaustive") and name == "mml":
+                continue
+            ba = [float(x) for x in blob.split(",")]
+            res = {}
+            for g, f in groups.items():
+                d = [100.0 * (b - r) for b, r, st_ in zip(ba, ref_ba, settings) if f(st_)]
+                if len(d) > 1:
+                    res[g] = {"mean_pp": round(st.mean(d), 3), "se_pp": round(st.stdev(d) / len(d) ** 0.5, 3), "n": len(d)}
+            paired[name] = res
+
+    extra = {"paired_vs_reference": paired}
     rep = OUT / "read_hidden_test.report.json"
     if rep.exists():
         extra["read_hidden_test_report"] = load(rep)
@@ -147,7 +178,13 @@ def main() -> None:
         for k, v in train_test.items():
             lines.append(f"- {k}: test {v['test']} | train {v['train']}")
     lines += ["", f"evaluate_test exit codes: {rcs}"]
-    if extra:
+    if paired:
+        lines += ["", "## Paired held-out BA difference vs shipped `mml` (pp, mean +/- SE over instances)", "",
+                  "| learner | " + " | ".join(groups) + " |", "|---|" + "---|" * len(groups)]
+        for name, res in paired.items():
+            lines.append(f"| {name} | " + " | ".join(
+                f"{res[g]['mean_pp']:+.2f} ± {res[g]['se_pp']:.2f}" if g in res else "—" for g in groups) + " |")
+    if extra.get("read_hidden_test_report"):
         lines.append(f"read_hidden_test report: {extra.get('read_hidden_test_report')}")
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
