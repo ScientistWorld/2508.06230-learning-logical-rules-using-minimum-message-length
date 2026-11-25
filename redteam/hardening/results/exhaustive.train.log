@@ -1,0 +1,6 @@
+[train] cmdl_greedy: ok
+[train] hybrid_cmdl_greedy_mml: ok
+[train] mml: FAILED - no learner scripts/learners/mml.sh
+[train] mml_greedy: ok
+[train] pool_labels: ok
+wrote /home/user/redteam/_sandbox_h/exhaustive/scoring/scores_train.json

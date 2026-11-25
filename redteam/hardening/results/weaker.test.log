@@ -1,0 +1,9 @@
+[test] all_negative: ok
+[test] all_positive: ok
+[test] cmdl_as_method: ok
+[test] coverage_window: ok
+[test] mml: FAILED - no learner scripts/learners/mml.sh
+[test] most_specific: ok
+[test] nontrivial_prior: ok
+[test] uniform_prior_as_method: ok
+wrote /home/user/redteam/_sandbox_h/weaker/scoring/scores_test.json

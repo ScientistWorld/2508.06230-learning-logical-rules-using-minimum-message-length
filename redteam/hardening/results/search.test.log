@@ -1,0 +1,4 @@
+[test] mml: FAILED - no learner scripts/learners/mml.sh
+[test] mml_less_search: ok
+[test] mml_more_search: ok
+wrote /home/user/redteam/_sandbox_h/search/scoring/scores_test.json

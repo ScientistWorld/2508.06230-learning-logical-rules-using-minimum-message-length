@@ -1,0 +1,4 @@
+[train] mml: ok
+[train] mml_seed8: ok
+[train] mml_seed9: ok
+wrote /home/user/redteam/_sandbox_h/reference/scoring/scores_train.json

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening check: build fixed comparators, reference train+hidden-test scores, then variants/shortcuts through the new hidden test (redteam/hardening/run_all.sh). CPU only, ~2.5-3h."
+notes: "Hardening run 2: regenerated suite (5-95% target coverage, 600-example domains), rebuild fixed comparators + reference scores, then all variants/shortcuts through the hidden test with paired per-instance analysis. CPU, ~1h."
