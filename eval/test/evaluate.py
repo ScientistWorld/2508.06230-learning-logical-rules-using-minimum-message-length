@@ -188,11 +188,11 @@ def method_metrics(truth: Truth, ba: dict[str, float], cmdl: dict[str, float], u
             "negative_only_ba_gain_over_cmdl_pp": gain(["balance_20_pos0"]),
         },
         "standard_parity": {
-            "ba_gain_over_cmdl_pp": gain(["standard"]),
+            "ba_gain_over_cmdl": gain(["standard"]) / 100.0,  # BA fraction
             "worst5_task_loss_vs_cmdl_pp": worst_task_loss(["standard"]),
         },
         "noise_robustness": {
-            "ba_gain_over_cmdl_pp": gain(noise),
+            "ba_gain_over_cmdl": gain(noise) / 100.0,  # BA fraction
             "worst5_task_loss_vs_cmdl_pp": worst_task_loss(noise),
         },
     }
@@ -293,8 +293,8 @@ def worst_case_payload(names: list[str], reason: str) -> dict:
                             "sizes_5_to_50_ba_gain_over_cmdl_pp": -100.0},
         "example_balance": {"ba_gain_over_cmdl_pp": -100.0, "positive_only_ba_gain_over_cmdl_pp": -100.0,
                             "negative_only_ba_gain_over_cmdl_pp": -100.0},
-        "standard_parity": {"ba_gain_over_cmdl_pp": -100.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
-        "noise_robustness": {"ba_gain_over_cmdl_pp": -100.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
+        "standard_parity": {"ba_gain_over_cmdl": -1.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
+        "noise_robustness": {"ba_gain_over_cmdl": -1.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
     }
     experiments = {exp: {"results": {n: dict(m) for n in sorted(set(names) | {PROPOSED})}} for exp, m in worst.items()}
     return {"_metadata": {"slice": SLICE, "evaluator_error": reason}, "experiments": experiments}

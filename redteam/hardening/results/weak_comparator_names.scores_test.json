@@ -91,15 +91,15 @@
     "standard_parity": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 1.5063000000000002,
+          "ba_gain_over_cmdl": 0.015063000000000002,
           "worst5_task_loss_vs_cmdl_pp": 5.239999999999999
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": 1.5278666666666667,
+          "ba_gain_over_cmdl": 0.015278666666666668,
           "worst5_task_loss_vs_cmdl_pp": 5.239999999999999
         }
       }
@@ -107,15 +107,15 @@
     "noise_robustness": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": -1.405911111111111,
+          "ba_gain_over_cmdl": -0.014059111111111109,
           "worst5_task_loss_vs_cmdl_pp": 5.6376
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": -1.4419777777777776,
+          "ba_gain_over_cmdl": -0.014419777777777776,
           "worst5_task_loss_vs_cmdl_pp": 5.437866666666666
         }
       }

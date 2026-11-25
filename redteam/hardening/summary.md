@@ -1,6 +1,6 @@
 # Hardening runs (hidden test)
 
-Values are pp of held-out balanced accuracy relative to the fixed C-MDL comparator (losses: worst task, lower is better). Rank proxies are relative to the shipped `mml` learner.
+Values are pp of held-out balanced accuracy relative to the fixed C-MDL comparator (the fractional parity metrics are shown x100) (losses: worst task, lower is better). Rank proxies are relative to the shipped `mml` learner.
 
 | scenario | learner | failed | 1ex | 1ex-unif | 5-50 | bal | pos-only | neg-only | std | std-loss | noise | noise-loss | proxy raw | proxy norm |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -36,15 +36,15 @@ Values are pp of held-out balanced accuracy relative to the fixed C-MDL comparat
 
 ## Seed spread (shipped learner, seeds 7/8/9)
 
+- data_efficiency.sizes_5_to_50_ba_gain_over_cmdl_pp: [2.091, 1.972, 1.994] (max-min 0.119)
 - data_efficiency.size1_ba_gain_over_cmdl_pp: [1.078, 1.291, 1.018] (max-min 0.273)
 - data_efficiency.size1_ba_gain_over_uniform_prior_pp: [-0.217, -0.004, -0.277] (max-min 0.273)
-- data_efficiency.sizes_5_to_50_ba_gain_over_cmdl_pp: [2.091, 1.972, 1.994] (max-min 0.119)
 - example_balance.ba_gain_over_cmdl_pp: [9.377, 9.461, 9.783] (max-min 0.405)
 - example_balance.positive_only_ba_gain_over_cmdl_pp: [30.099, 30.219, 30.243] (max-min 0.144)
 - example_balance.negative_only_ba_gain_over_cmdl_pp: [17.492, 17.292, 17.489] (max-min 0.199)
-- standard_parity.ba_gain_over_cmdl_pp: [1.528, 1.747, 1.612] (max-min 0.219)
+- standard_parity.ba_gain_over_cmdl: [0.015, 0.017, 0.016] (max-min 0.002)
 - standard_parity.worst5_task_loss_vs_cmdl_pp: [5.24, 5.78, 5.158] (max-min 0.622)
-- noise_robustness.ba_gain_over_cmdl_pp: [-1.442, -1.582, -1.466] (max-min 0.14)
+- noise_robustness.ba_gain_over_cmdl: [-0.014, -0.016, -0.015] (max-min 0.001)
 - noise_robustness.worst5_task_loss_vs_cmdl_pp: [5.438, 5.716, 6.407] (max-min 0.97)
 
 ## Mean held-out BA by experiment, train vs test

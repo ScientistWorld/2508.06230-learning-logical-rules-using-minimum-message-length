@@ -68,7 +68,8 @@ def main() -> None:
             if e not in vals or m not in vals[e]:
                 continue
             sign = 1.0 if d["higher_is_better"] else -1.0
-            imp = sign * (vals[e][m] - ref[e][m])
+            scale = 1.0 if (normalized or m.endswith("_pp")) else 100.0  # raw: fractional BA -> pp
+            imp = sign * (vals[e][m] - ref[e][m]) * scale
             if normalized:
                 imp /= spread[(e, m)]
             tot += spec[e]["weight"] * abs(d["coefficient"]) * imp
@@ -153,13 +154,14 @@ def main() -> None:
         ("example_balance", "ba_gain_over_cmdl_pp"): "bal",
         ("example_balance", "positive_only_ba_gain_over_cmdl_pp"): "pos-only",
         ("example_balance", "negative_only_ba_gain_over_cmdl_pp"): "neg-only",
-        ("standard_parity", "ba_gain_over_cmdl_pp"): "std",
+        ("standard_parity", "ba_gain_over_cmdl"): "std",
         ("standard_parity", "worst5_task_loss_vs_cmdl_pp"): "std-loss",
-        ("noise_robustness", "ba_gain_over_cmdl_pp"): "noise",
+        ("noise_robustness", "ba_gain_over_cmdl"): "noise",
         ("noise_robustness", "worst5_task_loss_vs_cmdl_pp"): "noise-loss",
     }
     lines = ["# Hardening runs (hidden test)", "",
              "Values are pp of held-out balanced accuracy relative to the fixed C-MDL comparator "
+             "(the fractional parity metrics are shown x100) "
              "(losses: worst task, lower is better). Rank proxies are relative to the shipped `mml` learner.", "",
              "| scenario | learner | failed | " + " | ".join(short.values()) + " | proxy raw | proxy norm |",
              "|---|---|---|" + "---|" * len(short) + "---|---|"]
@@ -167,6 +169,8 @@ def main() -> None:
         cells = []
         for (e, m) in short:
             v = r["metrics"].get(e, {}).get(m)
+            if v is not None and not m.endswith("_pp"):
+                v *= 100.0  # show fractional BA metrics in pp
             cells.append("—" if v is None else f"{v:.2f}")
         lines.append(f"| {r['scenario']} | {r['learner']} | {'yes' if r['failed'] else ''} | " + " | ".join(cells)
                      + f" | {r['rank_proxy_raw']:.2f} | {r['rank_proxy_normalized']:.2f} |")

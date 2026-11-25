@@ -178,31 +178,31 @@
     "standard_parity": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 1.5063000000000002,
+          "ba_gain_over_cmdl": 0.015063000000000002,
           "worst5_task_loss_vs_cmdl_pp": 5.239999999999999
         },
         "cmdl_greedy": {
-          "ba_gain_over_cmdl_pp": 3.184466666666667,
+          "ba_gain_over_cmdl": 0.03184466666666667,
           "worst5_task_loss_vs_cmdl_pp": 4.9956
         },
         "hybrid_cmdl_greedy_mml": {
-          "ba_gain_over_cmdl_pp": 3.2578333333333336,
+          "ba_gain_over_cmdl": 0.032578333333333334,
           "worst5_task_loss_vs_cmdl_pp": 4.9956
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": -93.84949999999999,
+          "ba_gain_over_cmdl": -0.938495,
           "worst5_task_loss_vs_cmdl_pp": 99.9604
         },
         "mml_greedy": {
-          "ba_gain_over_cmdl_pp": -0.05136666666666654,
+          "ba_gain_over_cmdl": -0.0005136666666666654,
           "worst5_task_loss_vs_cmdl_pp": 9.844
         },
         "pool_labels": {
-          "ba_gain_over_cmdl_pp": -43.8395,
+          "ba_gain_over_cmdl": -0.43839500000000003,
           "worst5_task_loss_vs_cmdl_pp": 49.9604
         }
       }
@@ -210,31 +210,31 @@
     "noise_robustness": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": -1.405911111111111,
+          "ba_gain_over_cmdl": -0.014059111111111109,
           "worst5_task_loss_vs_cmdl_pp": 5.6376
         },
         "cmdl_greedy": {
-          "ba_gain_over_cmdl_pp": 3.1050555555555555,
+          "ba_gain_over_cmdl": 0.031050555555555553,
           "worst5_task_loss_vs_cmdl_pp": 1.610133333333333
         },
         "hybrid_cmdl_greedy_mml": {
-          "ba_gain_over_cmdl_pp": 3.1050555555555555,
+          "ba_gain_over_cmdl": 0.031050555555555553,
           "worst5_task_loss_vs_cmdl_pp": 1.610133333333333
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": -93.73968888888888,
+          "ba_gain_over_cmdl": -0.9373968888888888,
           "worst5_task_loss_vs_cmdl_pp": 99.22173333333333
         },
         "mml_greedy": {
-          "ba_gain_over_cmdl_pp": -3.8474222222222223,
+          "ba_gain_over_cmdl": -0.03847422222222222,
           "worst5_task_loss_vs_cmdl_pp": 11.211466666666666
         },
         "pool_labels": {
-          "ba_gain_over_cmdl_pp": -43.73598888888889,
+          "ba_gain_over_cmdl": -0.4373598888888889,
           "worst5_task_loss_vs_cmdl_pp": 49.22173333333333
         }
       }

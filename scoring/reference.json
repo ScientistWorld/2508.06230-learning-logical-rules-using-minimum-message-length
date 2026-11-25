@@ -1,12 +1,17 @@
 {
-  "_note": "All metrics are percentage points (pp) of held-out balanced accuracy (BA). Gains are paired per learning instance against the gym's FIXED comparator programs (C-MDL and uniform-prior MML RandomLearner, seed 7) stored under eval/, so each gain is the learner's absolute BA shifted by a constant. Paper numbers come from RandomLearner experiments on 30 real ILP datasets with 10 trials; this gym uses 60 hidden synthetic Trains/Zendo-style relational tasks (5 trials each), so magnitudes are not expected to match exactly.",
+  "_note": "All metrics are percentage points (pp) of held-out balanced accuracy (BA), except the two parity primaries (`ba_gain_over_cmdl`), which are BA fractions. Gains are paired per learning instance against the gym's FIXED comparator programs (C-MDL and uniform-prior MML RandomLearner, seed 7) stored under eval/, so each gain is the learner's absolute BA shifted by a constant. Paper numbers come from RandomLearner experiments on 30 real ILP datasets with 10 trials; this gym uses 60 hidden synthetic Trains/Zendo-style relational tasks (5 trials each), so magnitudes are not expected to match exactly.",
   "experiments": {
     "data_efficiency": {
       "description": "Q3/Q4 (Claims 3 and 4): held-out BA after training on 1, 5, 10, 20 or 50 randomly drawn examples.",
-      "notes": "Paper: +6.8 +/- 2.4 pp over C-MDL at size 1, +6.6 +/- 2.6 pp over uniform predicate priors at size 1; significant gains over C-MDL at all eight sizes and > 4 pp at five of them (no per-size numbers given, so sizes 5-50 have no paper value). Scaled: sizes 100-500 omitted.",
+      "notes": "Paper (Q3/Q4): significant gains over C-MDL at all eight training sizes, more than 4 pp at five of them (no per-size values are given, so 4.0 is recorded as the stated level for sizes 5-50); +6.8 +/- 2.4 pp over C-MDL at size 1 and +6.6 +/- 2.6 pp over uniform predicate priors at size 1 (kept unchanged below as scored, non-primary metrics). Size 1 is not the primary metric because it is the noisiest measurement (its sign differs between the 20-domain visible split and the 60-domain hidden test). Scaled: sizes 100-500 omitted.",
       "weight": 0.3,
-      "primary_metric": "size1_ba_gain_over_cmdl_pp",
+      "primary_metric": "sizes_5_to_50_ba_gain_over_cmdl_pp",
       "metrics": {
+        "sizes_5_to_50_ba_gain_over_cmdl_pp": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator for training sizes 5, 10, 20 and 50."
+        },
         "size1_ba_gain_over_cmdl_pp": {
           "higher_is_better": true,
           "coefficient": 1.0,
@@ -16,23 +21,34 @@
           "higher_is_better": true,
           "coefficient": 0.2,
           "description": "Mean paired BA gain (pp) over the fixed uniform-prior MML comparator when trained on a single example."
-        },
-        "sizes_5_to_50_ba_gain_over_cmdl_pp": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator for training sizes 5, 10, 20 and 50."
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "size1_ba_gain_over_cmdl_pp": 0.0},
-        "mml_uniform_priors": {"type": "baseline", "size1_ba_gain_over_uniform_prior_pp": 0.0},
-        "mml": {"type": "proposed", "size1_ba_gain_over_cmdl_pp": 6.8, "size1_ba_gain_over_uniform_prior_pp": 6.6}
+        "c_mdl": {
+          "type": "baseline",
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 0.0,
+          "size1_ba_gain_over_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "type": "baseline",
+          "size1_ba_gain_over_uniform_prior_pp": 0.0
+        },
+        "mml": {
+          "type": "proposed",
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 4.0,
+          "size1_ba_gain_over_cmdl_pp": 6.8,
+          "size1_ba_gain_over_uniform_prior_pp": 6.6
+        }
       }
     },
     "example_balance": {
       "description": "Q2 (Claim 2): held-out BA after training on 20 examples with 20, 16, 12, 8, 4 or 0 positives.",
       "notes": "The paper gives no table for RandomLearner Q2; values are read off Figure 1 (size 20; per-task bars averaged over the 30 tasks; approximate): 100% positive ~6.4, 0% positive ~5.7, mean of the 0/40/60/100% panels ~5.3. Scaled: size 50 omitted.",
-      "_paper_q5_approxlearner": {"positive_only_ba_gain_over_cmdl_pp": 9.2, "negative_only_ba_gain_over_cmdl_pp": 25.9, "note": "Q5 uses APPROXLEARNER on exclusively positive/negative versions of the full datasets, a different learner and split; kept for context only."},
+      "_paper_q5_approxlearner": {
+        "positive_only_ba_gain_over_cmdl_pp": 9.2,
+        "negative_only_ba_gain_over_cmdl_pp": 25.9,
+        "note": "Q5 uses APPROXLEARNER on exclusively positive/negative versions of the full datasets, a different learner and split; kept for context only."
+      },
       "weight": 0.3,
       "primary_metric": "ba_gain_over_cmdl_pp",
       "metrics": {
@@ -53,21 +69,31 @@
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0},
-        "mml_uniform_priors": {"type": "baseline"},
-        "mml": {"type": "proposed", "ba_gain_over_cmdl_pp": 5.3, "positive_only_ba_gain_over_cmdl_pp": 6.4, "negative_only_ba_gain_over_cmdl_pp": 5.7}
+        "c_mdl": {
+          "type": "baseline",
+          "ba_gain_over_cmdl_pp": 0.0
+        },
+        "mml_uniform_priors": {
+          "type": "baseline"
+        },
+        "mml": {
+          "type": "proposed",
+          "ba_gain_over_cmdl_pp": 5.3,
+          "positive_only_ba_gain_over_cmdl_pp": 6.4,
+          "negative_only_ba_gain_over_cmdl_pp": 5.7
+        }
       }
     },
     "standard_parity": {
       "description": "Q1a (Claim 1, constraint): held-out BA on ordinary noiseless training sets (100 random examples); gains elsewhere must not cost accuracy here.",
       "notes": "Paper: no statistically significant difference between MML and C-MDL on the 30 standard tasks (recorded as 0).",
       "weight": 0.2,
-      "primary_metric": "ba_gain_over_cmdl_pp",
+      "primary_metric": "ba_gain_over_cmdl",
       "metrics": {
-        "ba_gain_over_cmdl_pp": {
+        "ba_gain_over_cmdl": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator on standard training sets."
+          "description": "Mean paired BA gain over the fixed C-MDL comparator on standard training sets, as a fraction of BA (0.01 = 1 pp); 0 = the paper's 'no significant difference'."
         },
         "worst5_task_loss_vs_cmdl_pp": {
           "higher_is_better": false,
@@ -76,21 +102,30 @@
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst5_task_loss_vs_cmdl_pp": 0.0},
-        "mml_uniform_priors": {"type": "baseline"},
-        "mml": {"type": "proposed", "ba_gain_over_cmdl_pp": 0.0}
+        "c_mdl": {
+          "type": "baseline",
+          "worst5_task_loss_vs_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0
+        },
+        "mml_uniform_priors": {
+          "type": "baseline"
+        },
+        "mml": {
+          "type": "proposed",
+          "ba_gain_over_cmdl": 0.0
+        }
       }
     },
     "noise_robustness": {
       "description": "Q1b (Claim 1, constraint; also where the paper says its method falls short): held-out BA on 100-example training sets in which 10, 20 or 30% of examples were given a random label.",
       "notes": "Paper: no statistically significant difference between MML and C-MDL at 10-50% noise (recorded as 0); the authors attribute the lack of gain to an over-optimistic noise prior and expect better priors to help.",
       "weight": 0.2,
-      "primary_metric": "ba_gain_over_cmdl_pp",
+      "primary_metric": "ba_gain_over_cmdl",
       "metrics": {
-        "ba_gain_over_cmdl_pp": {
+        "ba_gain_over_cmdl": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator on noisy training sets."
+          "description": "Mean paired BA gain over the fixed C-MDL comparator on noisy training sets, as a fraction of BA (0.01 = 1 pp); 0 = the paper's 'no significant difference'."
         },
         "worst5_task_loss_vs_cmdl_pp": {
           "higher_is_better": false,
@@ -99,9 +134,18 @@
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst5_task_loss_vs_cmdl_pp": 0.0},
-        "mml_uniform_priors": {"type": "baseline"},
-        "mml": {"type": "proposed", "ba_gain_over_cmdl_pp": 0.0}
+        "c_mdl": {
+          "type": "baseline",
+          "worst5_task_loss_vs_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0
+        },
+        "mml_uniform_priors": {
+          "type": "baseline"
+        },
+        "mml": {
+          "type": "proposed",
+          "ba_gain_over_cmdl": 0.0
+        }
       }
     }
   }

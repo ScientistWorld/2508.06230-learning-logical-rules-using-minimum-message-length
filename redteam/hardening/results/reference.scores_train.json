@@ -134,23 +134,23 @@
     "standard_parity": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 0.706166666666667,
+          "ba_gain_over_cmdl": 0.007061666666666671,
           "worst5_task_loss_vs_cmdl_pp": 4.821333333333333
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": 0.6215000000000002,
+          "ba_gain_over_cmdl": 0.006215000000000002,
           "worst5_task_loss_vs_cmdl_pp": 4.821333333333333
         },
         "mml_seed8": {
-          "ba_gain_over_cmdl_pp": 2.1463333333333336,
+          "ba_gain_over_cmdl": 0.021463333333333338,
           "worst5_task_loss_vs_cmdl_pp": 3.523333333333331
         },
         "mml_seed9": {
-          "ba_gain_over_cmdl_pp": 1.6183333333333334,
+          "ba_gain_over_cmdl": 0.016183333333333334,
           "worst5_task_loss_vs_cmdl_pp": 4.461333333333334
         }
       }
@@ -158,23 +158,23 @@
     "noise_robustness": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 0.5008888888888887,
+          "ba_gain_over_cmdl": 0.005008888888888887,
           "worst5_task_loss_vs_cmdl_pp": 4.569333333333333
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": 0.46772222222222204,
+          "ba_gain_over_cmdl": 0.004677222222222221,
           "worst5_task_loss_vs_cmdl_pp": 4.645777777777777
         },
         "mml_seed8": {
-          "ba_gain_over_cmdl_pp": 0.09050000000000008,
+          "ba_gain_over_cmdl": 0.0009050000000000009,
           "worst5_task_loss_vs_cmdl_pp": 5.770222222222222
         },
         "mml_seed9": {
-          "ba_gain_over_cmdl_pp": 0.7635555555555552,
+          "ba_gain_over_cmdl": 0.007635555555555552,
           "worst5_task_loss_vs_cmdl_pp": 4.513333333333333
         }
       }

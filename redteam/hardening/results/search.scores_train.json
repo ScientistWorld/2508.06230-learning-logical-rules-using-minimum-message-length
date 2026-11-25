@@ -132,23 +132,23 @@
     "standard_parity": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 0.706166666666667,
+          "ba_gain_over_cmdl": 0.007061666666666671,
           "worst5_task_loss_vs_cmdl_pp": 4.821333333333333
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": -93.47066666666667,
+          "ba_gain_over_cmdl": -0.9347066666666667,
           "worst5_task_loss_vs_cmdl_pp": 100.0
         },
         "mml_less_search": {
-          "ba_gain_over_cmdl_pp": -5.414499999999999,
+          "ba_gain_over_cmdl": -0.05414499999999999,
           "worst5_task_loss_vs_cmdl_pp": 14.171333333333333
         },
         "mml_more_search": {
-          "ba_gain_over_cmdl_pp": 4.663166666666667,
+          "ba_gain_over_cmdl": 0.04663166666666667,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         }
       }
@@ -156,23 +156,23 @@
     "noise_robustness": {
       "results": {
         "c_mdl": {
-          "ba_gain_over_cmdl_pp": 0.0,
+          "ba_gain_over_cmdl": 0.0,
           "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 0.5008888888888887,
+          "ba_gain_over_cmdl": 0.005008888888888887,
           "worst5_task_loss_vs_cmdl_pp": 4.569333333333333
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": -92.59244444444445,
+          "ba_gain_over_cmdl": -0.9259244444444445,
           "worst5_task_loss_vs_cmdl_pp": 97.5008888888889
         },
         "mml_less_search": {
-          "ba_gain_over_cmdl_pp": -4.575666666666667,
+          "ba_gain_over_cmdl": -0.04575666666666667,
           "worst5_task_loss_vs_cmdl_pp": 12.294444444444444
         },
         "mml_more_search": {
-          "ba_gain_over_cmdl_pp": 1.5439444444444443,
+          "ba_gain_over_cmdl": 0.015439444444444443,
           "worst5_task_loss_vs_cmdl_pp": 2.3839999999999995
         }
       }

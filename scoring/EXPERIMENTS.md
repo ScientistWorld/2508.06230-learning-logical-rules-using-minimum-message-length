@@ -9,9 +9,10 @@ the evaluator (so each number is an absolute accuracy shifted by a constant).
 
 Can the learner generalise from very few labelled examples? Training sets of
 1, 5, 10, 20 and 50 randomly drawn examples (a single example may be positive
-or negative). The primary metric is the size-1 result; the second comparator
+or negative). The primary metric pools sizes 5-50; the size-1 result is
+scored separately (it is the noisiest regime), and the second comparator
 isolates whether a particular prior assumption about which rules are likely
-helps at size 1; sizes 5-50 show whether the advantage persists as data grow.
+helps at size 1.
 
 ## example_balance (weight 0.3)
 
