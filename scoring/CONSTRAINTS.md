@@ -10,9 +10,9 @@
 - Use only an instance's own training examples and the task's background
   facts. Held-out labels are never provided; learning priors or settings from
   the visible tasks in `data/train_tasks.json` is allowed, but hard-coding
-  properties of how the synthetic tasks were generated (e.g. the target
-  coverage window, target rule shapes) is fitting the benchmark, not a
-  method.
+  specifics of how the synthetic tasks were generated (target rule shapes,
+  the one-/two-rule mix, attribute distributions) is fitting the benchmark,
+  not a method. Generic priors (e.g. against near-trivial programs) are fine.
 - The comparators (`c_mdl`, `mml_uniform_priors`) are fixed programs owned by
   `eval/`; they are not re-run and cannot be replaced.
 - The hidden test imposes only a 4-hour hang guard per learner; report the

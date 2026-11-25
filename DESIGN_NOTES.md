@@ -1,3 +1,5 @@
+> **Superseded.** These notes describe the pre-hardening gym (unary integer tasks, artifact-based scoring). The current design is described in `HARDENING.md` and `briefing/evaluation.md`.
+
 # Train/Test Evaluation Design Notes
 
 ## What I Checked

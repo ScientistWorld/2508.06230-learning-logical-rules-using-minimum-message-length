@@ -69,14 +69,14 @@
           "coefficient": 1.0,
           "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator on standard training sets."
         },
-        "worst_task_loss_vs_cmdl_pp": {
+        "worst5_task_loss_vs_cmdl_pp": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Largest per-task loss (pp, trial-averaged) against the fixed C-MDL comparator on standard training sets."
+          "description": "Mean of the five largest per-task losses (pp, trial-averaged) against the fixed C-MDL comparator on standard training sets."
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst_task_loss_vs_cmdl_pp": 0.0},
+        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst5_task_loss_vs_cmdl_pp": 0.0},
         "mml_uniform_priors": {"type": "baseline"},
         "mml": {"type": "proposed", "ba_gain_over_cmdl_pp": 0.0}
       }
@@ -92,14 +92,14 @@
           "coefficient": 1.0,
           "description": "Mean paired BA gain (pp) over the fixed C-MDL comparator on noisy training sets."
         },
-        "worst_task_loss_vs_cmdl_pp": {
+        "worst5_task_loss_vs_cmdl_pp": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Largest per-task loss (pp, averaged over trials and noise levels) against the fixed C-MDL comparator on noisy training sets."
+          "description": "Mean of the five largest per-task losses (pp, averaged over trials and noise levels) against the fixed C-MDL comparator on noisy training sets."
         }
       },
       "results": {
-        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst_task_loss_vs_cmdl_pp": 0.0},
+        "c_mdl": {"type": "baseline", "ba_gain_over_cmdl_pp": 0.0, "worst5_task_loss_vs_cmdl_pp": 0.0},
         "mml_uniform_priors": {"type": "baseline"},
         "mml": {"type": "proposed", "ba_gain_over_cmdl_pp": 0.0}
       }

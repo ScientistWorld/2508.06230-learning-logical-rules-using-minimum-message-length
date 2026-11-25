@@ -15,7 +15,7 @@
       "mml": {
         "failed": false,
         "reason": null,
-        "seconds": 8.9
+        "seconds": 32.2
       }
     },
     "mean_test_ba_pct": {
@@ -56,12 +56,12 @@
         "mml_uniform_priors": {
           "size1_ba_gain_over_cmdl_pp": 0.3439976667716115,
           "size1_ba_gain_over_uniform_prior_pp": 0.0,
-          "sizes_5_to_50_ba_gain_over_cmdl_pp": 2.4148934433542486
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 2.414893443354248
         },
         "mml": {
           "size1_ba_gain_over_cmdl_pp": -0.7717392122937838,
-          "size1_ba_gain_over_uniform_prior_pp": -1.1157368790653952,
-          "sizes_5_to_50_ba_gain_over_cmdl_pp": 2.8817059343576044
+          "size1_ba_gain_over_uniform_prior_pp": -1.1157368790653954,
+          "sizes_5_to_50_ba_gain_over_cmdl_pp": 2.881705934357603
         }
       }
     },
@@ -73,14 +73,14 @@
           "negative_only_ba_gain_over_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 7.510830403693197,
-          "positive_only_ba_gain_over_cmdl_pp": 28.890818811978225,
-          "negative_only_ba_gain_over_cmdl_pp": 14.63572948414959
+          "ba_gain_over_cmdl_pp": 7.5108304036932,
+          "positive_only_ba_gain_over_cmdl_pp": 28.89081881197822,
+          "negative_only_ba_gain_over_cmdl_pp": 14.635729484149588
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": 8.099707676669295,
+          "ba_gain_over_cmdl_pp": 8.0997076766693,
           "positive_only_ba_gain_over_cmdl_pp": 29.341239164572485,
-          "negative_only_ba_gain_over_cmdl_pp": 15.998003408796373
+          "negative_only_ba_gain_over_cmdl_pp": 15.998003408796368
         }
       }
     },
@@ -88,15 +88,15 @@
       "results": {
         "c_mdl": {
           "ba_gain_over_cmdl_pp": 0.0,
-          "worst_task_loss_vs_cmdl_pp": 0.0
+          "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
           "ba_gain_over_cmdl_pp": 0.7059955904142401,
-          "worst_task_loss_vs_cmdl_pp": 8.051948051948054
+          "worst5_task_loss_vs_cmdl_pp": 4.821496446125119
         },
         "mml": {
           "ba_gain_over_cmdl_pp": 0.6212330692910243,
-          "worst_task_loss_vs_cmdl_pp": 8.051948051948054
+          "worst5_task_loss_vs_cmdl_pp": 4.821496446125119
         }
       }
     },
@@ -104,15 +104,15 @@
       "results": {
         "c_mdl": {
           "ba_gain_over_cmdl_pp": 0.0,
-          "worst_task_loss_vs_cmdl_pp": 0.0
+          "worst5_task_loss_vs_cmdl_pp": 0.0
         },
         "mml_uniform_priors": {
-          "ba_gain_over_cmdl_pp": 0.5006152563541475,
-          "worst_task_loss_vs_cmdl_pp": 8.409201165289264
+          "ba_gain_over_cmdl_pp": 0.5006152563541483,
+          "worst5_task_loss_vs_cmdl_pp": 4.569439246783496
         },
         "mml": {
-          "ba_gain_over_cmdl_pp": 0.4674165900795084,
-          "worst_task_loss_vs_cmdl_pp": 8.409201165289264
+          "ba_gain_over_cmdl_pp": 0.46741659007950853,
+          "worst5_task_loss_vs_cmdl_pp": 4.645954287795749
         }
       }
     }

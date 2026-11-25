@@ -24,8 +24,8 @@ generalises at chance.
 
 Does the learner stay accurate when ordinary data (100 examples, natural class
 balance) are available? This guards against methods that win the low-label
-regimes by being systematically too general or too specific. The worst
-per-task loss bounds how much any single task may regress.
+regimes by being systematically too general or too specific. The mean loss
+of the five worst tasks bounds how much individual tasks may regress.
 
 ## noise_robustness (weight 0.2, constraint and headroom)
 

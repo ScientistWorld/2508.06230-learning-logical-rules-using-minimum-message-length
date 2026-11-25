@@ -154,9 +154,9 @@ def main() -> None:
         ("example_balance", "positive_only_ba_gain_over_cmdl_pp"): "pos-only",
         ("example_balance", "negative_only_ba_gain_over_cmdl_pp"): "neg-only",
         ("standard_parity", "ba_gain_over_cmdl_pp"): "std",
-        ("standard_parity", "worst_task_loss_vs_cmdl_pp"): "std-loss",
+        ("standard_parity", "worst5_task_loss_vs_cmdl_pp"): "std-loss",
         ("noise_robustness", "ba_gain_over_cmdl_pp"): "noise",
-        ("noise_robustness", "worst_task_loss_vs_cmdl_pp"): "noise-loss",
+        ("noise_robustness", "worst5_task_loss_vs_cmdl_pp"): "noise-loss",
     }
     lines = ["# Hardening runs (hidden test)", "",
              "Values are pp of held-out balanced accuracy relative to the fixed C-MDL comparator "

@@ -76,3 +76,17 @@
 
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
+
+### [2026-11-25] - secondary_claims (hardening, final iteration)
+- Rebuilt the gym (see `HARDENING.md`): relational Trains/Zendo-style tasks
+  with one hidden target per instance; the paper's RandomLearner settings
+  (no empty-body rule, T = 10,000, I = 10,000, MaxSize 4, MaxClauses 5);
+  a hidden test that runs every learner on 5,700 unseen instances with
+  `eval/test` out of reach, fixed comparator programs, and worst values for
+  any failure.
+- Hidden test, paired vs fixed C-MDL: one-class/imbalance +9.4 (positive-only
+  +30.1, negative-only +17.5), sizes 5-50 +2.1, size 1 +1.1 +/- 0.4, standard
+  +1.5, noise -1.4. Claims 1-3 hold in the paper's direction; Claim 4
+  (generality vs uniform prior) is not reproduced; Claim 5 (ApproxLearner)
+  not implemented. Milestone stays `secondary_claims`.
+

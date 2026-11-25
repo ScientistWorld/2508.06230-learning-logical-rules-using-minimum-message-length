@@ -1,3 +1,5 @@
+> **Superseded.** This report verified the pre-hardening gym. See `HARDENING.md` for the rebuilt gym and its checks.
+
 # Verification Report
 
 ## Initial Assessment

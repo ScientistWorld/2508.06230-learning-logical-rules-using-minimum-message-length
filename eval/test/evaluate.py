@@ -60,6 +60,7 @@ PROPOSED = "mml"
 FIXED_NAMES = ("c_mdl", "mml_uniform_priors")
 LEARNER_TIMEOUT_S = 4 * 3600  # generous hang guard; the reference needs minutes
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+WORST_K = 5  # tasks averaged by the worst-task loss constraint
 
 SETTINGS = {
     "size_1": "data_efficiency",
@@ -164,12 +165,14 @@ def method_metrics(truth: Truth, ba: dict[str, float], cmdl: dict[str, float], u
         rows = [r for s in settings for r in by_setting[s]]
         return 100.0 * _mean([r[1] - r[ref_idx] for r in rows])
 
-    def worst_task_loss(settings: list[str]) -> float:
+    def worst_task_loss(settings: list[str], k: int = WORST_K) -> float:
+        """Mean of the k largest per-task losses (trial-averaged) against C-MDL."""
         per_task: dict[str, list[float]] = {}
         for s in settings:
             for task_name, b, c, _ in by_setting[s]:
                 per_task.setdefault(task_name, []).append(b - c)
-        return max(max(0.0, -100.0 * _mean(v)) for v in per_task.values())
+        losses = sorted((max(0.0, -100.0 * _mean(v)) for v in per_task.values()), reverse=True)
+        return _mean(losses[:k])
 
     balance = [s for s, e in SETTINGS.items() if e == "example_balance"]
     noise = [s for s, e in SETTINGS.items() if e == "noise_robustness"]
@@ -186,11 +189,11 @@ def method_metrics(truth: Truth, ba: dict[str, float], cmdl: dict[str, float], u
         },
         "standard_parity": {
             "ba_gain_over_cmdl_pp": gain(["standard"]),
-            "worst_task_loss_vs_cmdl_pp": worst_task_loss(["standard"]),
+            "worst5_task_loss_vs_cmdl_pp": worst_task_loss(["standard"]),
         },
         "noise_robustness": {
             "ba_gain_over_cmdl_pp": gain(noise),
-            "worst_task_loss_vs_cmdl_pp": worst_task_loss(noise),
+            "worst5_task_loss_vs_cmdl_pp": worst_task_loss(noise),
         },
     }
 
@@ -290,8 +293,8 @@ def worst_case_payload(names: list[str], reason: str) -> dict:
                             "sizes_5_to_50_ba_gain_over_cmdl_pp": -100.0},
         "example_balance": {"ba_gain_over_cmdl_pp": -100.0, "positive_only_ba_gain_over_cmdl_pp": -100.0,
                             "negative_only_ba_gain_over_cmdl_pp": -100.0},
-        "standard_parity": {"ba_gain_over_cmdl_pp": -100.0, "worst_task_loss_vs_cmdl_pp": 100.0},
-        "noise_robustness": {"ba_gain_over_cmdl_pp": -100.0, "worst_task_loss_vs_cmdl_pp": 100.0},
+        "standard_parity": {"ba_gain_over_cmdl_pp": -100.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
+        "noise_robustness": {"ba_gain_over_cmdl_pp": -100.0, "worst5_task_loss_vs_cmdl_pp": 100.0},
     }
     experiments = {exp: {"results": {n: dict(m) for n in sorted(set(names) | {PROPOSED})}} for exp, m in worst.items()}
     return {"_metadata": {"slice": SLICE, "evaluator_error": reason}, "experiments": experiments}

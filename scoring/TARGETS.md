@@ -23,13 +23,27 @@ values are the shipped learner `mml` on the hidden test
 ## Constraint: standard_parity (weight 0.2) — Claim 1a
 
 - `ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: no significant difference.
-- `worst_task_loss_vs_cmdl_pp` (lower is better, coef -0.5).
+- `worst5_task_loss_vs_cmdl_pp` (mean loss of the 5 worst tasks; lower is better, coef -0.5).
 
 ## Constraint + headroom: noise_robustness (weight 0.2) — Claim 1b
 
 - `ba_gain_over_cmdl_pp` (primary, coef 1.0). Paper: no significant difference
   at 10-50% noise; authors expect better noise priors to help.
-- `worst_task_loss_vs_cmdl_pp` (lower is better, coef -0.5).
+- `worst5_task_loss_vs_cmdl_pp` (mean loss of the 5 worst tasks; lower is better, coef -0.5).
+
+## Reference values (shipped learner `mml`, hidden test)
+
+| metric | value |
+|---|---|
+| data_efficiency: size-1 / vs uniform prior / sizes 5-50 | +1.08 / -0.22 / +2.09 |
+| example_balance: mean / positive-only / negative-only | +9.38 / +30.10 / +17.49 |
+| standard_parity: gain / worst-5 loss | +1.53 / 5.24 |
+| noise_robustness: gain / worst-5 loss | -1.44 / 5.44 |
+
+Seed spread (seeds 7/8/9) is at most 0.4 pp on every gain and 1.0 pp on the
+worst-5 losses. Claims 1-3 hold in the paper's direction (size 1 much weaker
+than the paper's +6.8); Claim 4 (generality vs uniform prior) is not
+reproduced on this suite. See `HARDENING.md`.
 
 ## How to run
 

@@ -153,3 +153,18 @@
   are generated and scored exactly with the paper's MML/C-MDL objectives, but
   the large CP-SAT search is left for future expansion. Q5 ApproxLearner
   one-class numbers are therefore not part of the active scoring contract.
+
+## Hardening iteration (2026-11-25)
+
+- Replaced the unary integer suite (where the generality prior cancels exactly
+  at one example) with relational Trains/Zendo-style domains, one hidden
+  target per instance, 5-95% target coverage, 600 examples per domain.
+- Restored the paper's RandomLearner candidate space; standalone C-MDL
+  baseline (`baseline/cmdl_learner.py`, no `method/` import).
+- New learner interface `scripts/learners/<name>.sh`; hidden test builds
+  tasks in memory, hides `eval/test` while learners run, scores fixed
+  comparators, writes worst values on any failure.
+- Hardening harness `redteam/hardening/` (two CPU jobs). The old
+  `redteam/<name>/` runs target the pre-hardening interface and are kept only
+  as the evidence behind REDTEAM.md.
+

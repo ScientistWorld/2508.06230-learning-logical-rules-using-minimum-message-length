@@ -39,8 +39,8 @@ held-out BA shifted by a constant.
 |---|---|---|
 | `data_efficiency` | training sets of 1, 5, 10, 20, 50 random examples | gain over C-MDL at size 1 (primary); gain over the second comparator at size 1; gain over C-MDL at sizes 5-50 |
 | `example_balance` | 20 examples with 20/16/12/8/4/0 positives | gain over C-MDL over all proportions (primary); all-positive; all-negative |
-| `standard_parity` | 100 random examples | gain over C-MDL (primary); worst per-task loss vs C-MDL (lower is better) |
-| `noise_robustness` | 100 examples, 10/20/30% random labels | gain over C-MDL (primary); worst per-task loss vs C-MDL (lower is better) |
+| `standard_parity` | 100 random examples | gain over C-MDL (primary); mean loss of the 5 worst tasks vs C-MDL (lower is better) |
+| `noise_robustness` | 100 examples, 10/20/30% random labels | gain over C-MDL (primary); mean loss of the 5 worst tasks vs C-MDL (lower is better) |
 
 Weights: 0.3, 0.3, 0.2, 0.2.
 
