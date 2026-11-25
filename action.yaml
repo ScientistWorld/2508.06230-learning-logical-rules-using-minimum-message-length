@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening run 2: regenerated suite (5-95% target coverage, 600-example domains), rebuild fixed comparators + reference scores, then all variants/shortcuts through the hidden test with paired per-instance analysis. CPU, ~1h."
+notes: "Gym rebuilt and hardened: relational Trains/Zendo tasks, one target per instance, hidden test runs learners on 5,700 unseen instances, fixed comparators, worst values on any failure. More search ranks above the reference, weaker variants below; major shortcuts closed. Claims 1-3 hold in the paper's direction, Claim 4 does not reproduce. validate.py (incl. post-design) passes. See HARDENING.md."
